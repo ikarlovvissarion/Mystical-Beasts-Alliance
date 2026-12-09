@@ -965,6 +965,13 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
 .work-history-entry-v48.is-cancelled{opacity:.85}
 @media(max-width:700px){.work-history-group-v48>.work-history-group-header-v48{flex-direction:column;gap:10px}.work-history-when-v48{align-items:flex-start}.work-history-recorder-v48>strong{font-size:19px}.work-history-entry-v48{padding:11px}.work-history-entry-v48 .work-history-meta{grid-template-columns:1fr}}
 </style>
+
+<style id="worklog-crop-names-v481">
+#targetPickerModal .target-option.target-option-crop-v481{grid-template-columns:22px minmax(0,1fr);min-height:46px;padding:12px}
+#workLogForm .target-selected-card.target-selected-crop-v481{display:grid;grid-template-columns:minmax(0,1fr) 26px;gap:8px;min-height:44px;padding:9px 12px}
+#workLogForm .target-selected-crop-v481 .target-selected-card-name{font-size:14px}
+#workLogForm .target-selected-crop-v481 .target-selected-remove{position:static;transform:none;width:26px;height:26px;line-height:22px}
+</style>
 </head>
 <body>
 <button type="button" id="pageBackButton" aria-label="ย้อนกลับ" title="ย้อนกลับ">ย้อนกลับ</button>
@@ -2323,7 +2330,7 @@ function renderWorkHistoryEntryV48(row,allowDelete,mode){
   :(pendingDelete?`<button class="admin-cancel-btn delete-request-pending" type="button" disabled>⏳ รอ Admin อนุมัติการลบ</button>`:`<button class="admin-cancel-btn" type="button" onclick="requestDeleteWork(${esc(JSON.stringify(workId))})">✉ ขอลบรายการ</button>`)
  ):'';
  const stateBadge=deleted?'<span class="work-status-cancelled">ลบแล้ว</span>':(cancelled?'<span class="work-status-cancelled">ยกเลิกแล้ว</span>':'');
- return `<section class="work-history-entry-v48 ${cancelled||deleted?'is-cancelled':''}" data-work-id="${esc(workId)}"><div class="work-history-top"><span class="work-id">${esc(workId||'-')}</span><span class="work-category">${esc(category)}</span>${stateBadge}</div><h4>${esc(type)}</h4><div class="work-history-meta"><div><small>สัตว์วิเศษ/ผลผลิต</small><b>${target}</b></div>${deletedMeta}</div>${renderWorkHistoryItemsV48(row)}${cancelInfo}${adminAction?`<div class="work-history-actions">${adminAction}</div>`:''}</section>`;
+ return `<section class="work-history-entry-v48 ${cancelled||deleted?'is-cancelled':''}" data-work-id="${esc(workId)}"><div class="work-history-top"><span class="work-id">${esc(workId||'-')}</span><span class="work-category">${esc(category)}</span>${stateBadge}</div><h4>${esc(type)}</h4><div class="work-history-meta"><div><small>สัตว์วิเศษ/พืชผัก</small><b>${target}</b></div>${deletedMeta}</div>${renderWorkHistoryItemsV48(row)}${cancelInfo}${adminAction?`<div class="work-history-actions">${adminAction}</div>`:''}</section>`;
 }
 function renderWorkHistoryGroupV48(group,allowDelete=true){
  const row=group.rows[0],cancelled=group.state==='cancelled'||group.mode==='deleted';
@@ -2675,10 +2682,10 @@ const WL_CATEGORIES_V47={
 let wlCatalog=[], wlCatalogReady=false, wlTaskSeq=0, wlPickerTask=null, wlBatchRequestId='', wlPendingSignature='', wlBatchSubmittedAt='';
 function wlTasks(){return [...document.querySelectorAll('#wlTasks .wl-task')];}
 function wlTargetRows(kind){
- if(kind==='plant')return wlCatalogNamesV47('เก็บเกี่ยวพืชผัก').map(name=>({id:'CROP:'+name,name,image:'',category:'ผลผลิต'}));
+ if(kind==='plant')return wlCatalogNamesV47('เก็บเกี่ยวพืชผัก').map(name=>({id:'CROP:'+name,name,image:'',category:'พืชผัก'}));
  return (kind==='beast'?beasts:[]).map(x=>({id:getFirstValue(x,['ID','Target ID']),name:getFirstValue(x,['Target Name','Name','พืช/ผัก','รายการ']),image:getFirstValue(x,['Image','รูป','รูปภาพ','Photo']),category:getFirstValue(x,['Category','หมวดหมู่','ประเภท'])||'อื่น ๆ'})).filter(x=>x.id&&x.name);
 }
-function wlTargetLabel(kind){return kind==='beast'?'สัตว์วิเศษ':'ผลผลิต';}
+function wlTargetLabel(kind){return kind==='beast'?'สัตว์วิเศษ':'พืชผัก';}
 function wlCategoryValueV47(el){return [...el.querySelectorAll('.wl-category-choice')].find(input=>input.checked)?.value||'';}
 function wlCategoryRule(el){return WL_CATEGORIES_V47[wlCategoryValueV47(el)]||null;}
 function wlSelectedTypesV47(el){const rule=wlCategoryRule(el);return rule?[...el.querySelectorAll('.wl-type-choice')].filter(input=>input.checked&&rule.types.includes(input.value)).map(input=>input.value):[];}
@@ -2740,7 +2747,7 @@ function renderSelectedTargetPreview(el,clearTypesIfEmpty=false){
  const selected=[...el.wlSelected].map(id=>rows.find(row=>row.id===id)||el.wlTargetSnapshot.get(id)||{id,name:id,image:''});
  const btn=el.querySelector('.target-picker-button');btn.textContent=selected.length?`เลือกแล้ว ${selected.length} รายการ`:'เลือก'+wlTargetLabel(rule?.target);
  el.querySelector('.target-selected-summary').textContent=selected.length?selected.map(x=>x.name).join(' • '):'ยังไม่ได้เลือก';
- el.querySelector('.target-selected-grid').innerHTML=selected.map(x=>`<div class="target-selected-card" title="${esc(x.name)}">${x.image?`<img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy">`:'<div class="target-selected-placeholder">✦</div>'}<span class="target-selected-card-name">${esc(x.name)}</span><button type="button" class="target-selected-remove" data-remove-target-id="${esc(x.id)}" aria-label="ลบ ${esc(x.name)}">×</button></div>`).join('');
+ el.querySelector('.target-selected-grid').innerHTML=selected.map(x=>`<div class="target-selected-card${rule?.target==='plant'?' target-selected-crop-v481':''}" title="${esc(x.name)}">${rule?.target==='plant'?'':(x.image?`<img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy">`:'<div class="target-selected-placeholder">✦</div>')}<span class="target-selected-card-name">${esc(x.name)}</span><button type="button" class="target-selected-remove" data-remove-target-id="${esc(x.id)}" aria-label="ลบ ${esc(x.name)}">×</button></div>`).join('');
  el.querySelectorAll('[data-remove-target-id]').forEach(b=>b.onclick=()=>{el.wlSelected.delete(b.dataset.removeTargetId);renderSelectedTargetPreview(el,true);markWorkLogFormDirty();});
  wlRefreshTypeGateV47(el,clearTypesIfEmpty);
 }
@@ -2751,7 +2758,7 @@ function openTargetPicker(btn){
 function renderTargetPicker(){
  const list=document.getElementById('targetPickerList');if(!wlPickerTask)return;const kind=wlCategoryRule(wlPickerTask)?.target;if(!kind)return;
  const groups=new Map();wlTargetRows(kind).forEach(x=>{if(!groups.has(x.category))groups.set(x.category,[]);groups.get(x.category).push(x);});
- list.innerHTML=[...groups].map(([c,rows])=>`<section class="target-category-group"><div class="target-category-heading"><span>${esc(c)}</span><span>${rows.length} รายการ</span></div><div class="target-category-items">${rows.map(x=>`<label class="target-option ${targetDraftSelection.has(x.id)?'is-selected':''}"><input class="target-option-checkbox" type="checkbox" data-target-id="${esc(x.id)}" ${targetDraftSelection.has(x.id)?'checked':''}><span>${x.image?`<img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy">`:'<div class="target-option-placeholder">✦</div>'}</span><strong class="target-option-name">${esc(x.name)}</strong></label>`).join('')}</div></section>`).join('')||`<div class="work-history-empty">ไม่พบข้อมูล${wlTargetLabel(kind)}ในฐานข้อมูล</div>`;
+ list.innerHTML=[...groups].map(([c,rows])=>`<section class="target-category-group"><div class="target-category-heading"><span>${esc(c)}</span><span>${rows.length} รายการ</span></div><div class="target-category-items">${rows.map(x=>`<label class="target-option ${targetDraftSelection.has(x.id)?'is-selected':''}${kind==='plant'?' target-option-crop-v481':''}"><input class="target-option-checkbox" type="checkbox" data-target-id="${esc(x.id)}" ${targetDraftSelection.has(x.id)?'checked':''}>${kind==='plant'?'':`<span>${x.image?`<img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy">`:'<div class="target-option-placeholder">✦</div>'}</span>`}<strong class="target-option-name">${esc(x.name)}</strong></label>`).join('')}</div></section>`).join('')||`<div class="work-history-empty">ไม่พบข้อมูล${wlTargetLabel(kind)}ในฐานข้อมูล</div>`;
  list.querySelectorAll('input').forEach(i=>i.onchange=()=>{if(i.checked)targetDraftSelection.add(i.dataset.targetId);else targetDraftSelection.delete(i.dataset.targetId);i.closest('.target-option').classList.toggle('is-selected',i.checked);updateTargetDraftCount();});updateTargetDraftCount();
 }
 function updateTargetDraftCount(){document.getElementById('targetSelectedCount').textContent=targetDraftSelection.size;}
