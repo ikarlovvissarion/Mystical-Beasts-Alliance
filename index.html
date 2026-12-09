@@ -972,6 +972,47 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
 #workLogForm .target-selected-crop-v481 .target-selected-card-name{font-size:14px}
 #workLogForm .target-selected-crop-v481 .target-selected-remove{position:static;transform:none;width:26px;height:26px;line-height:22px}
 </style>
+
+<style id="work-record-compact-v49">
+.work-history-card.work-record-v49{display:block;padding:16px}
+.work-record-v49>.work-history-group-header-v48{padding-bottom:10px;gap:12px}
+.work-record-v49 .work-history-recorder-v48{gap:3px}
+.work-record-v49 .work-history-recorder-v48>strong{font-size:18px;line-height:1.4}
+.work-record-categories-v49{font-size:11px;color:#d7bc92;line-height:1.5}
+.work-record-v49 .work-history-when-v48{gap:4px}
+.work-record-v49 .work-date{font-size:11px}
+.work-record-v49 .work-history-day-v48{font-size:11px}
+.work-record-types-v49{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.work-record-types-v49>li{display:flex;align-items:baseline;gap:7px 12px;flex-wrap:wrap;line-height:1.55;font-size:13px}
+.work-record-types-v49 strong{color:#fff0cf;font-size:14px}
+.work-record-types-v49 span{color:#dfc7a4;overflow-wrap:anywhere}
+.work-record-items-v49{display:grid;gap:5px;padding:9px 0;border-top:1px solid #86623a66;font-size:12px;line-height:1.7}
+.work-record-item-line-v49{display:flex;align-items:baseline;gap:7px 12px;flex-wrap:wrap}
+.work-record-item-line-v49>strong{color:#edcc93;font-size:12px}
+.work-record-item-v49{color:#f5e5ca;white-space:normal}
+.work-record-item-v49>b{color:#fff3dc;font-variant-numeric:tabular-nums}
+.work-record-separator-v49{color:#aa8353}
+.work-record-photos-v49{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;max-width:100%;padding:5px 0 2px;margin:5px 0}
+.work-record-photos-v49>a{display:block;flex:0 0 64px;width:64px;height:52px;border:1px solid #99703c;border-radius:5px;overflow:hidden}
+.work-record-photos-v49 img{display:block;width:100%;height:100%;object-fit:cover}
+.work-record-actions-v49{display:flex;justify-content:flex-end;margin-top:8px;padding-top:8px;border-top:1px solid #86623a66}
+.work-record-actions-v49 .admin-cancel-btn{margin-top:0;min-height:34px;font-size:12px}
+.work-record-state-v49{margin:7px 0;font-size:11px;line-height:1.6;color:#cfbba0}
+.work-history-card.work-request-v49{display:block;padding:14px}
+.work-request-v49 .work-history-meta{margin-top:9px}
+@media(max-width:700px){.work-history-card.work-record-v49{padding:12px}.work-record-v49>.work-history-group-header-v48{gap:6px}.work-record-v49 .work-history-when-v48{gap:3px}.work-record-types-v49>li{gap:2px 9px}.work-record-actions-v49 .admin-cancel-btn{width:auto}.work-record-photos-v49>a{flex-basis:58px;width:58px;height:47px}}
+</style>
+<style id="work-group-recovery-v49">
+#workGroupRecoveryV49{position:fixed;z-index:99990;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);padding:10px 14px;background:#302217;border:1px solid #c8a063;border-radius:8px;color:#ffe9c1;font-size:12px;box-shadow:0 8px 30px #0009}
+#workGroupRecoveryV49 button{padding:7px 12px;border:1px solid #c8a063;border-radius:5px;background:#614523;color:#fff1d7;white-space:nowrap}
+</style>
+<style id="worklog-crop-quantities-v491">
+#workLogForm .wl-item-row.wl-crop-item-v491{grid-template-columns:minmax(0,1fr) minmax(90px,150px)}
+#workLogForm .wl-crop-item-name-v491{display:flex;flex-direction:column;gap:8px;min-width:0}
+#workLogForm .wl-crop-item-name-v491>span{font-size:13px;font-weight:600;color:#dfc097}
+#workLogForm .wl-crop-name-v491{display:flex;align-items:center;min-height:48px;box-sizing:border-box;padding:10px 12px;border:1px solid #9a7645;border-radius:6px;background:#2d2116;color:#fff0d6;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:700px){#workLogForm .wl-item-row.wl-crop-item-v491{grid-template-columns:minmax(0,1fr) 96px;gap:10px}}
+</style>
 </head>
 <body>
 <button type="button" id="pageBackButton" aria-label="ย้อนกลับ" title="ย้อนกลับ">ย้อนกลับ</button>
@@ -1348,6 +1389,7 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
  </form>
 </dialog>
 <div id="historyOperationStatus" role="status" aria-live="polite" hidden></div>
+<div id="workGroupRecoveryV49" role="status" aria-live="polite" hidden></div>
 <div id="uploadProcessingOverlay" role="dialog" aria-modal="true" aria-labelledby="uploadProcessingTitle" aria-describedby="uploadProcessingMessage" aria-live="polite">
   <div class="upload-processing-card">
     <div class="upload-spinner-wrap">
@@ -1722,9 +1764,9 @@ function render(){
  const adminInventoryCount=document.getElementById('adminInventoryCount');
  const adminDeletedCount=document.getElementById('adminDeletedCount');
  const adminDeletedHistory=document.getElementById('adminDeletedHistory');
- if(adminWorkCount)adminWorkCount.textContent=worklogs.length;
+ if(adminWorkCount)adminWorkCount.textContent=groupWorkHistoryV48(worklogs).length;
  if(adminInventoryCount)adminInventoryCount.textContent=inventory.length;
- if(adminDeletedCount)adminDeletedCount.textContent=deletedWorklogs.length;
+ if(adminDeletedCount)adminDeletedCount.textContent=groupWorkHistoryV48(deletedWorklogs,'deleted').length;
  if(adminDeletedHistory)adminDeletedHistory.innerHTML=isGoogleAdmin?renderDeletedHistory(deletedWorklogs):'';
  const adminDeleteRequests=document.getElementById('adminDeleteRequests');
  if(adminDeleteRequests)adminDeleteRequests.innerHTML=isGoogleAdmin?renderDeleteRequests(deleteRequests):'';
@@ -2264,7 +2306,7 @@ function groupWorkHistoryV48(rows,mode='active'){
   // Unknown activity fields are deliberately row-specific. Legacy IC and stored wizard days stay distinct.
   const key=reliableName&&activity.calendar&&activity.minute
    ?JSON.stringify([mode,state,activity.timeKind,recorder,activity.calendar,activity.minute,activity.isMuggle?'':activity.wizardDay])
-   :JSON.stringify(['row',mode,index,getFirstValue(row,['Work ID'])]);
+   :JSON.stringify(getFirstValue(row,['Work ID'])?['row',mode,historyKey(getFirstValue(row,['Work ID']))]:['row',mode,index,'']);
   if(!grouped.has(key))grouped.set(key,{key,mode,state,recorder:recorder||'-',activity,rows:[],photoUrls:[]});
   const group=grouped.get(key);group.rows.push(row);
   splitPipeValues(getFirstValue(row,['รูปการทำงาน','Work Photo','Photo','Image'])).filter(Boolean).forEach(url=>{if(!group.photoUrls.includes(url))group.photoUrls.push(url);});
@@ -2276,66 +2318,74 @@ function renderWorkPhotos(photoValue,workId){
  if(!urls.length)return `<div class="work-history-photo empty-photo"><span>✦</span><small>ไม่มีรูป</small></div>`;
  return `<div class="work-history-photos">${urls.map((u,i)=>`<a class="work-history-photo" href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="รูปการทำงาน ${esc(workId)} ${i+1}" loading="lazy"><span>เปิดรูป ${i+1}</span></a>`).join('')}</div>`;
 }
-function renderWorkHistoryItemsV48(r){
- const category=getFirstValue(r,['Category'])||'-';
-  // กฎการแสดงรายการคลังต้องยึด Category เป็นตัวตัดสินเท่านั้น:
-  // งานทั่วไป     -> แสดงเฉพาะรายการ "เบิกคลังชมรม"
-  // เก็บผลผลิต   -> แสดงเฉพาะรายการ "รายการที่ได้รับ/รับเข้า"
-  // หมวดอื่น/ไม่ทราบ -> ไม่แสดงรายการคลัง เพื่อป้องกันการนำเบิกกับรับมาปะปนกัน
-  const categoryKey=String(category||"").trim();
-  const isGeneralWork=categoryKey==='งานทั่วไป';
-  const isProductionWork=categoryKey==='เก็บผลผลิต';
-  const stock=[];
-
-  if(getFirstValue(r,['Work Log Version'])==='4'){
-    const itemFields=workHistoryActivityV47(r).isMuggle?[['ของที่ได้รับ','จำนวนของที่ได้รับ','ของที่ได้รับ','receive']]:[['ของที่ใช้','จำนวนของที่ใช้','ของที่ใช้','withdraw'],['ของที่ได้รับ','จำนวนของที่ได้รับ','ของที่ได้รับ','receive']];
-    for(const [nameKey,qtyKey,label,style] of itemFields){
-      const names=splitPipeValues(getFirstValue(r,[nameKey])).filter(Boolean),qtys=splitPipeValues(getFirstValue(r,[qtyKey]));
-      names.forEach((name,i)=>stock.push(`<div class="history-item-line ${style}"><span class="history-item-type">${label}</span><span class="history-item-name">${esc(name)}</span><span class="history-item-qty">${esc(qtys[i]||'')}</span></div>`));
-    }
-  }else if(isGeneralWork){
-    const names=String(getFirstValue(r,["เบิกคลังชมรม"])||"").split('|').map(v=>v.trim()).filter(Boolean);
-    const qtys=String(getFirstValue(r,["จำนวนที่เบิก"])||"").split('|').map(v=>v.trim());
-    const units=String(getFirstValue(r,["หน่วยที่เบิก"])||"").split('|').map(v=>v.trim());
-    for(let i=0;i<names.length;i++){
-      const name=names[i];
-      const qty=qtys[i]||'';
-      const unit=units[i]||'';
-      stock.push(`<div class="history-item-line withdraw"><span class="history-item-type">เบิก</span><span class="history-item-name">${esc(name)}</span><span class="history-item-qty">${esc(qty)}${unit?` ${esc(unit)}`:''}</span></div>`);
-    }
-  }else if(isProductionWork){
-    const names=String(getFirstValue(r,["รายการที่ได้รับ","รายการรับเข้า","รายการที่รับเข้า"])||"").split('|').map(v=>v.trim()).filter(Boolean);
-    const qtys=String(getFirstValue(r,["จำนวนที่ได้รับ"])||"").split('|').map(v=>v.trim());
-    const units=String(getFirstValue(r,["หน่วยที่ได้รับ"])||"").split('|').map(v=>v.trim());
-    for(let i=0;i<names.length;i++){
-      const name=names[i];
-      const qty=qtys[i]||'';
-      const unit=units[i]||'';
-      stock.push(`<div class="history-item-line receive"><span class="history-item-type">รับ</span><span class="history-item-name">${esc(name)}</span><span class="history-item-qty">${esc(qty)}${unit?` ${esc(unit)}`:''}</span></div>`);
-    }
-  }
-
- return stock.length?`<div class="work-history-stock">${stock.join('')}</div>`:'';
+// V4.9 renders each activity as one compact record; original rows remain the write boundary.
+function workGroupRowsV49(group){
+ const seen=new Set();return group.rows.filter(row=>{const id=historyRowKey(row);if(!id)return true;if(seen.has(id))return false;seen.add(id);return true;});
 }
-function renderWorkHistoryEntryV48(row,allowDelete,mode){
- const workId=getFirstValue(row,['Work ID']),category=getFirstValue(row,['Category'])||'-',type=getFirstValue(row,['ประเภทการทำงาน'])||'-';
- const targetName=getFirstValue(row,['Target Name','สัตว์วิเศษ/พืชผัก']),target=targetName?esc(targetName).replace(/\s*\|\s*/g,' • '):'ไม่ระบุ';
- const cancelled=String(getFirstValue(row,['Status'])).toLowerCase()==='cancelled',deleted=mode==='deleted';
- const cancelBy=getFirstValue(row,['Cancel By','Cancelled By']),cancelReason=getFirstValue(row,['Cancel Reason']);
- const pendingDelete=deleteRequests.some(request=>historyRowKey(request)===historyKey(workId)&&historyStatus(request)==='PENDING');
- const cancelInfo=cancelled?`<div class="work-cancelled"><b>ยกเลิกแล้ว</b>${cancelBy?` · โดย ${esc(cancelBy)}`:''}${cancelReason?`<br><small>เหตุผล: ${esc(cancelReason)}</small>`:''}</div>`:'';
- const deletedMeta=deleted?`<div><small>วันที่ลบ</small><b>${esc(getFirstValue(row,['Deleted At','วันที่ลบ'])||'-')}</b></div><div><small>เหตุผล</small><b>${esc(getFirstValue(row,['Delete Reason','Cancel Reason'])||'-')}</b></div>`:'';
- const adminAction=allowDelete&&!deleted&&!cancelled&&workId&&workId!=='-'?(isGoogleAdmin
-  ?`<button class="admin-cancel-btn" type="button" onclick="cancelWorkLog(${esc(JSON.stringify(workId))})">🗑 ลบรายการโดย Admin</button>`
-  :(pendingDelete?`<button class="admin-cancel-btn delete-request-pending" type="button" disabled>⏳ รอ Admin อนุมัติการลบ</button>`:`<button class="admin-cancel-btn" type="button" onclick="requestDeleteWork(${esc(JSON.stringify(workId))})">✉ ขอลบรายการ</button>`)
- ):'';
- const stateBadge=deleted?'<span class="work-status-cancelled">ลบแล้ว</span>':(cancelled?'<span class="work-status-cancelled">ยกเลิกแล้ว</span>':'');
- return `<section class="work-history-entry-v48 ${cancelled||deleted?'is-cancelled':''}" data-work-id="${esc(workId)}"><div class="work-history-top"><span class="work-id">${esc(workId||'-')}</span><span class="work-category">${esc(category)}</span>${stateBadge}</div><h4>${esc(type)}</h4><div class="work-history-meta"><div><small>สัตว์วิเศษ/พืชผัก</small><b>${target}</b></div>${deletedMeta}</div>${renderWorkHistoryItemsV48(row)}${cancelInfo}${adminAction?`<div class="work-history-actions">${adminAction}</div>`:''}</section>`;
+function workQuantityPartsV49(raw){
+ const value=String(raw??'').trim();if(!value||!Number.isFinite(Number(value)))return null;
+ const match=value.match(/^([+-]?)(\d*)(?:\.(\d*))?(?:e([+-]?\d+))?$/i);if(!match||!(match[2]||match[3]))return null;
+ let digits=BigInt((match[2]||'0')+(match[3]||'')),scale=(match[3]||'').length-Number(match[4]||0);
+ if(match[1]==='-')digits=-digits;if(scale<0){digits*=10n**BigInt(-scale);scale=0;}
+ return {digits,scale};
+}
+function addWorkQuantityV49(a,b){const scale=Math.max(a.scale,b.scale);return {digits:a.digits*10n**BigInt(scale-a.scale)+b.digits*10n**BigInt(scale-b.scale),scale};}
+function formatWorkQuantityV49(quantity){
+ const negative=quantity.digits<0n,raw=String(negative?-quantity.digits:quantity.digits).padStart(quantity.scale+1,'0');
+ const value=quantity.scale?raw.slice(0,-quantity.scale)+'.'+raw.slice(-quantity.scale):raw;
+ return (negative?'-':'')+(value.includes('.')?value.replace(/0+$/,'').replace(/\.$/,''):value);
+}
+function workRowItemsV49(row){
+ const version=getFirstValue(row,['Work Log Version']),category=getFirstValue(row,['Category']);let fields=[];
+ if(version==='4'){
+  if(!workHistoryActivityV47(row).isMuggle)fields.push({kind:'used',label:'ของที่ใช้',names:['ของที่ใช้'],quantities:['จำนวนของที่ใช้'],units:['หน่วยของที่ใช้','หน่วยที่ใช้']});
+  fields.push({kind:'received',label:'ของที่ได้รับ',names:['ของที่ได้รับ'],quantities:['จำนวนของที่ได้รับ'],units:['หน่วยของที่ได้รับ','หน่วยที่ได้รับ']});
+ }else if(category==='งานทั่วไป')fields.push({kind:'withdraw',label:'เบิก',names:['เบิกคลังชมรม'],quantities:['จำนวนที่เบิก'],units:['หน่วยที่เบิก']});
+ else if(category==='เก็บผลผลิต')fields.push({kind:'received',label:'ของที่ได้รับ',names:['รายการที่ได้รับ','รายการรับเข้า','รายการที่รับเข้า'],quantities:['จำนวนที่ได้รับ'],units:['หน่วยที่ได้รับ']});
+ const items=[];fields.forEach(field=>{const names=splitPipeValues(getFirstValue(row,field.names)),quantities=splitPipeValues(getFirstValue(row,field.quantities)),units=splitPipeValues(getFirstValue(row,field.units));names.forEach((name,index)=>{if(name)items.push({kind:field.kind,label:field.label,name,unit:units[index]||'',rawQuantity:quantities[index]||''});});});return items;
+}
+function summarizeWorkGroupV49(group){
+ const rows=workGroupRowsV49(group),types=new Map(),items=new Map(),categories=new Set();let unknown=0;
+ rows.forEach(row=>{
+  const type=getFirstValue(row,['ประเภทการทำงาน'])||'-',category=getFirstValue(row,['Category']);if(category)categories.add(category);
+  if(!types.has(type))types.set(type,{name:type,targets:[]});
+  splitPipeValues(getFirstValue(row,['Target Name','สัตว์วิเศษ/พืชผัก'])).filter(Boolean).forEach(target=>{if(!types.get(type).targets.includes(target))types.get(type).targets.push(target);});
+  workRowItemsV49(row).forEach(item=>{
+   const quantity=workQuantityPartsV49(item.rawQuantity),key=JSON.stringify([item.kind,item.name,item.unit,quantity?'numeric':'raw-'+(++unknown)]);
+   if(items.has(key)){const current=items.get(key);current.quantity=addWorkQuantityV49(current.quantity,quantity);}
+   else items.set(key,{...item,quantity});
+  });
+ });
+ return {rows,workIds:rows.map(row=>historyRowKey(row)).filter(Boolean).sort(),categories:[...categories],types:[...types.values()].sort((a,b)=>{const ai=WL_TYPES.indexOf(a.name),bi=WL_TYPES.indexOf(b.name);return (ai<0?WL_TYPES.length:ai)-(bi<0?WL_TYPES.length:bi);}),items:[...items.values()].map(item=>{const {quantity,...value}=item;return {...value,displayQuantity:quantity?formatWorkQuantityV49(quantity):(item.rawQuantity||'-')};})};
+}
+function renderWorkRecordTypesV49(summary){
+ return `<ul class="work-record-types-v49">${summary.types.map(type=>`<li data-work-type="${esc(type.name)}"><strong>${esc(type.name)}</strong>${type.targets.length?`<span>${type.targets.map(esc).join(' • ')}</span>`:''}</li>`).join('')}</ul>`;
+}
+function renderWorkRecordItemsV49(summary){
+ if(!summary.items.length)return '';
+ const kinds=[...new Set(summary.items.map(item=>item.kind))];
+ return `<div class="work-record-items-v49">${kinds.map(kind=>{const items=summary.items.filter(item=>item.kind===kind);return `<div class="work-record-item-line-v49"><strong>${esc(items[0].label)}</strong><span>${items.map(item=>`<span class="work-record-item-v49" data-item-kind="${esc(item.kind)}" data-item-name="${esc(item.name)}" data-item-unit="${esc(item.unit)}"><span>${esc(item.name)}</span> <b>${esc(item.displayQuantity)}</b>${item.unit?' '+esc(item.unit):''}</span>`).join('<span class="work-record-separator-v49"> • </span>')}</span></div>`;}).join('')}</div>`;
+}
+function renderWorkRecordPhotosV49(urls){
+ if(!urls.length)return '';
+ return `<div class="work-record-photos-v49">${urls.map((url,index)=>`<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="เปิดรูปการทำงาน ${index+1}"><img src="${esc(url)}" alt="รูปการทำงาน ${index+1}" loading="lazy"></a>`).join('')}</div>`;
+}
+function workGroupPendingRequestV49(group){return deleteRequests.find(row=>isGroupDeleteRequestV49(row)&&historyStatus(row)==='PENDING'&&getFirstValue(row,['Group Key'])===group.key);}
+function renderWorkRecordActionV49(group,allowDelete,summary){
+ if(!allowDelete||group.mode==='deleted'||group.state==='cancelled'||!summary.workIds.length)return '';
+ const pending=workGroupPendingRequestV49(group),key=esc(JSON.stringify(group.key));
+ const button=isGoogleAdmin?`<button class="admin-cancel-btn" type="button" onclick="cancelWorkGroupV49(${key})">🗑 ลบบันทึกโดย Admin</button>`:(pending?'<button class="admin-cancel-btn delete-request-pending" type="button" disabled>⏳ รอ Admin อนุมัติการลบ</button>':`<button class="admin-cancel-btn" type="button" onclick="requestDeleteWorkGroupV49(${key})">✉ ขอลบบันทึก</button>`);
+ return `<div class="work-record-actions-v49">${button}</div>`;
+}
+function renderWorkRecordStateV49(group){
+ const deleted=group.mode==='deleted',cancelled=group.state==='cancelled';if(!deleted&&!cancelled)return '';
+ const values=[...new Set(workGroupRowsV49(group).map(row=>deleted?[getFirstValue(row,['Deleted At','วันที่ลบ']),getFirstValue(row,['Delete Reason','Cancel Reason'])].filter(Boolean).join(' · '):[getFirstValue(row,['Cancel By','Cancelled By']),getFirstValue(row,['Cancel Reason'])].filter(Boolean).join(' · ')).filter(Boolean))];
+ return values.length?`<div class="work-record-state-v49">${values.map(esc).join(' • ')}</div>`:'';
 }
 function renderWorkHistoryGroupV48(group,allowDelete=true){
- const row=group.rows[0],cancelled=group.state==='cancelled'||group.mode==='deleted';
- const photos=renderWorkPhotos(group.photoUrls.join(' | '),getFirstValue(row,['Work ID'])||'');
- return `<article class="work-history-card work-history-group-v48 ${cancelled?'is-cancelled':''}"><header class="work-history-group-header-v48"><div class="work-history-recorder-v48"><small>ผู้ลงบันทึก</small><strong>${esc(group.recorder)}</strong></div><div class="work-history-when-v48"><span class="work-date">${esc(workHistoryDateLabel(row))}</span><span class="work-history-day-v48"><small>วันผู้วิเศษ</small> ${esc(group.activity.wizardDay)}</span></div></header>${photos}<div class="work-history-main work-history-entries-v48">${group.rows.map(entry=>renderWorkHistoryEntryV48(entry,allowDelete,group.mode)).join('')}</div></article>`;
+ const row=group.rows[0],summary=summarizeWorkGroupV49(group),cancelled=group.state==='cancelled'||group.mode==='deleted';
+ const status=group.mode==='deleted'?'ลบแล้ว':(group.state==='cancelled'?'ยกเลิกแล้ว':'');
+ return `<article class="work-history-card work-history-group-v48 work-record-v49 ${cancelled?'is-cancelled':''}" data-work-ids="${esc(JSON.stringify(summary.workIds))}"><header class="work-history-group-header-v48"><div class="work-history-recorder-v48"><strong>${esc(group.recorder)}</strong>${summary.categories.length?`<span class="work-record-categories-v49">${summary.categories.map(esc).join(' • ')}</span>`:''}</div><div class="work-history-when-v48"><span class="work-date">${esc(workHistoryDateLabel(row))}</span><span class="work-history-day-v48">${esc(group.activity.wizardDay)}</span>${status?`<span class="work-status-cancelled">${status}</span>`:''}</div></header>${renderWorkRecordTypesV49(summary)}${renderWorkRecordItemsV49(summary)}${renderWorkRecordPhotosV49(group.photoUrls)}${renderWorkRecordStateV49(group)}${renderWorkRecordActionV49(group,allowDelete,summary)}</article>`;
 }
 function renderWorkHistory(rows, allowDelete=true){
  if(!rows.length)return `<div class="work-history-empty"><div class="history-icon">✦</div><h3>ยังไม่มีประวัติการทำงาน</h3><p>เมื่อมีการบันทึก WORK LOG รายการจะปรากฏที่นี่โดยอัตโนมัติ</p></div>`;
@@ -2347,10 +2397,16 @@ function renderDeletedHistory(rows){
  return `<div class="history-list">${groupWorkHistoryV48(rows,'deleted').map(group=>renderWorkHistoryGroupV48(group,false)).join('')}</div>`;
 }
 
+function renderGroupDeleteRequestV49(request){
+ const requestId=getFirstValue(request,['Request ID']),rows=workGroupSnapshotRowsV49(request),groups=groupWorkHistoryV48(rows),group=groups[0];
+ const summary=group?summarizeWorkGroupV49(group):null,ids=workGroupRequestIdsV49(request);
+ return `<article class="work-history-card work-request-v49" data-request-id="${esc(requestId)}"><div class="work-history-top"><span class="work-id">${esc(requestId)}</span><span class="work-category">${ids.length} งาน</span><span class="work-date">${esc(getFirstValue(request,['Requested At'])||'-')}</span></div><h4>คำขอลบบันทึก</h4>${group?`<div class="work-record-state-v49">${esc(group.recorder)} · ${esc(workHistoryDateLabel(group.rows[0]))}</div>${renderWorkRecordTypesV49(summary)}`:''}<div class="work-history-meta"><div><small>ผู้ขอลบ</small><b>${esc(getFirstValue(request,['ผู้ขอลบ'])||'-')}</b></div><div><small>เหตุผล</small><b>${esc(getFirstValue(request,['เหตุผล'])||'-')}</b></div></div><div class="work-history-actions"><button class="admin-cancel-btn" type="button" onclick="approveDeleteRequest(${esc(JSON.stringify(requestId))})">✓ อนุมัติ</button><button class="admin-action-btn" type="button" onclick="rejectDeleteRequest(${esc(JSON.stringify(requestId))})">✕ ไม่อนุมัติ</button></div></article>`;
+}
 function renderDeleteRequests(rows){
  const pending=rows.filter(r=>historyStatus(r)==='PENDING');
  if(!pending.length)return `<div class="admin-empty">ไม่มีคำขอลบที่รออนุมัติ</div>`;
  return `<div class="history-list">${[...pending].reverse().map(r=>{
+  if(isGroupDeleteRequestV49(r))return renderGroupDeleteRequestV49(r);
   const requestId=getFirstValue(r,['Request ID'])||'-', workId=getFirstValue(r,['Work ID'])||'-';
   const requester=getFirstValue(r,['ผู้ขอลบ'])||'-', reason=getFirstValue(r,['เหตุผล'])||'-';
   const requestedAt=getFirstValue(r,['Requested At'])||'-';
@@ -2366,8 +2422,162 @@ function historyLocalTime(){return new Intl.DateTimeFormat('en-GB',{timeZone:'As
 function renderReviewedDeleteRequests(rows){
  const reviewed=rows.filter(r=>['APPROVED','REJECTED'].includes(historyStatus(r)));
  if(!reviewed.length)return '<div class="admin-empty">ยังไม่มีประวัติการพิจารณาคำขอ</div>';
- return `<div class="history-list">${[...reviewed].reverse().map(r=>`<article class="work-history-card admin-review-card"><div class="work-history-top"><span class="work-id">${esc(getFirstValue(r,['Request ID']))}</span><span class="work-category">${esc(getFirstValue(r,['Work ID']))}</span><span class="admin-reviewed-status ${historyStatus(r)==='REJECTED'?'rejected':''}">${historyStatus(r)==='APPROVED'?'อนุมัติแล้ว':'ไม่อนุมัติ'}</span><span class="work-date">${esc(getFirstValue(r,['Reviewed At'])||'-')}</span></div><div class="work-history-meta"><div><small>ผู้ขอลบ</small><b>${esc(getFirstValue(r,['ผู้ขอลบ'])||'-')}</b></div><div><small>เหตุผลที่ขอลบ</small><b>${esc(getFirstValue(r,['เหตุผล'])||'-')}</b></div><div><small>หมายเหตุ Admin</small><b>${esc(getFirstValue(r,['Admin Reason'])||'-')}</b></div></div></article>`).join('')}</div>`;
+ return `<div class="history-list">${[...reviewed].reverse().map(r=>`<article class="work-history-card admin-review-card"><div class="work-history-top"><span class="work-id">${esc(getFirstValue(r,['Request ID']))}</span><span class="work-category">${esc(isGroupDeleteRequestV49(r)?workGroupRequestIdsV49(r).length+' งาน':getFirstValue(r,['Work ID']))}</span><span class="admin-reviewed-status ${historyStatus(r)==='REJECTED'?'rejected':''}">${historyStatus(r)==='APPROVED'?'อนุมัติแล้ว':'ไม่อนุมัติ'}</span><span class="work-date">${esc(getFirstValue(r,['Reviewed At'])||'-')}</span></div><div class="work-history-meta"><div><small>ผู้ขอลบ</small><b>${esc(getFirstValue(r,['ผู้ขอลบ'])||'-')}</b></div><div><small>เหตุผลที่ขอลบ</small><b>${esc(getFirstValue(r,['เหตุผล'])||'-')}</b></div><div><small>หมายเหตุ Admin</small><b>${esc(getFirstValue(r,['Admin Reason'])||'-')}</b></div></div></article>`).join('')}</div>`;
 }
+const WORK_GROUP_FIELDS_V49=['Work ID','Client Request ID','Batch Size','Batch Position','Work Log Version','Category','ประเภทการทำงาน','Target ID','Target Name','ผู้ลงบันทึก','วันที่ (มักเกิ้ล)','เวลา (มักเกิ้ล)','เวลา (IC)','วันผู้วิเศษ','ของที่ใช้','จำนวนของที่ใช้','ของที่ได้รับ','จำนวนของที่ได้รับ','เบิกคลังชมรม','จำนวนที่เบิก','หน่วยที่เบิก','รายการที่ได้รับ','รายการรับเข้า','รายการที่รับเข้า','จำนวนที่ได้รับ','หน่วยที่ได้รับ','รูปการทำงาน','Work Photo','Photo','Image','Status','Cancel By','Cancelled By','Cancel Reason','หน่วยของที่ใช้','หน่วยที่ใช้','หน่วยของที่ได้รับ'];
+const WORK_GROUP_CONFIRM_KEY_V49='mba.history.groups.v49.'+SHEET_ID;
+let workGroupDeletedIdsV49=new Set(),workGroupRequestStatesV49=new Map(),workGroupPendingOperationV49=null;
+function isGroupDeleteRequestV49(row){return getFirstValue(row,['Group History Version'])==='4.9';}
+function workGroupRequestIdsV49(row){
+ try{const values=JSON.parse(getFirstValue(row,['Group Work IDs']));if(!Array.isArray(values)||!values.length)return [];const ids=values.map(historyKey).filter(Boolean).sort();return new Set(ids).size===values.length?ids:[];}catch(e){return [];}
+}
+function workGroupSnapshotRowsV49(row){
+ try{const snapshot=JSON.parse(getFirstValue(row,['Group Snapshot']));if(!Array.isArray(snapshot)||snapshot.length!==2||!Array.isArray(snapshot[1]))return [];return snapshot[1].map(tuple=>{if(!Array.isArray(tuple)||tuple.length!==WORK_GROUP_FIELDS_V49.length)throw new Error('Invalid snapshot');return Object.fromEntries(WORK_GROUP_FIELDS_V49.map((field,index)=>[field,String(tuple[index]??'')]));});}catch(e){return [];}
+}
+function initGroupHistoryV49(){
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(WORK_GROUP_CONFIRM_KEY_V49)||'{}');
+  if(Array.isArray(saved.deletedIds))workGroupDeletedIdsV49=new Set(saved.deletedIds.filter(id=>typeof id==='string'&&id===historyKey(id)&&id));
+  if(Array.isArray(saved.requests))saved.requests.forEach(entry=>{if(Array.isArray(entry)&&typeof entry[0]==='string'&&entry[1]&&['APPROVED','REJECTED'].includes(entry[1].Status))workGroupRequestStatesV49.set(historyKey(entry[0]),entry[1]);});
+  const pending=saved.pending;
+  if(pending&&/^[a-f0-9]{32,64}$/.test(pending.operationId)&&['cancelWorkGroup','requestDeleteGroup','approveDeleteGroup','rejectDeleteGroup'].includes(pending.action)&&pending.expected&&typeof pending.expected.snapshot==='string'&&pending.expected.snapshot.length<=45000){
+   const payload={action:pending.action};['groupKey','workIds','expectedFingerprint','requestId','reason','requester','issuedAt'].forEach(key=>{if(pending.payload&&Object.prototype.hasOwnProperty.call(pending.payload,key))payload[key]=pending.payload[key];});
+   workGroupPendingOperationV49={operationId:pending.operationId,action:pending.action,issuedAt:String(pending.issuedAt||pending.payload?.issuedAt||''),payload,expected:pending.expected};
+  }
+ }catch(e){}
+ renderGroupHistoryRecoveryV49();
+}
+function persistGroupHistoryV49(){
+ try{sessionStorage.setItem(WORK_GROUP_CONFIRM_KEY_V49,JSON.stringify({deletedIds:[...workGroupDeletedIdsV49],requests:[...workGroupRequestStatesV49],pending:workGroupPendingOperationV49}));}catch(e){console.warn('Group history confirmation remains in memory');}
+}
+function renderGroupHistoryRecoveryV49(){
+ const banner=document.getElementById('workGroupRecoveryV49');if(!banner)return;
+ banner.hidden=!workGroupPendingOperationV49||historyOperationBusy;
+ banner.innerHTML=workGroupPendingOperationV49?'<span>รอตรวจสอบผลคำสั่ง</span><button type="button" onclick="checkPendingGroupHistoryV49()">ตรวจสอบผล</button>':'';
+}
+function clearPendingGroupHistoryV49(operationId){
+ if(workGroupPendingOperationV49?.operationId===operationId){workGroupPendingOperationV49=null;persistGroupHistoryV49();renderGroupHistoryRecoveryV49();}
+}
+async function checkPendingGroupHistoryV49(){
+ if(historyOperationBusy||!workGroupPendingOperationV49)return;const pending=workGroupPendingOperationV49;setHistoryBusy(true,'กำลังตรวจสอบผลคำสั่ง…');
+ try{
+  const value=pending.expected,expected=await workGroupExpectedFromRequestV49({'Group Snapshot':value.snapshot,'Group Work IDs':JSON.stringify(value.workIds),'Group Key':value.groupKey,'Group Fingerprint':value.groupFingerprint});
+  const result=await readGroupHistoryReceiptV49(pending.operationId,pending.action,pending.issuedAt);
+  if(result?.groupHistoryVersion==='4.9'&&result.operationId===pending.operationId&&result.action===pending.action&&String(result.issuedAt||'')===pending.issuedAt&&result.ok===false){if(!result.retryUnsafe&&!result.uncertain)clearPendingGroupHistoryV49(pending.operationId);throw new Error(result.error||'ฐานข้อมูลปฏิเสธคำสั่ง');}
+  if(!groupHistoryReceiptMatchesV49(result,pending.payload,expected,pending.operationId,pending.issuedAt))throw new Error('ยังยืนยันผลคำสั่งไม่ได้ กรุณาตรวจสอบอีกครั้ง');
+  rememberGroupHistoryResultV49(result,pending.payload,expected);clearPendingGroupHistoryV49(pending.operationId);await refreshAdminHistory();alert('ยืนยันผลคำสั่งแล้ว');
+ }catch(e){alert(e.message);}finally{setHistoryBusy(false);}
+}
+function canonicalWorkGroupValueV49(row,field){
+ const raw=String(row[field]??'').trim();if(field==='Work ID')return historyKey(raw);
+ if(field==='วันที่ (มักเกิ้ล)')return parseMuggleDateDisplay(formatWorkDate(raw))||raw;
+ if(field==='เวลา (มักเกิ้ล)'||field==='เวลา (IC)')return workHistoryMinuteV48(raw)||raw;
+ return raw;
+}
+async function workGroupDigestV49(text){
+ if(!window.crypto?.subtle||typeof TextEncoder==='undefined')throw new Error('กรุณาเปิดเว็บไซต์ผ่าน HTTPS เพื่อดำเนินการ');
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+}
+async function workGroupExpectedV49(group){
+ const rows=workGroupRowsV49(group).slice().sort((a,b)=>historyRowKey(a)<historyRowKey(b)?-1:historyRowKey(a)>historyRowKey(b)?1:0),workIds=rows.map(row=>historyRowKey(row));
+ if(!workIds.length||workIds.length>200||workIds.some(id=>!id)||new Set(workIds).size!==workIds.length)throw new Error('ไม่สามารถตรวจสอบรายการในบันทึกนี้ได้');
+ const groups=groupWorkHistoryV48(rows);if(groups.length!==1||groups[0].key!==group.key)throw new Error('ข้อมูลบันทึกเปลี่ยนแล้ว กรุณารีเฟรชประวัติ');
+ const snapshot=JSON.stringify([group.key,rows.map(row=>WORK_GROUP_FIELDS_V49.map(field=>canonicalWorkGroupValueV49(row,field)))]);
+ if(snapshot.length>45000)throw new Error('บันทึกนี้มีข้อมูลเกินขนาดที่รองรับ');
+ return {groupKey:group.key,workIds,groupFingerprint:await workGroupDigestV49(snapshot),snapshot,rows};
+}
+async function workGroupExpectedFromRequestV49(row){
+ const rows=workGroupSnapshotRowsV49(row),groups=groupWorkHistoryV48(rows),ids=workGroupRequestIdsV49(row),key=getFirstValue(row,['Group Key']);
+ if(groups.length!==1||groups[0].key!==key||!ids.length)throw new Error('ข้อมูลคำขอไม่ครบ กรุณารีเฟรชประวัติ');
+ const expected=await workGroupExpectedV49(groups[0]);
+ if(JSON.stringify(expected.workIds)!==JSON.stringify(ids)||expected.groupFingerprint!==getFirstValue(row,['Group Fingerprint']))throw new Error('ข้อมูลคำขอเปลี่ยนแล้ว กรุณารีเฟรชประวัติ');
+ return expected;
+}
+function groupHistoryReceiptJsonpV49(operationId,operationAction,issuedAt){
+ return new Promise((resolve,reject)=>{
+  const callback='mbaGroupHistory_'+historyOperationId(),script=document.createElement('script');let timer;
+  const cleanup=()=>{clearTimeout(timer);script.remove();delete window[callback];};
+  window[callback]=data=>{cleanup();resolve(data);};script.onerror=()=>{cleanup();reject(new Error('ไม่สามารถอ่านสถานะคำสั่ง'));};
+  script.src=WORKLOG_API_URL+'?'+new URLSearchParams({action:'groupHistoryReceipt',operationId,operationAction,issuedAt,callback,cb:String(Date.now())});
+  timer=setTimeout(()=>{cleanup();reject(new Error('หมดเวลาตรวจสอบคำสั่ง'));},4500);document.head.appendChild(script);
+ });
+}
+async function readGroupHistoryReceiptV49(operationId,operationAction,issuedAt){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);
+ try{const response=await fetch(WORKLOG_API_URL+'?'+new URLSearchParams({action:'groupHistoryReceipt',operationId,operationAction,issuedAt,cb:String(Date.now())}),{signal:controller.signal,cache:'no-store'});if(response.ok)return await response.json();}catch(e){}finally{clearTimeout(timer);}
+ return groupHistoryReceiptJsonpV49(operationId,operationAction,issuedAt);
+}
+function groupHistoryReceiptMatchesV49(result,payload,expected,operationId,issuedAt=payload.issuedAt||''){
+ if(!result||result.groupHistoryVersion!=='4.9'||result.operationId!==operationId||String(result.issuedAt||'')!==issuedAt||result.action!==payload.action||result.ok!==true||result.committed!==true||result.stockChanged!==false)return false;
+ if(result.groupKey!==expected.groupKey||result.groupFingerprint!==expected.groupFingerprint||!Array.isArray(result.workIds)||JSON.stringify(result.workIds)!==JSON.stringify(expected.workIds))return false;
+ const deleting=['cancelWorkGroup','approveDeleteGroup'].includes(payload.action),status=payload.action==='requestDeleteGroup'?'PENDING':payload.action==='rejectDeleteGroup'?'REJECTED':'APPROVED';
+ if(result.deleted!==deleting||result.status!==status)return false;
+ if(payload.requestId&&result.requestId!==payload.requestId)return false;
+ if(payload.action==='requestDeleteGroup'&&!String(result.requestId||'').trim())return false;
+ return true;
+}
+async function groupHistoryApiV49(payload,expected){
+ if(workGroupPendingOperationV49)throw new Error('มีคำสั่งที่รอตรวจสอบผล กรุณากดตรวจสอบผลก่อน');
+ const operationId=historyOperationId(),issuedAt=new Date().toISOString(),wire={...payload,groupHistoryVersion:'4.9',operationId,issuedAt};
+ if(payload.action!=='requestDeleteGroup'){if(!isGoogleAdmin||!ADMIN_PASSWORD_SESSION)throw new Error('กรุณาเข้าสู่ระบบ Admin ก่อน');wire.password=ADMIN_PASSWORD_SESSION;}
+ const safePayload={action:payload.action,issuedAt};['groupKey','workIds','expectedFingerprint','requestId','reason','requester'].forEach(key=>{if(Object.prototype.hasOwnProperty.call(payload,key))safePayload[key]=payload[key];});
+ workGroupPendingOperationV49={operationId,action:payload.action,issuedAt,payload:safePayload,expected:{groupKey:expected.groupKey,workIds:expected.workIds,groupFingerprint:expected.groupFingerprint,snapshot:expected.snapshot}};persistGroupHistoryV49();renderGroupHistoryRecoveryV49();
+ const envelope=result=>result&&result.pending!==true&&result.groupHistoryVersion==='4.9'&&result.operationId===operationId&&result.issuedAt===issuedAt&&result.action===payload.action&&typeof result.ok==='boolean';
+ let result=null,incompatible=false;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ // Exactly one POST; all confirmation attempts after transport loss are read-only.
+ try{const response=await fetch(WORKLOG_API_URL,{method:'POST',body:new URLSearchParams({payload:JSON.stringify(wire)}),signal:controller.signal});if(response.ok){const data=await response.json();if(envelope(data))result=data;else if(data?.pending!==true){incompatible=true;if(data?.ok===false&&data.groupHistoryVersion!=='4.9'&&!data.retryUnsafe&&!data.uncertain)clearPendingGroupHistoryV49(operationId);}}}catch(e){console.warn('Group history POST response unavailable; checking receipt');}finally{clearTimeout(timer);}
+ if(!result&&!incompatible){for(let attempt=0;attempt<5&&!result;attempt++){try{const data=await readGroupHistoryReceiptV49(operationId,payload.action,issuedAt);if(envelope(data))result=data;}catch(e){}if(!result&&attempt<4)await new Promise(resolve=>setTimeout(resolve,1000));}}
+ if(!result)throw new Error(incompatible?'กรุณาอัปเดต Apps Script เป็น V4.9 ก่อนจัดการบันทึก':'ยังยืนยันผลคำสั่งไม่ได้ กรุณารีเฟรชประวัติก่อนลองอีกครั้ง');
+ if(!result.ok){if(!result.retryUnsafe&&!result.uncertain)clearPendingGroupHistoryV49(operationId);throw new Error(result.error||'ฐานข้อมูลปฏิเสธคำสั่ง');}
+ if(!groupHistoryReceiptMatchesV49(result,payload,expected,operationId,issuedAt))throw new Error('ผลยืนยันไม่ตรงกับบันทึกครบชุด กรุณารีเฟรชประวัติ');
+ return result;
+}
+function rememberGroupHistoryResultV49(result,payload,expected){
+ historyReadEpoch++;const now=historyLocalTime(),rid=historyKey(result.requestId||payload.requestId);
+ if(payload.action==='requestDeleteGroup'){
+  const existing=deleteRequests.find(row=>historyRowKey(row,'Request ID')===rid),row={...(existing||{'Request ID':result.requestId,'Work ID':expected.workIds[0],'Status':'PENDING','Requested At':result.requestedAt||now,'Group Work IDs':JSON.stringify(expected.workIds),'Group Key':expected.groupKey,'Group Fingerprint':expected.groupFingerprint,'Group Snapshot':expected.snapshot,'Group History Version':'4.9'}),'ผู้ขอลบ':result.requester??existing?.['ผู้ขอลบ']??(result.duplicate?'-':payload.requester),'เหตุผล':result.requestReason??existing?.['เหตุผล']??(result.duplicate?'-':payload.reason)};
+  if(existing)deleteRequests=deleteRequests.map(value=>historyRowKey(value,'Request ID')===rid?row:value);else deleteRequests.push(row);historyConfirmed.set('req:'+rid,{kind:'request',id:rid,row,status:'PENDING',expires:Infinity});
+ }
+ if(result.deleted){
+  const ids=new Set(expected.workIds),reason=result.adminReason??payload.reason??'อนุมัติคำขอลบ';
+  expected.workIds.forEach(id=>{
+   const source=worklogs.find(row=>historyRowKey(row)===id)||expected.rows.find(row=>historyRowKey(row)===id);
+   const archived=deletedWorklogs.find(row=>historyRowKey(row)===id)||(source?{...source,'Deleted At':result.deletedAt||now,'Deleted By':'Password Admin','Delete Reason':reason,'Delete Source':payload.action==='cancelWorkGroup'?'ADMIN GROUP':'DELETE REQUEST GROUP','Delete Request ID':result.requestId||'','Delete Without Stock':'YES'}:null);
+   if(archived&&!deletedWorklogs.some(row=>historyRowKey(row)===id))deletedWorklogs.push(archived);
+   workGroupDeletedIdsV49.add(id);historyConfirmed.set('work:'+id,{kind:'work',id,row:archived,expires:Infinity});
+  });worklogs=worklogs.filter(row=>!ids.has(historyRowKey(row)));
+ }
+ const updates=Array.isArray(result.updatedRequests)?result.updatedRequests.slice():[];
+ if(rid&&['approveDeleteGroup','rejectDeleteGroup'].includes(payload.action)&&!updates.some(update=>historyKey(update.requestId)===rid))updates.push({requestId:result.requestId||payload.requestId,status:result.status,reviewedAt:result.reviewedAt});
+ updates.forEach(update=>{
+  const id=historyKey(update.requestId);if(!id||!['APPROVED','REJECTED'].includes(update.status))return;
+  const metadata={Status:update.status,'Reviewed At':update.reviewedAt||result.reviewedAt||now,'Reviewed By':'Admin','Admin Reason':update.adminReason??result.adminReason??payload.reason??''};
+  workGroupRequestStatesV49.set(id,metadata);deleteRequests=deleteRequests.map(row=>historyRowKey(row,'Request ID')===id?{...row,...metadata}:row);
+  const row=deleteRequests.find(row=>historyRowKey(row,'Request ID')===id);if(row)historyConfirmed.set('req:'+id,{kind:'request',id,row,status:update.status,expires:Infinity});
+ });
+ persistGroupHistoryV49();render();
+}
+async function performGroupHistoryActionV49(payload,expected,successMessage){
+ if(historyOperationBusy)return;if(payload.action!=='requestDeleteGroup'&&!isGoogleAdmin){alert('กรุณาเข้าสู่ระบบ Admin ก่อน');return;}
+ setHistoryBusy(true,'กำลังดำเนินการและตรวจสอบฐานข้อมูล…');
+ try{const result=await groupHistoryApiV49(payload,expected);rememberGroupHistoryResultV49(result,payload,expected);clearPendingGroupHistoryV49(result.operationId);const refreshed=await refreshAdminHistory();alert((typeof successMessage==='function'?successMessage(result):successMessage)+(refreshed===false?'\nบางแท็บยังอ่านข้อมูลล่าสุดไม่ได้':''));}
+ catch(e){if(String(e.message).includes('Password ไม่ถูกต้อง'))logoutAdmin();alert('ดำเนินการไม่สำเร็จ: '+e.message);if(!String(e.message).includes('Password ไม่ถูกต้อง'))refreshAdminHistory().catch(()=>{});}
+ finally{setHistoryBusy(false);}
+}
+async function cancelWorkGroupV49(groupKey){
+ if(historyOperationBusy||!isGoogleAdmin)return;const group=groupWorkHistoryV48(worklogs).find(value=>value.key===groupKey);if(!group){alert('ไม่พบบันทึก กรุณารีเฟรชประวัติ');return;}
+ if(!confirm(`ลบบันทึกของ ${group.recorder} วันที่ ${workHistoryDateLabel(group.rows[0])} ทั้งหมด ${workGroupRowsV49(group).length} งานใช่หรือไม่?`))return;
+ const reason=prompt('กรุณาระบุเหตุผลการลบ:','กรอกข้อมูลผิด / รายการซ้ำ');if(!reason||!reason.trim())return;
+ try{const expected=await workGroupExpectedV49(group);await performGroupHistoryActionV49({action:'cancelWorkGroup',groupKey:expected.groupKey,workIds:expected.workIds,expectedFingerprint:expected.groupFingerprint,reason:reason.trim()},expected,'ลบบันทึกสำเร็จ');}catch(e){alert(e.message);}
+}
+async function requestDeleteWorkGroupV49(groupKey){
+ if(historyOperationBusy)return;const group=groupWorkHistoryV48(worklogs).find(value=>value.key===groupKey);if(!group){alert('ไม่พบบันทึก กรุณารีเฟรชประวัติ');return;}
+ if(workGroupPendingRequestV49(group)){alert('มีคำขอลบที่รออนุมัติอยู่แล้ว');return;}
+ const requester=prompt('ชื่อผู้ขอลบบันทึก:');if(!requester||!requester.trim())return;const reason=prompt('เหตุผลที่ต้องการขอลบ:','กรอกข้อมูลผิด / รายการซ้ำ');if(!reason||!reason.trim())return;
+ try{const expected=await workGroupExpectedV49(group);await performGroupHistoryActionV49({action:'requestDeleteGroup',groupKey:expected.groupKey,workIds:expected.workIds,expectedFingerprint:expected.groupFingerprint,requester:requester.trim(),reason:reason.trim()},expected,result=>result.duplicate?'มีคำขอลบที่รออนุมัติอยู่แล้ว':'ส่งคำขอลบสำเร็จ');}catch(e){alert(e.message);}
+}
+
 function historyOperationId(){if(!globalThis.crypto?.getRandomValues)throw new Error('กรุณาเปิดเว็บไซต์ผ่าน HTTPS เพื่อดำเนินการ');return Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>b.toString(16).padStart(2,'0')).join('');}
 function historyReceiptJsonp(operationId){
  return new Promise((resolve,reject)=>{
@@ -2401,7 +2611,7 @@ async function historyApi(payload){
  return result;
 }
 function setHistoryBusy(busy,message='กำลังดำเนินการ…'){
- historyOperationBusy=busy;const banner=document.getElementById('historyOperationStatus');if(banner){banner.hidden=!busy;banner.textContent=message;}
+ historyOperationBusy=busy;const banner=document.getElementById('historyOperationStatus');if(banner){banner.hidden=!busy;banner.textContent=message;}renderGroupHistoryRecoveryV49();
 }
 function rememberHistoryResult(result,payload){
  // Update the affected rows only after an authoritative acknowledgement.
@@ -2433,6 +2643,7 @@ function rememberHistoryResult(result,payload){
 }
 function mergeConfirmedHistory(sheet,rows){
  const now=Date.now();let out=rows.slice();
+ if(sheet==='WORK LOG')out=out.filter(row=>!workGroupDeletedIdsV49.has(historyRowKey(row)));
  for(const [key,entry] of historyConfirmed){
   if(entry.expires<now){historyConfirmed.delete(key);continue;}
   if(entry.kind==='work'){
@@ -2447,6 +2658,7 @@ function mergeConfirmedHistory(sheet,rows){
   if(entry.kind==='inventory'&&sheet==='DELETED INVENTORY HISTORY'&&!out.some(r=>historyRowKey(r)===entry.id))out.push(entry.row);
   if(entry.kind==='fermentation'&&sheet==='FERMENTATION HISTORY')out=out.filter(r=>historyRowKey(r,'Batch ID')!==entry.id);
  }
+ if(sheet==='DELETE REQUESTS')out=out.map(row=>{const state=workGroupRequestStatesV49.get(historyRowKey(row,'Request ID'));return state?{...row,...state}:row;});
  return out;
 }
 function applyHistoryRead(sheet,settled){
@@ -2489,6 +2701,12 @@ async function requestDeleteWork(workId){
 }
 async function approveDeleteRequest(requestId){
  if(historyOperationBusy||!isGoogleAdmin)return;
+ const request=deleteRequests.find(row=>historyRowKey(row,'Request ID')===historyKey(requestId));
+ if(request&&isGroupDeleteRequestV49(request)){
+  if(!confirm('อนุมัติคำขอและลบบันทึกนี้พร้อมงานทั้งหมดใช่หรือไม่?'))return;
+  const reason=prompt('เหตุผล/หมายเหตุของแอดมิน:','อนุมัติคำขอลบ');if(reason===null)return;
+  try{const expected=await workGroupExpectedFromRequestV49(request);await performGroupHistoryActionV49({action:'approveDeleteGroup',requestId,reason:reason.trim()},expected,'อนุมัติและลบบันทึกสำเร็จ');}catch(e){alert(e.message);}return;
+ }
  if(!confirm('อนุมัติคำขอและลบประวัติการทำงานนี้ใช่หรือไม่?'))return;
  const reason=prompt('เหตุผล/หมายเหตุของแอดมิน:', 'อนุมัติคำขอลบ');if(reason===null)return;
  await performHistoryAction({action:'approveDeleteRequest',requestId,reason:reason.trim()},'อนุมัติและลบประวัติสำเร็จ');
@@ -2496,6 +2714,10 @@ async function approveDeleteRequest(requestId){
 async function rejectDeleteRequest(requestId){
  if(historyOperationBusy||!isGoogleAdmin)return;
  const reason=prompt('เหตุผลที่ไม่อนุมัติ:', 'ไม่อนุมัติ');if(reason===null)return;
+ const request=deleteRequests.find(row=>historyRowKey(row,'Request ID')===historyKey(requestId));
+ if(request&&isGroupDeleteRequestV49(request)){
+  try{const expected=await workGroupExpectedFromRequestV49(request);await performGroupHistoryActionV49({action:'rejectDeleteGroup',requestId,reason:reason.trim()},expected,'ไม่อนุมัติคำขอแล้ว');}catch(e){alert(e.message);}return;
+ }
  await performHistoryAction({action:'rejectDeleteRequest',requestId,reason:reason.trim()},'ไม่อนุมัติคำขอแล้ว');
 }
 function openAdmin(){
@@ -2713,7 +2935,7 @@ function updateWorkCategory(input){
  el.querySelector('.wl-targets').hidden=false;el.querySelector('.wl-target-label').textContent=wlTargetLabel(rule.target);
  el.querySelector('.wl-types').hidden=false;
  el.querySelector('.wl-type-list').innerHTML=rule.types.map(type=>`<label class="wl-type-option"><input type="checkbox" class="wl-type-choice" value="${esc(type)}" onchange="updateWorkTypeSelection(this)" disabled><span>${esc(type)}</span></label>`).join('');
- el.querySelector('.wl-item-list').innerHTML='';el.querySelector('.wl-items').dataset.workType=rule.receivedType;
+ el.querySelector('.wl-item-list').innerHTML='';delete el.querySelector('.wl-item-list').dataset.cropBoundV491;el.querySelector('.wl-items').dataset.workType=rule.receivedType;
  renderSelectedTargetPreview(el);markWorkLogFormDirty();
 }
 function updateWorkTypeSelection(input){
@@ -2726,19 +2948,48 @@ function wlRefreshTypeGateV47(el,clearTypesIfEmpty=false){
  const rule=wlCategoryRule(el),targets=wlValidTargetsV47(el),enabled=!!rule&&targets.length>0&&targets.length===el.wlSelected.size;
  const list=el.querySelector('.wl-types');list.hidden=!rule;list.classList.toggle('is-unavailable',!enabled);
  el.querySelectorAll('.wl-type-choice').forEach(input=>{if(clearTypesIfEmpty&&!el.wlSelected.size)input.checked=false;input.disabled=!enabled;input.closest('label').classList.toggle('is-selected',input.checked);});
- const received=!!rule&&enabled&&wlSelectedTypesV47(el).includes(rule.receivedType),items=el.querySelector('.wl-items');items.hidden=!received;
- if(received&&!el.querySelector('.wl-item-list').children.length)addWorkItem(el);
+ const received=!!rule&&enabled&&wlSelectedTypesV47(el).includes(rule.receivedType),items=el.querySelector('.wl-items'),itemList=el.querySelector('.wl-item-list');items.hidden=!received;
+ if(rule?.target==='plant'){
+  items.querySelector('.add-item-btn')?.remove();
+  if(received||itemList.dataset.cropBoundV491==='1')syncCropReceivedV491(el);
+ }else{
+  if(!items.querySelector('.add-item-btn')){
+   const button=document.createElement('button');button.type='button';button.className='add-item-btn';button.textContent='＋ เพิ่มรายการ';button.setAttribute('onclick',"addWorkItem(this.closest('.wl-task'))");items.appendChild(button);
+  }
+  if(received&&!itemList.children.length)addWorkItem(el);
+ }
  items.querySelectorAll('select,input,button').forEach(input=>{input.disabled=!received;if(input.matches('select,input'))input.required=received;});
+}
+// V4.9.1: crop quantities follow selected target IDs; received names are not selected again.
+function syncCropReceivedV491(el){
+ if(wlCategoryRule(el)?.target!=='plant')return;
+ const list=el.querySelector('.wl-item-list'),ids=[...el.wlSelected],wanted=new Set(ids);
+ const catalog=new Map(wlTargetRows('plant').map(row=>[row.id,row]));
+ const existing=new Map([...list.querySelectorAll('.wl-crop-item-v491')].map(row=>[row.dataset.cropId,row]));
+ list.dataset.cropBoundV491='1';
+ [...list.children].forEach(row=>{if(!wanted.has(row.dataset.cropId)||existing.get(row.dataset.cropId)!==row)row.remove();});
+ ids.forEach((id,index)=>{
+  const crop=catalog.get(id)||el.wlTargetSnapshot?.get(id)||{name:id.slice(5)};
+  let row=existing.get(id);
+  if(!row){
+   row=document.createElement('div');row.className='wl-item-row wl-crop-item-v491';row.dataset.cropId=id;
+   row.innerHTML='<div class="wl-crop-item-name-v491"><span>รายการ</span><strong class="wl-crop-name-v491"></strong></div><label><span>จำนวน</span><input class="wl-item-qty" type="number" inputmode="decimal" min="0" step="any" placeholder="0" required></label>';
+  }
+  const name=row.querySelector('.wl-crop-name-v491');if(name.textContent!==crop.name)name.textContent=crop.name;
+  row.querySelector('.wl-item-qty').setAttribute('aria-label','จำนวน '+crop.name);
+  if(list.children[index]!==row)list.insertBefore(row,list.children[index]||null);
+ });
 }
 function addWorkItem(el){
  const rule=wlCategoryRule(el);if(!rule||!wlSelectedTypesV47(el).includes(rule.receivedType))return;
+ if(rule.target==='plant'){syncCropReceivedV491(el);return;}
  const list=el.querySelector('.wl-item-list');if(list.children.length>=20){alert('เพิ่มได้สูงสุด 20 รายการต่องาน');return;}
  const row=document.createElement('div');row.className='wl-item-row';
  row.innerHTML=`<label><span>รายการ</span><select class="wl-item-name" required>${wlItemOptions(rule.receivedType)}</select></label><label><span>จำนวน</span><input class="wl-item-qty" type="number" min="0" step="any" placeholder="0" required></label><button class="wl-remove-item" type="button" aria-label="ลบรายการ" onclick="removeWorkItem(this)">×</button>`;list.appendChild(row);markWorkLogFormDirty();
 }
-function removeWorkItem(btn){const list=btn.closest('.wl-item-list');if(list.children.length<=1){list.querySelector('select').value='';list.querySelector('input').value='';}else btn.closest('.wl-item-row').remove();markWorkLogFormDirty();}
+function removeWorkItem(btn){if(btn.closest('.wl-crop-item-v491'))return;const list=btn.closest('.wl-item-list');if(list.children.length<=1){list.querySelector('select').value='';list.querySelector('input').value='';}else btn.closest('.wl-item-row').remove();markWorkLogFormDirty();}
 function rebuildWorkLogLookups(){
- initRecorderSearch();wlTasks().forEach(el=>{const rule=wlCategoryRule(el);el.querySelectorAll('.wl-item-name').forEach(sel=>{const val=sel.value,html=wlItemOptions(rule?.receivedType,val);if(sel.innerHTML!==html){sel.innerHTML=html;sel.value=val;}});renderSelectedTargetPreview(el);});
+ initRecorderSearch();wlTasks().forEach(el=>{const rule=wlCategoryRule(el);el.querySelectorAll('select.wl-item-name').forEach(sel=>{const val=sel.value,html=wlItemOptions(rule?.receivedType,val);if(sel.innerHTML!==html){sel.innerHTML=html;sel.value=val;}});renderSelectedTargetPreview(el);});
  if(wlPickerTask)renderTargetPicker();
 }
 function renderSelectedTargetPreview(el,clearTypesIfEmpty=false){
@@ -2776,9 +3027,15 @@ function collectWorkTasksV47(){
   types.forEach(workType=>{
    const task={category,workType,targetIds:targets.map(target=>target.id)};
    if(WL_RULES[workType].items==='received'){
-    const items=[...el.querySelectorAll('.wl-item-row')].map(row=>({name:row.querySelector('.wl-item-name').value,qty:Number(row.querySelector('.wl-item-qty').value)}));
-    if(!items.length||items.length>20||items.some(item=>!item.name||!Number.isFinite(item.qty)||item.qty<=0))throw new Error(prefix+'กรุณาเลือกรายการที่ได้รับและกรอกจำนวนมากกว่า 0');
-    const catalog=wlCatalogNamesV47(workType);if(!wlCatalogReady||items.some(item=>!catalog.includes(item.name)))throw new Error(prefix+'กรุณาเลือกรายการที่ได้รับจากฐานข้อมูล');
+    let items;
+    if(rule.target==='plant'){
+     if(targets.length>20)throw new Error(prefix+'เก็บเกี่ยวพืชผักได้สูงสุด 20 รายการต่องาน');
+     const rows=[...el.querySelectorAll('.wl-item-list .wl-item-row')],quantities=new Map(rows.map(row=>[row.dataset.cropId,row.querySelector('.wl-item-qty')?.value]));
+     if(rows.length!==targets.length||quantities.size!==targets.length||targets.some(target=>!quantities.has(target.id)))throw new Error(prefix+'กรุณาตรวจสอบพืชผักที่เลือก');
+     items=targets.map(target=>({name:target.name,qty:Number(quantities.get(target.id))}));
+    }else items=[...el.querySelectorAll('.wl-item-row')].map(row=>({name:row.querySelector('.wl-item-name').value,qty:Number(row.querySelector('.wl-item-qty').value)}));
+    if(!items.length||items.length>20||items.some(item=>!item.name||!Number.isFinite(item.qty)||item.qty<=0))throw new Error(prefix+(rule.target==='plant'?'กรุณากรอกจำนวนของพืชผักแต่ละรายการมากกว่า 0':'กรุณาเลือกรายการที่ได้รับและกรอกจำนวนมากกว่า 0'));
+    const catalog=wlCatalogNamesV47(workType);if(!wlCatalogReady||items.some(item=>!catalog.includes(item.name)))throw new Error(prefix+(rule.target==='plant'?'กรุณาตรวจสอบพืชผักที่เลือกจากฐานข้อมูล':'กรุณาเลือกรายการที่ได้รับจากฐานข้อมูล'));
     task.items=items;
    }
    tasks.push(task);
@@ -3398,7 +3655,7 @@ async function syncData(){
  }
 }
 document.getElementById('adminLoginDialog').addEventListener('cancel',e=>{if(historyOperationBusy)e.preventDefault();});
-initZoneAccessV46(); initInventoryV45(); render(); initWorkLogForm(); bindWorkLogDirtyTracking(); syncData(); setInterval(syncData,SYNC_MS); showPage('home',{replaceHistory:true});
+initGroupHistoryV49(); initZoneAccessV46(); initInventoryV45(); render(); initWorkLogForm(); bindWorkLogDirtyTracking(); syncData(); setInterval(syncData,SYNC_MS); showPage('home',{replaceHistory:true});
 
 /* ===== TEAM / VIVARIUM GATE NAVIGATION =====
    TEAM zones are now native pages inside this same app.
