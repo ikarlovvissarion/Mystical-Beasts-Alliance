@@ -687,68 +687,65 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
 <style id="worklog-v4-theme">
 .wl-section{margin:0 0 20px;padding:20px;border:1px solid #89613780;background:linear-gradient(130deg,#37241688,#1f140d99);border-radius:12px;min-width:0}.wl-section h3{display:flex;align-items:center;gap:12px;color:#f4d59b;font-size:17px;margin:0 0 16px;padding-bottom:11px;border-bottom:1px solid #ae814444;font-weight:600}.wl-section h3 span{color:#deb16b;border:1px solid #ac7845;border-radius:50%;display:grid;place-items:center;width:30px;height:30px;font-size:12px}.wl-note{margin:0 0 14px;font-size:12px;color:#d3b88d;line-height:1.7}.wl-tasks{display:grid;gap:14px}.wl-task{padding:16px;border:1px solid #98703d8c;border-radius:9px;background:#21170f99;min-width:0}.wl-task-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;color:#f1cb85;font-weight:600}.wl-task label{display:flex;flex-direction:column;gap:8px;min-width:0}.wl-task select,.wl-task input:not([type=checkbox]){width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #a67842;border-radius:6px;background:#281a11;color:#f3dbb1;font:inherit;font-size:14px;line-height:1.35;box-sizing:border-box;outline:none}.wl-task select option{background:#281a11;color:#f3dbb1}.wl-task select:focus,.wl-task input:focus{border-color:#efc17b;box-shadow:0 0 0 2px #dca15d35}.wl-task .wl-item-qty{padding:10px 7px}.wl-task label>span{font-size:13px;font-weight:600;color:#dfc097}.wl-task .wl-targets{margin-top:14px}.wl-task .wl-targets .target-selected-grid{margin-top:10px}.wl-task .wl-items{margin-top:14px}.wl-item-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,150px) auto;gap:10px;align-items:end;margin-bottom:10px}.wl-item-row button,.wl-remove-task{align-self:end;border:1px solid #9e7143;color:#f1c591;background:#382217;padding:8px 12px;border-radius:7px;cursor:pointer}.wl-remove-task[disabled]{opacity:.4;cursor:default}.wl-add-task{width:100%;margin-top:14px}.wl-date-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wl-section [hidden],.wl-task [hidden]{display:none!important}.wl-section .work-photo-field{margin:0}.wl-task .target-selected-card{min-width:0}.wl-task .wl-item-note{font-size:12px;color:#e9bd80;margin:0 0 10px}.wl-section input:disabled,.wl-section select:disabled{opacity:.65}.wl-task .target-picker-button{width:100%}.wl-section .member-search-field{max-width:none}.wl-item-row .wl-remove-item{min-height:42px}.wl-section .target-selected-grid:empty{display:none}@media(max-width:700px){.wl-section{padding:13px}.wl-task{padding:12px}.wl-date-grid{grid-template-columns:1fr}.wl-item-row{grid-template-columns:minmax(0,1fr) 80px auto;gap:6px}.wl-item-row button{padding:7px}.wl-section h3{font-size:15px}}
 </style>
-<style id="worklog-v42-hierarchy">
-/* WORK LOG V4.2 - Accessible visual hierarchy. Presentation only. */
-#worklog .worklog-form-card{background:#211911;border-color:#b99151;padding:28px;box-shadow:0 12px 34px #0005}
-#worklog .worklog-form-card>.section-title{font-family:inherit;font-size:21px;font-weight:700;letter-spacing:.5px;color:#ffe6b2;margin-bottom:26px;padding-bottom:18px}
-#workLogForm .wl-section{--section-accent:#e8bf70;--section-header:#654518;--section-body:#2d251b;--section-light:#fff0cd;position:relative;padding:0 20px 22px;margin:0 0 24px;background:var(--section-body);border:1px solid var(--section-accent);border-radius:12px;box-shadow:0 6px 18px #0003;min-width:0}
-#workLogForm .wl-section:nth-of-type(2){--section-accent:#97c4e2;--section-header:#304f66;--section-body:#202a32;--section-light:#e8f5ff}
-#workLogForm .wl-section:nth-of-type(3){--section-accent:#9acfb7;--section-header:#2e5a48;--section-body:#202c27;--section-light:#e6fff1}
-#workLogForm .wl-section:nth-of-type(4){--section-accent:#d0b2e7;--section-header:#58416c;--section-body:#2b2434;--section-light:#f4e9ff}
-#workLogForm .wl-section>h3{display:flex;align-items:center;gap:13px;margin:0 -20px 22px;padding:14px 20px;min-height:65px;border:0;border-bottom:2px solid var(--section-accent);border-radius:11px 11px 0 0;background:var(--section-header);color:#fff;font-family:inherit;font-size:20px;font-weight:700;letter-spacing:.2px;line-height:1.4;text-shadow:none}
-#workLogForm .wl-section>h3>span{flex:0 0 36px;width:36px;height:36px;border:0;border-radius:8px;background:var(--section-accent);color:#151a19;font-size:16px;font-weight:800;letter-spacing:0;box-shadow:none}
-#workLogForm .wl-section label>span,#workLogForm .member-search-field>span{color:#fff5df;font-size:14px;font-weight:650;letter-spacing:0;line-height:1.6}
-#workLogForm .wl-section .work-photo-field label>span small{display:block;color:#ded0e8;font-size:12px;font-weight:400;line-height:1.5;margin:3px 0 0}
-#workLogForm input:not([type=hidden]):not([type=checkbox]):not([type=file]),#workLogForm select{color-scheme:light;background:#f6eddb;color:#271b11;border:1px solid #e0c79b;border-radius:7px;font-size:16px;min-height:48px;line-height:1.5;box-shadow:none}
-#workLogForm input::placeholder{color:#685c4b;opacity:1}
-#workLogForm select option,#workLogForm select optgroup{background:#fff6e5;color:#271b11}
-#workLogForm input:focus,#workLogForm select:focus{outline:3px solid var(--section-accent,#e9be71)!important;outline-offset:2px;border-color:transparent;box-shadow:none}
-#workLogForm .muggle-date-picker{color:#3e2d1d;background:#ead9b9;border-left:1px solid #d3b98d;border-radius:0 7px 7px 0}
-#workLogForm .muggle-date-picker:hover{background:#dfc799}
-#workLogForm .member-suggestions{background:#fff6e5;border:1px solid #b28a46;border-radius:7px;box-shadow:0 12px 24px #0007}
-#workLogForm .member-suggestion{color:#30251a;background:#fff6e5;border-color:#dfc9a6}
-#workLogForm .member-suggestion:hover,#workLogForm .member-suggestion.active{background:#e9d4a8;color:#24190e}
+<style id="worklog-v43-toned-theme">
+/* WORK LOG V4.3 - Unified warm palette, fewer competing colors. */
+#worklog .worklog-form-card{background:linear-gradient(180deg,#22180f,#1a120c);border-color:#b48a4b;padding:28px;box-shadow:0 12px 34px #0005}
+#worklog .worklog-form-card>.section-title{font-family:inherit;font-size:21px;font-weight:700;letter-spacing:.4px;color:#f7e3bd;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid rgba(215,178,111,.35)}
+#workLogForm .wl-section{--section-accent:#d7b06a;--section-header:#4b3319;--section-body:#2a1f15;--section-light:#f5e8d2;position:relative;padding:0 20px 22px;margin:0 0 24px;background:linear-gradient(180deg,#2f2318,#261c14);border:1px solid rgba(215,176,106,.76);border-radius:12px;box-shadow:0 6px 18px #0003;min-width:0}
+#workLogForm .wl-section:nth-of-type(2){--section-accent:#d2a45b;--section-header:#52381b;--section-body:#2d2116;--section-light:#f9ead0}
+#workLogForm .wl-section:nth-of-type(3){--section-accent:#c8924f;--section-header:#5a3d1e;--section-body:#312216;--section-light:#f8e3c4}
+#workLogForm .wl-section:nth-of-type(4){--section-accent:#ddb882;--section-header:#4c341d;--section-body:#2c2017;--section-light:#fbecd7}
+#workLogForm .wl-section>h3{display:flex;align-items:center;gap:13px;margin:0 -20px 22px;padding:14px 20px;min-height:65px;border:0;border-bottom:1px solid rgba(247,224,182,.26);border-radius:11px 11px 0 0;background:linear-gradient(180deg,var(--section-header),#392513);color:#fff8ea;font-family:inherit;font-size:20px;font-weight:700;letter-spacing:.2px;line-height:1.4;text-shadow:none}
+#workLogForm .wl-section>h3>span{flex:0 0 36px;width:36px;height:36px;border:1px solid rgba(81,52,20,.45);border-radius:8px;background:linear-gradient(180deg,var(--section-accent),#b88745);color:#22160d;font-size:16px;font-weight:800;letter-spacing:0;box-shadow:inset 0 1px 0 rgba(255,243,215,.3)}
+#workLogForm .wl-section label>span,#workLogForm .member-search-field>span{color:#f7ebd6;font-size:14px;font-weight:650;letter-spacing:0;line-height:1.6}
+#workLogForm .wl-section .work-photo-field label>span small{display:block;color:#e6d4b7;font-size:12px;font-weight:400;line-height:1.5;margin:3px 0 0}
+#workLogForm input:not([type=hidden]):not([type=checkbox]):not([type=file]),#workLogForm select{color-scheme:light;background:#f4ead8;color:#2d2014;border:1px solid #dcc29a;border-radius:8px;font-size:16px;min-height:48px;line-height:1.5;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#workLogForm input::placeholder{color:#74634d;opacity:1}
+#workLogForm select option,#workLogForm select optgroup{background:#fff8ea;color:#2d2014}
+#workLogForm input:focus,#workLogForm select:focus{outline:3px solid rgba(216,173,98,.45)!important;outline-offset:2px;border-color:#d8ad62;box-shadow:0 0 0 3px rgba(216,173,98,.12)}
+#workLogForm .muggle-date-picker{color:#3e2d1d;background:#e8d6b5;border-left:1px solid #d4b785;border-radius:0 8px 8px 0}
+#workLogForm .muggle-date-picker:hover{background:#dec698}
+#workLogForm .member-suggestions{background:#fff8ea;border:1px solid #b28a46;border-radius:8px;box-shadow:0 12px 24px #0007}
+#workLogForm .member-suggestion{color:#30251a;background:#fff8ea;border-color:#e4d1af}
+#workLogForm .member-suggestion:hover,#workLogForm .member-suggestion.active{background:#ecd7ae;color:#24190e}
 #workLogForm .member-suggestion[style]{color:#665139!important}
-#workLogForm .wl-task{background:#17221d;border:1px solid #83af9a;border-radius:10px;padding:0 16px 18px;box-shadow:0 4px 12px #0003}
+#workLogForm .wl-task{background:linear-gradient(180deg,#241a12,#1d140f);border:1px solid #8c6838;border-radius:10px;padding:0 16px 18px;box-shadow:0 4px 12px #0003}
 #workLogForm .wl-tasks{gap:22px}
-#workLogForm .wl-task-head{margin:0 -16px 18px;padding:11px 16px;min-height:54px;background:#3d6556;border-bottom:1px solid #83af9a;border-radius:9px 9px 0 0;color:#fff;font-size:17px;font-weight:700}
-#workLogForm .wl-remove-task,#workLogForm .wl-remove-item{background:#512d32;color:#ffe2e4;border-color:#b5767d;font-weight:600;min-height:36px}
-#workLogForm .wl-remove-task:hover:not(:disabled),#workLogForm .wl-remove-item:hover{background:#713b41}
+#workLogForm .wl-task-head{margin:0 -16px 18px;padding:11px 16px;min-height:54px;background:linear-gradient(180deg,#5b3e1f,#472f18);border-bottom:1px solid #9f7842;border-radius:9px 9px 0 0;color:#fff8ea;font-size:17px;font-weight:700}
+#workLogForm .wl-remove-task,#workLogForm .wl-remove-item{background:#5b2e2a;color:#f7e2de;border:1px solid #a56a66;font-weight:600;min-height:36px}
+#workLogForm .wl-remove-task:hover:not(:disabled),#workLogForm .wl-remove-item:hover{background:#74403a}
 #workLogForm .wl-remove-task:disabled{opacity:.45}
-#workLogForm .wl-task .wl-targets,#workLogForm .wl-task .wl-items{margin-top:20px;padding:14px;border-radius:9px;border:1px solid #638ba2;background:#1e3039}
-#workLogForm .wl-task .wl-items{background:#382b1c;border-color:#c89d59}
-#workLogForm .wl-target-label,#workLogForm .wl-items-title{display:block;margin:0 0 12px;padding:8px 11px;border-radius:5px;background:#345569;border-left:4px solid #a9d2e8;color:#fff;font-size:16px;font-weight:700;line-height:1.45;letter-spacing:0}
-#workLogForm .wl-items-title{background:#674a24;border-left-color:#efc47a}
-#workLogForm .wl-task:has(.wl-type option:nth-child(4):checked) .wl-items,#workLogForm .wl-task:has(.wl-type option:nth-child(7):checked) .wl-items{background:#243b2f;border-color:#9acfb7}
-#workLogForm .wl-task:has(.wl-type option:nth-child(4):checked) .wl-items-title,#workLogForm .wl-task:has(.wl-type option:nth-child(7):checked) .wl-items-title{background:#365b47;border-left-color:#b3e4bf}
-#workLogForm .wl-item-note{color:#e7d5b6;font-size:12px;margin-bottom:13px}
-#workLogForm .target-picker-button{color:#172c33;background:#d9edf2;border:1px solid #a4c6d4;border-radius:7px;font-size:15px;font-weight:600;min-height:48px}
-#workLogForm .target-picker-button:hover{color:#172c33;background:#bfdeea}
-#workLogForm .target-selected-summary{color:#dbedf4;font-size:13px}
-#workLogForm .wl-add-task,#workLogForm .wl-items .add-item-btn{background:#263f35;border:1px solid #9acfb7;color:#e9fff2;font-weight:650;border-radius:7px;min-height:44px}
+#workLogForm .wl-task .wl-targets,#workLogForm .wl-task .wl-items{margin-top:20px;padding:14px;border-radius:9px;border:1px solid #9a7645;background:linear-gradient(180deg,#352719,#2d2116)}
+#workLogForm .wl-target-label,#workLogForm .wl-items-title{display:block;margin:0 0 12px;padding:8px 11px;border-radius:6px;background:linear-gradient(180deg,#6a4a23,#56391a);border-left:4px solid #e2ba73;color:#fff7ea;font-size:16px;font-weight:700;line-height:1.45;letter-spacing:0}
+#workLogForm .wl-item-note{color:#e6d1ab;font-size:12px;margin-bottom:13px}
+#workLogForm .target-picker-button{color:#2f2113;background:#ead9b4;border:1px solid #d2b680;border-radius:8px;font-size:15px;font-weight:600;min-height:48px}
+#workLogForm .target-picker-button:hover{background:#dfc797}
+#workLogForm .target-selected-summary{color:#ead8bb;font-size:13px}
+#workLogForm .wl-add-task,#workLogForm .wl-items .add-item-btn{background:#3c2b19;border:1px solid #b58a4d;color:#fff2d6;font-weight:650;border-radius:8px;min-height:44px}
 #workLogForm .wl-add-task{margin-top:20px;border-style:dashed;font-size:15px;min-height:50px}
-#workLogForm .wl-add-task:hover,#workLogForm .wl-items .add-item-btn:hover{background:#3d5d4e}
+#workLogForm .wl-add-task:hover,#workLogForm .wl-items .add-item-btn:hover{background:#533b21}
 #workLogForm .wl-item-row .wl-remove-item{min-height:48px;min-width:38px}
-#workLogForm .work-photo-field input[type=file]{width:100%;padding:14px 12px;min-height:60px;background:#1e1825;border:1px dashed #d0b2e7;color:#f4e9ff;border-radius:7px;line-height:1.6}
-#workLogForm .work-photo-field input[type=file]::file-selector-button{background:#dec7ef;color:#2e1b3e;border:0;font-weight:650;padding:9px 13px}
-#workLogForm .primary-action{font-size:17px;min-height:56px;margin-top:12px}
-#worklog .history-heading{padding:16px 18px;background:#61451f;border:1px solid #d7b574;border-radius:9px;align-items:center}
-#worklog .history-heading h3{color:#fff;font-size:22px;font-weight:700}
-#worklog .history-heading .eyebrow,#worklog .history-heading .history-count{color:#ffe5ae}
-#worklog .work-history-card{background:#241d16;border-color:#9b7d4d}
-#worklog .work-history-main h4{color:#fff0c9;font-size:21px;font-weight:700;margin-top:12px}
+#workLogForm .work-photo-field input[type=file]{width:100%;padding:14px 12px;min-height:60px;background:#251b13;border:1px dashed #c8a169;color:#f7ead6;border-radius:8px;line-height:1.6}
+#workLogForm .work-photo-field input[type=file]::file-selector-button{background:#efd7a8;color:#2e2112;border:0;font-weight:650;padding:9px 13px;border-radius:6px;margin-right:10px}
+#workLogForm .primary-action{font-size:17px;min-height:56px;margin-top:12px;background:linear-gradient(180deg,#e6c17d,#c89443);color:#23170d;border:1px solid #f0d79d}
+#workLogForm .primary-action:hover{filter:brightness(1.03)}
+#worklog .history-heading{padding:16px 18px;background:linear-gradient(180deg,#5a3d1d,#452d17);border:1px solid #d0aa69;border-radius:9px;align-items:center}
+#worklog .history-heading h3{color:#fff7e7;font-size:22px;font-weight:700}
+#worklog .history-heading .eyebrow,#worklog .history-heading .history-count{color:#f3ddb1}
+#worklog .work-history-card{background:linear-gradient(180deg,#261d15,#201812);border-color:#8f6c3f}
+#worklog .work-history-main h4{color:#fff0cf;font-size:21px;font-weight:700;margin-top:12px}
 #worklog .work-history-meta{gap:9px}
-#worklog .work-history-meta>div{background:#302a21;border:1px solid #6e5d43;border-left:3px solid #b9a073;border-radius:5px;padding:10px 11px;min-width:0}
-#worklog .work-history-meta small{font-size:12px;font-weight:650;color:#ddc599;letter-spacing:0}
+#worklog .work-history-meta>div{background:#2e241a;border:1px solid #6f5839;border-left:3px solid #b79361;border-radius:5px;padding:10px 11px;min-width:0}
+#worklog .work-history-meta small{font-size:12px;font-weight:650;color:#dcc39a;letter-spacing:0}
 #worklog .work-history-meta b{font-size:14px;color:#fff7e9;overflow-wrap:anywhere}
-#worklog .work-date{color:#dceefb;font-size:12px;background:#243c50;border:1px solid #6f9cbd;border-radius:5px;padding:5px 8px}
-#worklog .history-item-line{grid-template-columns:max-content minmax(0,1fr) auto;gap:9px;padding:8px;border-radius:6px;background:#30271d;border-color:#997546}
-#worklog .history-item-line.receive{background:#23392d;border-color:#6e997d}
+#worklog .work-date{color:#f7ead1;font-size:12px;background:#3b2b19;border:1px solid #ac8450;border-radius:5px;padding:5px 8px}
+#worklog .history-item-line{grid-template-columns:max-content minmax(0,1fr) auto;gap:9px;padding:8px;border-radius:6px;background:#2f2418;border:1px solid #8c6a3d}
+#worklog .history-item-line.receive{background:#33271b;border-color:#9a7444}
 #worklog .history-item-line span{border:0;background:none;font-size:12px;color:#f9eee0}
-#worklog .history-item-line .history-item-type{background:#f0c87d;color:#332211;border-radius:4px;font-weight:700;white-space:nowrap;padding:5px 8px}
-#worklog .history-item-line.receive .history-item-type{background:#b6dfbc;color:#183622}
+#worklog .history-item-line .history-item-type{background:linear-gradient(180deg,#f1cb84,#d4a256);color:#332211;border-radius:4px;font-weight:700;white-space:nowrap;padding:5px 8px}
+#worklog .history-item-line.receive .history-item-type{background:linear-gradient(180deg,#eed4a0,#c9a15f);color:#342513}
 #worklog .history-item-name{white-space:normal;overflow-wrap:anywhere}
-#worklog .history-item-line .history-item-qty{font-size:15px;font-weight:700;color:#fff;background:#171c18;border-radius:4px;padding:5px 9px}
+#worklog .history-item-line .history-item-qty{font-size:15px;font-weight:700;color:#fff;background:#1d150f;border-radius:4px;padding:5px 9px}
 @media(max-width:700px){
  #worklog .worklog-form-card{padding:14px 12px 20px}
  #worklog .worklog-form-card>.section-title{font-size:18px;letter-spacing:0}
