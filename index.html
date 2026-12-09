@@ -687,6 +687,89 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
 <style id="worklog-v4-theme">
 .wl-section{margin:0 0 20px;padding:20px;border:1px solid #89613780;background:linear-gradient(130deg,#37241688,#1f140d99);border-radius:12px;min-width:0}.wl-section h3{display:flex;align-items:center;gap:12px;color:#f4d59b;font-size:17px;margin:0 0 16px;padding-bottom:11px;border-bottom:1px solid #ae814444;font-weight:600}.wl-section h3 span{color:#deb16b;border:1px solid #ac7845;border-radius:50%;display:grid;place-items:center;width:30px;height:30px;font-size:12px}.wl-note{margin:0 0 14px;font-size:12px;color:#d3b88d;line-height:1.7}.wl-tasks{display:grid;gap:14px}.wl-task{padding:16px;border:1px solid #98703d8c;border-radius:9px;background:#21170f99;min-width:0}.wl-task-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;color:#f1cb85;font-weight:600}.wl-task label{display:flex;flex-direction:column;gap:8px;min-width:0}.wl-task select,.wl-task input:not([type=checkbox]){width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #a67842;border-radius:6px;background:#281a11;color:#f3dbb1;font:inherit;font-size:14px;line-height:1.35;box-sizing:border-box;outline:none}.wl-task select option{background:#281a11;color:#f3dbb1}.wl-task select:focus,.wl-task input:focus{border-color:#efc17b;box-shadow:0 0 0 2px #dca15d35}.wl-task .wl-item-qty{padding:10px 7px}.wl-task label>span{font-size:13px;font-weight:600;color:#dfc097}.wl-task .wl-targets{margin-top:14px}.wl-task .wl-targets .target-selected-grid{margin-top:10px}.wl-task .wl-items{margin-top:14px}.wl-item-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,150px) auto;gap:10px;align-items:end;margin-bottom:10px}.wl-item-row button,.wl-remove-task{align-self:end;border:1px solid #9e7143;color:#f1c591;background:#382217;padding:8px 12px;border-radius:7px;cursor:pointer}.wl-remove-task[disabled]{opacity:.4;cursor:default}.wl-add-task{width:100%;margin-top:14px}.wl-date-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wl-section [hidden],.wl-task [hidden]{display:none!important}.wl-section .work-photo-field{margin:0}.wl-task .target-selected-card{min-width:0}.wl-task .wl-item-note{font-size:12px;color:#e9bd80;margin:0 0 10px}.wl-section input:disabled,.wl-section select:disabled{opacity:.65}.wl-task .target-picker-button{width:100%}.wl-section .member-search-field{max-width:none}.wl-item-row .wl-remove-item{min-height:42px}.wl-section .target-selected-grid:empty{display:none}@media(max-width:700px){.wl-section{padding:13px}.wl-task{padding:12px}.wl-date-grid{grid-template-columns:1fr}.wl-item-row{grid-template-columns:minmax(0,1fr) 80px auto;gap:6px}.wl-item-row button{padding:7px}.wl-section h3{font-size:15px}}
 </style>
+<style id="worklog-v42-hierarchy">
+/* WORK LOG V4.2 - Accessible visual hierarchy. Presentation only. */
+#worklog .worklog-form-card{background:#211911;border-color:#b99151;padding:28px;box-shadow:0 12px 34px #0005}
+#worklog .worklog-form-card>.section-title{font-family:inherit;font-size:21px;font-weight:700;letter-spacing:.5px;color:#ffe6b2;margin-bottom:26px;padding-bottom:18px}
+#workLogForm .wl-section{--section-accent:#e8bf70;--section-header:#654518;--section-body:#2d251b;--section-light:#fff0cd;position:relative;padding:0 20px 22px;margin:0 0 24px;background:var(--section-body);border:1px solid var(--section-accent);border-radius:12px;box-shadow:0 6px 18px #0003;min-width:0}
+#workLogForm .wl-section:nth-of-type(2){--section-accent:#97c4e2;--section-header:#304f66;--section-body:#202a32;--section-light:#e8f5ff}
+#workLogForm .wl-section:nth-of-type(3){--section-accent:#9acfb7;--section-header:#2e5a48;--section-body:#202c27;--section-light:#e6fff1}
+#workLogForm .wl-section:nth-of-type(4){--section-accent:#d0b2e7;--section-header:#58416c;--section-body:#2b2434;--section-light:#f4e9ff}
+#workLogForm .wl-section>h3{display:flex;align-items:center;gap:13px;margin:0 -20px 22px;padding:14px 20px;min-height:65px;border:0;border-bottom:2px solid var(--section-accent);border-radius:11px 11px 0 0;background:var(--section-header);color:#fff;font-family:inherit;font-size:20px;font-weight:700;letter-spacing:.2px;line-height:1.4;text-shadow:none}
+#workLogForm .wl-section>h3>span{flex:0 0 36px;width:36px;height:36px;border:0;border-radius:8px;background:var(--section-accent);color:#151a19;font-size:16px;font-weight:800;letter-spacing:0;box-shadow:none}
+#workLogForm .wl-section label>span,#workLogForm .member-search-field>span{color:#fff5df;font-size:14px;font-weight:650;letter-spacing:0;line-height:1.6}
+#workLogForm .wl-section .work-photo-field label>span small{display:block;color:#ded0e8;font-size:12px;font-weight:400;line-height:1.5;margin:3px 0 0}
+#workLogForm input:not([type=hidden]):not([type=checkbox]):not([type=file]),#workLogForm select{color-scheme:light;background:#f6eddb;color:#271b11;border:1px solid #e0c79b;border-radius:7px;font-size:16px;min-height:48px;line-height:1.5;box-shadow:none}
+#workLogForm input::placeholder{color:#685c4b;opacity:1}
+#workLogForm select option,#workLogForm select optgroup{background:#fff6e5;color:#271b11}
+#workLogForm input:focus,#workLogForm select:focus{outline:3px solid var(--section-accent,#e9be71)!important;outline-offset:2px;border-color:transparent;box-shadow:none}
+#workLogForm .muggle-date-picker{color:#3e2d1d;background:#ead9b9;border-left:1px solid #d3b98d;border-radius:0 7px 7px 0}
+#workLogForm .muggle-date-picker:hover{background:#dfc799}
+#workLogForm .member-suggestions{background:#fff6e5;border:1px solid #b28a46;border-radius:7px;box-shadow:0 12px 24px #0007}
+#workLogForm .member-suggestion{color:#30251a;background:#fff6e5;border-color:#dfc9a6}
+#workLogForm .member-suggestion:hover,#workLogForm .member-suggestion.active{background:#e9d4a8;color:#24190e}
+#workLogForm .member-suggestion[style]{color:#665139!important}
+#workLogForm .wl-task{background:#17221d;border:1px solid #83af9a;border-radius:10px;padding:0 16px 18px;box-shadow:0 4px 12px #0003}
+#workLogForm .wl-tasks{gap:22px}
+#workLogForm .wl-task-head{margin:0 -16px 18px;padding:11px 16px;min-height:54px;background:#3d6556;border-bottom:1px solid #83af9a;border-radius:9px 9px 0 0;color:#fff;font-size:17px;font-weight:700}
+#workLogForm .wl-remove-task,#workLogForm .wl-remove-item{background:#512d32;color:#ffe2e4;border-color:#b5767d;font-weight:600;min-height:36px}
+#workLogForm .wl-remove-task:hover:not(:disabled),#workLogForm .wl-remove-item:hover{background:#713b41}
+#workLogForm .wl-remove-task:disabled{opacity:.45}
+#workLogForm .wl-task .wl-targets,#workLogForm .wl-task .wl-items{margin-top:20px;padding:14px;border-radius:9px;border:1px solid #638ba2;background:#1e3039}
+#workLogForm .wl-task .wl-items{background:#382b1c;border-color:#c89d59}
+#workLogForm .wl-target-label,#workLogForm .wl-items-title{display:block;margin:0 0 12px;padding:8px 11px;border-radius:5px;background:#345569;border-left:4px solid #a9d2e8;color:#fff;font-size:16px;font-weight:700;line-height:1.45;letter-spacing:0}
+#workLogForm .wl-items-title{background:#674a24;border-left-color:#efc47a}
+#workLogForm .wl-task:has(.wl-type option:nth-child(4):checked) .wl-items,#workLogForm .wl-task:has(.wl-type option:nth-child(7):checked) .wl-items{background:#243b2f;border-color:#9acfb7}
+#workLogForm .wl-task:has(.wl-type option:nth-child(4):checked) .wl-items-title,#workLogForm .wl-task:has(.wl-type option:nth-child(7):checked) .wl-items-title{background:#365b47;border-left-color:#b3e4bf}
+#workLogForm .wl-item-note{color:#e7d5b6;font-size:12px;margin-bottom:13px}
+#workLogForm .target-picker-button{color:#172c33;background:#d9edf2;border:1px solid #a4c6d4;border-radius:7px;font-size:15px;font-weight:600;min-height:48px}
+#workLogForm .target-picker-button:hover{color:#172c33;background:#bfdeea}
+#workLogForm .target-selected-summary{color:#dbedf4;font-size:13px}
+#workLogForm .wl-add-task,#workLogForm .wl-items .add-item-btn{background:#263f35;border:1px solid #9acfb7;color:#e9fff2;font-weight:650;border-radius:7px;min-height:44px}
+#workLogForm .wl-add-task{margin-top:20px;border-style:dashed;font-size:15px;min-height:50px}
+#workLogForm .wl-add-task:hover,#workLogForm .wl-items .add-item-btn:hover{background:#3d5d4e}
+#workLogForm .wl-item-row .wl-remove-item{min-height:48px;min-width:38px}
+#workLogForm .work-photo-field input[type=file]{width:100%;padding:14px 12px;min-height:60px;background:#1e1825;border:1px dashed #d0b2e7;color:#f4e9ff;border-radius:7px;line-height:1.6}
+#workLogForm .work-photo-field input[type=file]::file-selector-button{background:#dec7ef;color:#2e1b3e;border:0;font-weight:650;padding:9px 13px}
+#workLogForm .primary-action{font-size:17px;min-height:56px;margin-top:12px}
+#worklog .history-heading{padding:16px 18px;background:#61451f;border:1px solid #d7b574;border-radius:9px;align-items:center}
+#worklog .history-heading h3{color:#fff;font-size:22px;font-weight:700}
+#worklog .history-heading .eyebrow,#worklog .history-heading .history-count{color:#ffe5ae}
+#worklog .work-history-card{background:#241d16;border-color:#9b7d4d}
+#worklog .work-history-main h4{color:#fff0c9;font-size:21px;font-weight:700;margin-top:12px}
+#worklog .work-history-meta{gap:9px}
+#worklog .work-history-meta>div{background:#302a21;border:1px solid #6e5d43;border-left:3px solid #b9a073;border-radius:5px;padding:10px 11px;min-width:0}
+#worklog .work-history-meta small{font-size:12px;font-weight:650;color:#ddc599;letter-spacing:0}
+#worklog .work-history-meta b{font-size:14px;color:#fff7e9;overflow-wrap:anywhere}
+#worklog .work-date{color:#dceefb;font-size:12px;background:#243c50;border:1px solid #6f9cbd;border-radius:5px;padding:5px 8px}
+#worklog .history-item-line{grid-template-columns:max-content minmax(0,1fr) auto;gap:9px;padding:8px;border-radius:6px;background:#30271d;border-color:#997546}
+#worklog .history-item-line.receive{background:#23392d;border-color:#6e997d}
+#worklog .history-item-line span{border:0;background:none;font-size:12px;color:#f9eee0}
+#worklog .history-item-line .history-item-type{background:#f0c87d;color:#332211;border-radius:4px;font-weight:700;white-space:nowrap;padding:5px 8px}
+#worklog .history-item-line.receive .history-item-type{background:#b6dfbc;color:#183622}
+#worklog .history-item-name{white-space:normal;overflow-wrap:anywhere}
+#worklog .history-item-line .history-item-qty{font-size:15px;font-weight:700;color:#fff;background:#171c18;border-radius:4px;padding:5px 9px}
+@media(max-width:700px){
+ #worklog .worklog-form-card{padding:14px 12px 20px}
+ #worklog .worklog-form-card>.section-title{font-size:18px;letter-spacing:0}
+ #workLogForm .wl-section{padding:0 12px 16px;margin-bottom:20px}
+ #workLogForm .wl-section>h3{margin:0 -12px 16px;padding:12px;min-height:56px;font-size:18px;gap:10px}
+ #workLogForm .wl-section>h3>span{width:32px;height:32px;flex-basis:32px;font-size:14px}
+ #workLogForm .wl-task{padding:0 10px 13px}
+ #workLogForm .wl-task-head{margin:0 -10px 14px;padding:9px 10px;font-size:16px}
+ #workLogForm .wl-task .wl-targets,#workLogForm .wl-task .wl-items{padding:10px;margin-top:16px}
+ #workLogForm .wl-item-row{grid-template-columns:minmax(0,1fr) 44px;gap:8px}
+ #workLogForm .wl-item-row .wl-remove-item{min-width:36px;padding:5px}
+ #workLogForm .wl-item-row>label:first-child{grid-column:1/-1}
+ #workLogForm .wl-item-row select{padding:8px 9px;font-size:16px}
+ #workLogForm .wl-item-row input{padding:8px 5px}
+ #workLogForm .work-photo-field input[type=file]{font-size:13px;padding:10px 8px}
+ #worklog .history-heading{padding:12px}
+ #worklog .work-date{margin-left:0}
+ #worklog .history-item-line{gap:5px;padding:6px;grid-template-columns:max-content minmax(0,1fr) auto}
+ #worklog .history-item-line .history-item-type{padding:5px 6px}
+}
+</style>
 </head>
 <body>
 <button type="button" id="pageBackButton" aria-label="ย้อนกลับ" title="ย้อนกลับ">ย้อนกลับ</button>
@@ -858,11 +941,10 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
         <label><span>วันผู้วิเศษ</span><select id="wlMagicalDay" required></select></label>
         <label><span>เวลา (IC)</span><input id="wlTime" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="00:00" pattern="(?:[01]\d|2[0-3]):[0-5]\d" oninput="normalizeICTimeInput(this)" required></label></div></section>
       <section class="wl-section"><h3><span>03</span> การทำงาน</h3>
-        <p class="wl-note">เพิ่มการทำงานได้หลายรายการในบันทึกเดียวกัน • ไม่มีการเปลี่ยนยอดคลังชมรม</p>
         <div id="wlTasks" class="wl-tasks"></div>
         <button type="button" class="add-item-btn wl-add-task" onclick="addWorkTask()">＋ เพิ่มบันทึกการทำงาน</button>
       </section>
-      <section class="wl-section"><h3><span>04</span> รูปการทำงาน</h3><p class="wl-note">รูปประกอบร่วมกันสำหรับงานทั้งหมดในบันทึกนี้</p><div class="work-photo-field form-grid-span-2">
+      <section class="wl-section"><h3><span>04</span> รูปการทำงาน</h3><div class="work-photo-field form-grid-span-2">
           <label><span>รูปการทำงาน <small>(จำเป็น • JPG / PNG / WEBP • สูงสุด 5 รูป)</small></span><input id="wlPhoto" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewWorkPhoto(event)" multiple required></label>
           <div id="workPhotoPreview" class="work-photo-preview" hidden></div>
         </div></section>
@@ -1590,6 +1672,17 @@ function formatWorkDate(value){
  return raw.split(/[ ,T]/)[0]||'-';
 }
 
+function workHistorySubmittedAt(row){
+ const raw=String(getFirstValue(row,['บันทึกเมื่อ'])||'').trim();
+ const match=raw.match(/^(\d{2}\/\d{2}\/\d{4}) (\d{2}:\d{2}:\d{2})$/);
+ return match?`${match[1]} · ${match[2]} น.`:'';
+}
+function workHistoryDateLabel(row,date,time){
+ return workHistorySubmittedAt(row)||`${date} · ${time} (IC)`;
+}
+function workHistoryEnteredDateMeta(row,date,time){
+ return workHistorySubmittedAt(row)?`<div><small>วันที่ (มักเกิ้ล)</small><b>${esc(date)}</b></div><div><small>เวลา (IC)</small><b>${esc(time)}</b></div>`:'';
+}
 function renderWorkPhotos(photoValue,workId){
  const urls=String(photoValue||'').split('|').map(v=>v.trim()).filter(Boolean);
  if(!urls.length)return `<div class="work-history-photo empty-photo"><span>✦</span><small>ไม่มีรูป</small></div>`;
@@ -1657,7 +1750,7 @@ function renderWorkHistory(rows, allowDelete=true){
     ?`<button class="admin-cancel-btn" type="button" onclick="cancelWorkLog('${esc(workId)}')">🗑 ลบรายการโดย Admin</button>`
     :(pendingDelete?`<button class="admin-cancel-btn delete-request-pending" type="button" disabled>⏳ รอ Admin อนุมัติการลบ</button>`:`<button class="admin-cancel-btn" type="button" onclick="requestDeleteWork('${esc(workId)}')">✉ ขอลบรายการ</button>`)
   ):'';
-  return `<article class="work-history-card ${cancelled?'is-cancelled':''}">${photoHtml}<div class="work-history-main"><div class="work-history-top"><span class="work-id">${esc(workId)}</span><span class="work-category">${esc(category)}</span>${cancelled?'<span class="work-status-cancelled">ยกเลิกแล้ว</span>':''}<span class="work-date">${esc(date)} · ${esc(time)}</span></div><h4>${esc(type)}</h4><div class="work-history-meta"><div><small>วันผู้วิเศษ</small><b>${esc(day)}</b></div><div><small>สัตว์วิเศษ/พืชผัก</small><b>${target}</b></div><div><small>ผู้ลงบันทึก</small><b>${esc(recorder)}</b></div></div>${stock.length?`<div class="work-history-stock">${stock.join('')}</div>`:''}${cancelInfo}<div class="work-history-actions">${adminAction}</div></div></article>`;
+  return `<article class="work-history-card ${cancelled?'is-cancelled':''}">${photoHtml}<div class="work-history-main"><div class="work-history-top"><span class="work-id">${esc(workId)}</span><span class="work-category">${esc(category)}</span>${cancelled?'<span class="work-status-cancelled">ยกเลิกแล้ว</span>':''}<span class="work-date">${esc(workHistoryDateLabel(r,date,time))}</span></div><h4>${esc(type)}</h4><div class="work-history-meta"><div><small>วันผู้วิเศษ</small><b>${esc(day)}</b></div><div><small>สัตว์วิเศษ/พืชผัก</small><b>${target}</b></div><div><small>ผู้ลงบันทึก</small><b>${esc(recorder)}</b></div>${workHistoryEnteredDateMeta(r,date,time)}</div>${stock.length?`<div class="work-history-stock">${stock.join('')}</div>`:''}${cancelInfo}<div class="work-history-actions">${adminAction}</div></div></article>`;
  }).join('')}</div></div>`;
 }
 function renderDeletedHistory(rows){
@@ -1673,7 +1766,7 @@ function renderDeletedHistory(rows){
   const reason=getFirstValue(r,["Delete Reason","Cancel Reason"])||"-";
   const photo=getFirstValue(r,["รูปการทำงาน","Work Photo","Photo","Image"]);
   const photoHtml=renderWorkPhotos(photo,workId);
-  return `<article class="work-history-card is-cancelled">${photoHtml}<div class="work-history-main"><div class="work-history-top"><span class="work-id">${esc(workId)}</span><span class="work-status-cancelled">ลบแล้ว</span><span class="work-date">${esc(date)} · ${esc(time)}</span></div><h4>${esc(type)}</h4><div class="work-history-meta"><div><small>ผู้ลงบันทึก</small><b>${esc(recorder)}</b></div><div><small>วันที่ลบ</small><b>${esc(deletedAt)}</b></div><div><small>เหตุผล</small><b>${esc(reason)}</b></div></div></div></article>`;
+  return `<article class="work-history-card is-cancelled">${photoHtml}<div class="work-history-main"><div class="work-history-top"><span class="work-id">${esc(workId)}</span><span class="work-status-cancelled">ลบแล้ว</span><span class="work-date">${esc(workHistoryDateLabel(r,date,time))}</span></div><h4>${esc(type)}</h4><div class="work-history-meta"><div><small>ผู้ลงบันทึก</small><b>${esc(recorder)}</b></div><div><small>วันที่ลบ</small><b>${esc(deletedAt)}</b></div><div><small>เหตุผล</small><b>${esc(reason)}</b></div>${workHistoryEnteredDateMeta(r,date,time)}</div></div></article>`;
  }).join('')}</div>`;
 }
 
@@ -1890,7 +1983,7 @@ const WL_RULES={
  'รดน้ำพืชผัก':{target:'plant'},
  'เก็บเกี่ยวพืชผัก':{target:'plant',items:'received'}
 };
-let wlCatalog=[], wlCatalogReady=false, wlTaskSeq=0, wlPickerTask=null, wlBatchRequestId='', wlPendingSignature='';
+let wlCatalog=[], wlCatalogReady=false, wlTaskSeq=0, wlPickerTask=null, wlBatchRequestId='', wlPendingSignature='', wlBatchSubmittedAt='';
 function wlTasks(){return [...document.querySelectorAll('#wlTasks .wl-task')];}
 function wlTargetRows(kind){return (kind==='beast'?beasts:kind==='plant'?plants:[]).map(x=>({id:getFirstValue(x,['ID','Target ID']),name:getFirstValue(x,['Target Name','Name','พืช/ผัก','รายการ']),image:getFirstValue(x,['Image','รูป','รูปภาพ','Photo']),category:getFirstValue(x,['Category','หมวดหมู่','ประเภท'])||'อื่น ๆ'})).filter(x=>x.id&&x.name);}
 function wlTargetLabel(kind){return kind==='beast'?'สัตว์วิเศษ':'พืชผัก';}
@@ -2090,6 +2183,7 @@ function bindWorkLogDirtyTracking(){
 
 async function submitWorkLog(ev){
  ev.preventDefault();const status=document.getElementById('workLogStatus'),btn=document.getElementById('workLogSubmit');if(workLogSaveInFlight)return;
+ const clickedAt=new Date().toISOString();
  const form=document.getElementById('workLogForm');let payload;
  const fail=msg=>{status.textContent=msg;status.className='form-status error';};
  try{
@@ -2107,16 +2201,17 @@ async function submitWorkLog(ev){
    const signature=JSON.stringify({recorder,muggleDate,magicalDay,icTime,tasks,files:files.map(f=>[f.name,f.size,f.lastModified])});
    if(wlPendingSignature&&wlPendingSignature!==signature)throw new Error('มีบันทึกเดิมที่ยังรอตรวจสอบ กรุณาคืนข้อมูลเดิมและลองส่งซ้ำ หรือตรวจประวัติก่อนรีเฟรชหน้า');
    if(!wlBatchRequestId)wlBatchRequestId=window.crypto?.randomUUID?.()||('REQ-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+   if(!wlPendingSignature)wlBatchSubmittedAt=clickedAt;
    workLogSaveInFlight=true;btn.disabled=true;showUploadProcessing('กำลังเตรียมรูปการทำงาน…');status.textContent='กำลังเตรียมข้อมูล…';status.className='form-status';
    const photos=[];for(const file of files){const photo=await prepareWorkPhoto(file);photos.push({name:photo.name,mimeType:photo.mimeType,data:photo.data});updateUploadProcessing(`กำลังเตรียมรูป ${photos.length}/${files.length}`);}
-   payload={action:'saveWorkBatch',clientRequestId:wlBatchRequestId,recorder,muggleDate,magicalDay,icTime,tasks,photos};wlPendingSignature=signature;
+   payload={action:'saveWorkBatch',clientRequestId:wlBatchRequestId,submittedAt:wlBatchSubmittedAt,recorder,muggleDate,magicalDay,icTime,tasks,photos};wlPendingSignature=signature;
    updateUploadProcessing('กำลังบันทึกการทำงาน…');
    let confirmed=false;
-   try{const r=await fetch(WORKLOG_API_URL,{method:'POST',body:new URLSearchParams({payload:JSON.stringify(payload)})});if(!r.ok)throw new Error('HTTP '+r.status);const result=await r.json();if(result.ok===false){fail(result.error||'ไม่สามารถบันทึกได้');if(!result.retryUnsafe){wlPendingSignature='';wlBatchRequestId='';}return;}confirmed=result.ok===true&&result.count===tasks.length&&result.clientRequestId===wlBatchRequestId;}catch(e){console.warn('API response unavailable; verifying sheet:',e);}
+   try{const r=await fetch(WORKLOG_API_URL,{method:'POST',body:new URLSearchParams({payload:JSON.stringify(payload)})});if(!r.ok)throw new Error('HTTP '+r.status);const result=await r.json();if(result.ok===false){fail(result.error||'ไม่สามารถบันทึกได้');if(!result.retryUnsafe){wlPendingSignature='';wlBatchRequestId='';wlBatchSubmittedAt='';}return;}confirmed=result.ok===true&&result.count===tasks.length&&result.clientRequestId===wlBatchRequestId;}catch(e){console.warn('API response unavailable; verifying sheet:',e);}
    if(!confirmed){updateUploadProcessing('กำลังตรวจสอบบันทึกในฐานข้อมูล…');confirmed=await waitForSubmittedWorkLogVisible(wlBatchRequestId,tasks.length);}
    if(!confirmed){fail('ยังยืนยันการบันทึกไม่ได้ • ข้อมูลยังอยู่ครบ กดบันทึกซ้ำได้โดยไม่สร้างรายการซ้ำ (ห้ามแก้ข้อมูลระหว่างรอตรวจสอบ)');return;}
-   form.reset();clearWorkPhoto();document.getElementById('wlTasks').innerHTML='';wlBatchRequestId='';wlPendingSignature='';initWorkLogForm();rebuildWorkLogLookups();workLogFormDirty=false;
-   status.textContent=`บันทึกสำเร็จ ${tasks.length} การทำงาน • ไม่เปลี่ยนยอดคลังชมรม`;status.className='form-status success';syncData();
+   form.reset();clearWorkPhoto();document.getElementById('wlTasks').innerHTML='';wlBatchRequestId='';wlPendingSignature='';wlBatchSubmittedAt='';initWorkLogForm();rebuildWorkLogLookups();workLogFormDirty=false;
+   status.textContent=`บันทึกสำเร็จ ${tasks.length} การทำงาน`;status.className='form-status success';syncData();
  }catch(e){fail(e.message||'บันทึกไม่สำเร็จ');}finally{workLogSaveInFlight=false;btn.disabled=false;hideUploadProcessing();}
 }
 
