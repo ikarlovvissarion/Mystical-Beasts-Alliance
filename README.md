@@ -1,3 +1,5 @@
+> WORK LOG V4: โปรดอ่าน [README_WORKLOG_V4.md](README_WORKLOG_V4.md) สำหรับการติดตั้งล่าสุด รายละเอียดระบบบันทึกงานด้านล่างเป็นข้อมูลรุ่นเก่า
+
 # MYSTICAL BEASTS ALLIANCE — Admin / Inventory / Deleted History
 
 ## เวอร์ชันนี้แก้ไข

@@ -683,6 +683,10 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
 #pageBackButton:disabled{visibility:hidden}.hero{margin-top:40px}.topbar nav button{min-height:35px}
 @media(max-width:700px){.topbar nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;overflow:visible;justify-content:stretch}.topbar nav button{font-size:9px;letter-spacing:.45px;padding:5px 2px;min-height:29px}.topbar nav button:nth-child(6){grid-column:span 2}.topbar nav button:nth-child(7){grid-column:span 1}.hero{margin-top:40px;padding-top:110px;background-size:cover,auto 188px}.hero h1{font-size:clamp(25px,7.2vw,41px);letter-spacing:-.7px}.hero h1 em{letter-spacing:1.5px}.summary-grid.summary-grid-3{gap:8px}.summary-card{padding:13px 5px}.summary-card .magic-icon svg{width:23px;height:23px}.quick-grid.quick-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-grid .magic-icon svg{width:20px;height:20px}#pageBackButton{top:133px}.page-heading{padding-top:38px}.team-zone-hero{padding-top:54px}}
 </style>
+
+<style id="worklog-v4-theme">
+.wl-section{margin:0 0 20px;padding:20px;border:1px solid #89613780;background:linear-gradient(130deg,#37241688,#1f140d99);border-radius:12px;min-width:0}.wl-section h3{display:flex;align-items:center;gap:12px;color:#f4d59b;font-size:17px;margin:0 0 16px;padding-bottom:11px;border-bottom:1px solid #ae814444;font-weight:600}.wl-section h3 span{color:#deb16b;border:1px solid #ac7845;border-radius:50%;display:grid;place-items:center;width:30px;height:30px;font-size:12px}.wl-note{margin:0 0 14px;font-size:12px;color:#d3b88d;line-height:1.7}.wl-tasks{display:grid;gap:14px}.wl-task{padding:16px;border:1px solid #98703d8c;border-radius:9px;background:#21170f99;min-width:0}.wl-task-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;color:#f1cb85;font-weight:600}.wl-task label{display:flex;flex-direction:column;gap:8px;min-width:0}.wl-task select,.wl-task input:not([type=checkbox]){width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #a67842;border-radius:6px;background:#281a11;color:#f3dbb1;font:inherit;font-size:14px;line-height:1.35;box-sizing:border-box;outline:none}.wl-task select option{background:#281a11;color:#f3dbb1}.wl-task select:focus,.wl-task input:focus{border-color:#efc17b;box-shadow:0 0 0 2px #dca15d35}.wl-task .wl-item-qty{padding:10px 7px}.wl-task label>span{font-size:13px;font-weight:600;color:#dfc097}.wl-task .wl-targets{margin-top:14px}.wl-task .wl-targets .target-selected-grid{margin-top:10px}.wl-task .wl-items{margin-top:14px}.wl-item-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,150px) auto;gap:10px;align-items:end;margin-bottom:10px}.wl-item-row button,.wl-remove-task{align-self:end;border:1px solid #9e7143;color:#f1c591;background:#382217;padding:8px 12px;border-radius:7px;cursor:pointer}.wl-remove-task[disabled]{opacity:.4;cursor:default}.wl-add-task{width:100%;margin-top:14px}.wl-date-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wl-section [hidden],.wl-task [hidden]{display:none!important}.wl-section .work-photo-field{margin:0}.wl-task .target-selected-card{min-width:0}.wl-task .wl-item-note{font-size:12px;color:#e9bd80;margin:0 0 10px}.wl-section input:disabled,.wl-section select:disabled{opacity:.65}.wl-task .target-picker-button{width:100%}.wl-section .member-search-field{max-width:none}.wl-item-row .wl-remove-item{min-height:42px}.wl-section .target-selected-grid:empty{display:none}@media(max-width:700px){.wl-section{padding:13px}.wl-task{padding:12px}.wl-date-grid{grid-template-columns:1fr}.wl-item-row{grid-template-columns:minmax(0,1fr) 80px auto;gap:6px}.wl-item-row button{padding:7px}.wl-section h3{font-size:15px}}
+</style>
 </head>
 <body>
 <button type="button" id="pageBackButton" aria-label="ย้อนกลับ" title="ย้อนกลับ">ย้อนกลับ</button>
@@ -849,44 +853,20 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
   <div class="worklog-form-card">
     <div class="section-title">✦ บันทึกการทำงาน ✦</div>
     <form id="workLogForm" onsubmit="submitWorkLog(event)">
-      <div class="form-grid">
-        <label><span>วันที่ (มักเกิ้ล)</span><div class="muggle-date-wrap"><input id="wlDateDisplay" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="วว/ดด/ปปปป" aria-label="วันที่ (มักเกิ้ล) วัน/เดือน/ปี" oninput="normalizeMuggleDateDisplay(this)" onblur="commitMuggleDateDisplay()" required><button type="button" class="muggle-date-picker" aria-label="เลือกวันที่" title="เลือกวันที่" onclick="openMuggleDatePicker()">▣</button><input id="wlDate" type="hidden"></div><input id="wlDatePicker" type="date" tabindex="-1" aria-hidden="true" class="muggle-date-native-picker"></label>
+      <section class="wl-section"><h3><span>01</span> ผู้บันทึก</h3><div class="member-search-field"><span>ผู้ลงบันทึก</span><div class="member-search-wrap"><input id="wlRecorder" type="text" autocomplete="off" placeholder="พิมพ์เพื่อค้นหาชื่อสมาชิก" required aria-autocomplete="list" aria-controls="wlRecorderSuggestions"><div id="wlRecorderSuggestions" class="member-suggestions" hidden></div></div></div></section>
+      <section class="wl-section"><h3><span>02</span> วันที่และเวลา</h3><div class="form-grid wl-date-grid"><label><span>วันที่ (มักเกิ้ล)</span><div class="muggle-date-wrap"><input id="wlDateDisplay" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="วว/ดด/ปปปป" aria-label="วันที่ (มักเกิ้ล) วัน/เดือน/ปี" oninput="normalizeMuggleDateDisplay(this)" onblur="commitMuggleDateDisplay()" required><button type="button" class="muggle-date-picker" aria-label="เลือกวันที่" title="เลือกวันที่" onclick="openMuggleDatePicker()">▣</button><input id="wlDate" type="hidden"></div><input id="wlDatePicker" type="date" tabindex="-1" aria-hidden="true" class="muggle-date-native-picker"></label>
         <label><span>วันผู้วิเศษ</span><select id="wlMagicalDay" required></select></label>
-        <label><span>เวลา (IC)</span><input id="wlTime" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="00:00" pattern="(?:[01]\d|2[0-3]):[0-5]\d" oninput="normalizeICTimeInput(this)" required></label>
-        <div class="member-search-field"><span>ผู้ลงบันทึก</span><div class="member-search-wrap"><input id="wlRecorder" type="text" autocomplete="off" placeholder="พิมพ์เพื่อค้นหาชื่อสมาชิก" required aria-autocomplete="list" aria-controls="wlRecorderSuggestions"><div id="wlRecorderSuggestions" class="member-suggestions" hidden></div></div></div>
-        <label><span>หมวดหมู่การทำงาน</span><select id="wlCategory" required onchange="updateWorkTypeFields()"><option value="">โปรดเลือกรายการนี้ก่อนประเภทการทำงาน</option><option>งานทั่วไป</option><option>เก็บผลผลิต</option></select></label>
-        <label><span>ประเภทการทำงาน</span><select id="wlWorkType" required onchange="updateWorkTypeFields()"><option value="">เลือกประเภทงาน</option></select></label>
-        <div id="targetFields" class="target-fields form-grid-span-2">
-          <div class="target-picker-field">
-            <span>สัตว์วิเศษ/พืชผัก</span>
-            <button type="button" id="wlTargetPickerButton" class="target-picker-button" onclick="openTargetPicker()">เลือกสัตว์วิเศษ/พืชผัก</button>
-            <div id="wlTargetSelected" class="target-selected-summary">ยังไม่ได้เลือก</div>
-            <input id="wlTargetId" type="hidden">
-            <input id="wlTargetName" type="hidden">
-          </div>
-          <div class="target-selected-panel" id="wlTargetSelectedPanel">
-            <div class="target-selected-panel-head"><span>รายการที่เลือก</span><span id="targetSelectedPanelCount">0</span></div>
-            <div class="target-selected-grid" id="wlTargetSelectedGrid">
-              <div class="target-selected-empty">ยังไม่ได้เลือกสัตว์วิเศษหรือพืชผัก</div>
-            </div>
-          </div>
-        </div>
-        <div class="work-photo-field form-grid-span-2">
+        <label><span>เวลา (IC)</span><input id="wlTime" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="00:00" pattern="(?:[01]\d|2[0-3]):[0-5]\d" oninput="normalizeICTimeInput(this)" required></label></div></section>
+      <section class="wl-section"><h3><span>03</span> การทำงาน</h3>
+        <p class="wl-note">เพิ่มการทำงานได้หลายรายการในบันทึกเดียวกัน • ไม่มีการเปลี่ยนยอดคลังชมรม</p>
+        <div id="wlTasks" class="wl-tasks"></div>
+        <button type="button" class="add-item-btn wl-add-task" onclick="addWorkTask()">＋ เพิ่มบันทึกการทำงาน</button>
+      </section>
+      <section class="wl-section"><h3><span>04</span> รูปการทำงาน</h3><p class="wl-note">รูปประกอบร่วมกันสำหรับงานทั้งหมดในบันทึกนี้</p><div class="work-photo-field form-grid-span-2">
           <label><span>รูปการทำงาน <small>(จำเป็น • JPG / PNG / WEBP • สูงสุด 5 รูป)</small></span><input id="wlPhoto" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewWorkPhoto(event)" multiple required></label>
           <div id="workPhotoPreview" class="work-photo-preview" hidden></div>
-        </div>
-      </div>
-      <div id="withdrawFields" class="conditional-fields" hidden>
-        <div class="field-title">เบิกคลังชมรม <small>(ไม่บังคับ • เพิ่มได้หลายรายการ)</small></div>
-        <div id="withdrawRows" class="inventory-entry-list"></div>
-        <button type="button" class="add-item-btn" onclick="addInventoryRow('withdraw')">＋ เพิ่มรายการที่เบิก</button>
-      </div>
-      <div id="receiveFields" class="conditional-fields" hidden>
-        <div class="field-title">รับเข้า <small>(เพิ่มได้หลายรายการ)</small></div>
-        <div id="receiveRows" class="inventory-entry-list"></div>
-        <button type="button" class="add-item-btn" onclick="addInventoryRow('receive')">＋ เพิ่มรายการที่รับเข้า</button>
-      </div>
-      <div id="workLogStatus" class="form-status" role="status"></div>
+        </div></section>
+      <div id="workLogStatus" class="form-status" role="status" aria-live="polite"></div>
       <button class="primary-action" type="submit" id="workLogSubmit">บันทึกการทำงาน</button>
     </form>
   </div>
@@ -1513,7 +1493,7 @@ function renderInventoryLarge(rows, deletedHistory=[]){
    const unit=getFirstValue(r,['หน่วย','Unit'])||'';
    return `<div class="inventory-large-row"><div class="inventory-large-name">${esc(name)}</div><div class="inventory-large-qty">${esc(qty)}</div><div class="inventory-large-unit">${esc(unit)}</div></div>`;
  }).join('')}</div></section>`).join(''):`<div class="inventory-large-empty">ยังไม่มีข้อมูลในคลังชมรม</div>`;
- return `${inventoryHtml}${renderInventoryHistory(worklogs,buildDeletedInventoryWorkIdSet(),inventoryLogs)}`;
+ return `${inventoryHtml}${renderInventoryHistory([...worklogs,...deletedWorklogs.filter(r=>getFirstValue(r,['Delete Without Stock'])==='YES')].filter(r=>getFirstValue(r,['Work Log Version'])!=='4'),buildDeletedInventoryWorkIdSet(),inventoryLogs)}`;
 }
 
 function splitPipeValues(value){
@@ -1530,13 +1510,8 @@ function buildDeletedInventoryWorkIdSet(){
 }
 
 function renderInventoryHistory(rows, deletedIds=new Set(), txRows=[]){
- // กฎถาวรของประวัติคลัง:
-
- // 1) WORK LOG เป็นเจ้าของประวัติ (source of truth)
- // 2) INVENTORY LOG ใช้เติมรายละเอียดรายการ/จำนวนเท่านั้น
- // 3) ไม่อ่าน/พึ่ง DELETED INVENTORY HISTORY เพื่อซ่อนรายการ
- // 4) ถ้า WORK LOG ยังอยู่ -> ประวัติต้องแสดงทุกครั้งที่เปิด/รีเฟรช
- // 5) ถ้า Admin ลบ WORK LOG -> Work ID หายจากชุดข้อมูล -> ประวัติหายตามทันที
+ // ประวัติธุรกรรมคลังเดิมเท่านั้น: ไม่รวมงาน V4 และรักษาประวัติเก่าเมื่อมีการลบงานแบบไม่ย้อนคลัง
+ // ใช้ INVENTORY LOG เป็นรายละเอียดหลัก และใช้ WORK LOG รุ่นเก่าเป็น fallback สำหรับข้อมูลเดิม
  const txByWork=new Map();
  (txRows||[]).forEach(tx=>{
    const wid=String(getFirstValue(tx,['Work ID'])||'').trim();
@@ -1551,10 +1526,11 @@ function renderInventoryHistory(rows, deletedIds=new Set(), txRows=[]){
    });
  });
 
- const history=(rows||[]).map(r=>{
+ const uniqueRows=[...new Map((rows||[]).map(r=>[getFirstValue(r,['Work ID']),r])).values()];
+ const history=uniqueRows.map(r=>{
    const workId=String(getFirstValue(r,['Work ID'])||'').trim();
    const status=String(getFirstValue(r,['Status'])||'').trim().toLowerCase();
-   if(!workId || status==='cancelled' || deletedIds.has(workId))return null;
+   if(!workId || (status==='cancelled' && getFirstValue(r,['Delete Without Stock'])!=='YES') || deletedIds.has(workId))return null;
 
    // Category ของ WORK LOG เป็นตัวกำหนดประเภทประวัติอย่างชัดเจน
    const category=String(getFirstValue(r,['Category'])||'').trim();
@@ -1645,7 +1621,12 @@ function renderWorkHistory(rows, allowDelete=true){
   const isProductionWork=categoryKey==='เก็บผลผลิต';
   const stock=[];
 
-  if(isGeneralWork){
+  if(getFirstValue(r,['Work Log Version'])==='4'){
+    for(const [nameKey,qtyKey,label,style] of [['ของที่ใช้','จำนวนของที่ใช้','ของที่ใช้','withdraw'],['ของที่ได้รับ','จำนวนของที่ได้รับ','ของที่ได้รับ','receive']]){
+      const names=splitPipeValues(getFirstValue(r,[nameKey])).filter(Boolean),qtys=splitPipeValues(getFirstValue(r,[qtyKey]));
+      names.forEach((name,i)=>stock.push(`<div class="history-item-line ${style}"><span class="history-item-type">${label}</span><span class="history-item-name">${esc(name)}</span><span class="history-item-qty">${esc(qtys[i]||'')}</span></div>`));
+    }
+  }else if(isGeneralWork){
     const names=String(getFirstValue(r,["เบิกคลังชมรม"])||"").split('|').map(v=>v.trim()).filter(Boolean);
     const qtys=String(getFirstValue(r,["จำนวนที่เบิก"])||"").split('|').map(v=>v.trim());
     const units=String(getFirstValue(r,["หน่วยที่เบิก"])||"").split('|').map(v=>v.trim());
@@ -1676,7 +1657,7 @@ function renderWorkHistory(rows, allowDelete=true){
     ?`<button class="admin-cancel-btn" type="button" onclick="cancelWorkLog('${esc(workId)}')">🗑 ลบรายการโดย Admin</button>`
     :(pendingDelete?`<button class="admin-cancel-btn delete-request-pending" type="button" disabled>⏳ รอ Admin อนุมัติการลบ</button>`:`<button class="admin-cancel-btn" type="button" onclick="requestDeleteWork('${esc(workId)}')">✉ ขอลบรายการ</button>`)
   ):'';
-  return `<article class="work-history-card ${cancelled?'is-cancelled':''}">${photoHtml}<div class="work-history-main"><div class="work-history-top"><span class="work-category">${esc(category)}</span>${cancelled?'<span class="work-status-cancelled">ยกเลิกแล้ว</span>':''}<span class="work-date">${esc(date)} · ${esc(time)}</span></div><h4>${esc(type)}</h4><div class="work-history-meta"><div><small>วันผู้วิเศษ</small><b>${esc(day)}</b></div><div><small>สัตว์วิเศษ/พืชผัก</small><b>${target}</b></div><div><small>ผู้ลงบันทึก</small><b>${esc(recorder)}</b></div></div>${stock.length?`<div class="work-history-stock">${stock.join('')}</div>`:''}${cancelInfo}<div class="work-history-actions">${adminAction}</div></div></article>`;
+  return `<article class="work-history-card ${cancelled?'is-cancelled':''}">${photoHtml}<div class="work-history-main"><div class="work-history-top"><span class="work-id">${esc(workId)}</span><span class="work-category">${esc(category)}</span>${cancelled?'<span class="work-status-cancelled">ยกเลิกแล้ว</span>':''}<span class="work-date">${esc(date)} · ${esc(time)}</span></div><h4>${esc(type)}</h4><div class="work-history-meta"><div><small>วันผู้วิเศษ</small><b>${esc(day)}</b></div><div><small>สัตว์วิเศษ/พืชผัก</small><b>${target}</b></div><div><small>ผู้ลงบันทึก</small><b>${esc(recorder)}</b></div></div>${stock.length?`<div class="work-history-stock">${stock.join('')}</div>`:''}${cancelInfo}<div class="work-history-actions">${adminAction}</div></div></article>`;
  }).join('')}</div></div>`;
 }
 function renderDeletedHistory(rows){
@@ -1767,7 +1748,7 @@ async function deleteInventoryHistory(workId){
 async function cancelWorkLog(workId){
  const row=worklogs.find(r=>String(getFirstValue(r,['Work ID'])||'').trim()===String(workId).trim());
  if(!row)return;
- const ok=confirm(`ต้องการลบ WORK ID ${workId} ใช่หรือไม่?\n\nระบบจะย้อนรายการคลังที่เกี่ยวข้อง และเก็บประวัติรายการที่ลบไว้ใน ADMIN`);
+ const ok=confirm(`ต้องการลบ WORK ID ${workId} ใช่หรือไม่?\n\nระบบจะเก็บประวัติรายการที่ลบไว้ใน ADMIN โดยไม่เปลี่ยนยอดคลังชมรม`);
  if(!ok)return;
  const reason=prompt('กรุณาระบุเหตุผลการลบ:', 'กรอกข้อมูลผิด / รายการซ้ำ');
  if(!reason || !reason.trim())return;
@@ -1900,236 +1881,67 @@ function initRecorderSearch(){
  }
 }
 
-function rebuildWorkLogLookups(){
- rebuildTargetMap();
- renderTargetPicker();
- initTargetPickerEvents();
- initRecorderSearch();
- document.querySelectorAll('.inventory-item-template').forEach(sel=>{
-  const row=sel.closest('.inventory-entry-row');
-  if(row?.querySelector('.inventory-category')){const current=sel.value;const category=row.querySelector('.inventory-category')?.value||'';sel.innerHTML=inventoryOptionsHTML(category,true);if(current&&[...sel.options].some(o=>o.value===current))sel.value=current;updateInventoryUnit(sel);}
-  else{const current=sel.value;const qty=row?.querySelector('.inventory-qty')?.value||'';sel.innerHTML=inventoryOptionsHTML('');if(current&&[...sel.options].some(o=>o.value===current))sel.value=current;const unitInput=row?.querySelector('.inventory-unit');if(unitInput){const opt=sel.options[sel.selectedIndex];unitInput.value=opt?.dataset?.unit||unitInput.value||'';}const qtyInput=row?.querySelector('.inventory-qty');if(qtyInput)qtyInput.value=qty;}
- });
- refreshInventoryRowOptions();
+const WL_TYPES=['ให้อาหารสัตว์วิเศษ','แปรงขนสัตว์วิเศษ','เก็บผลผลิตสัตว์วิเศษ','ทำความสะอาดคอก','รดน้ำพืชผัก','เก็บเกี่ยวพืชผัก'];
+const WL_RULES={
+ 'ให้อาหารสัตว์วิเศษ':{target:'beast',items:'used'},
+ 'แปรงขนสัตว์วิเศษ':{target:'beast',items:'used'},
+ 'เก็บผลผลิตสัตว์วิเศษ':{target:'beast',items:'received'},
+ 'ทำความสะอาดคอก':{},
+ 'รดน้ำพืชผัก':{target:'plant'},
+ 'เก็บเกี่ยวพืชผัก':{target:'plant',items:'received'}
+};
+let wlCatalog=[], wlCatalogReady=false, wlTaskSeq=0, wlPickerTask=null, wlBatchRequestId='', wlPendingSignature='';
+function wlTasks(){return [...document.querySelectorAll('#wlTasks .wl-task')];}
+function wlTargetRows(kind){return (kind==='beast'?beasts:kind==='plant'?plants:[]).map(x=>({id:getFirstValue(x,['ID','Target ID']),name:getFirstValue(x,['Target Name','Name','พืช/ผัก','รายการ']),image:getFirstValue(x,['Image','รูป','รูปภาพ','Photo']),category:getFirstValue(x,['Category','หมวดหมู่','ประเภท'])||'อื่น ๆ'})).filter(x=>x.id&&x.name);}
+function wlTargetLabel(kind){return kind==='beast'?'สัตว์วิเศษ':'พืชผัก';}
+function wlItemOptions(type,selected=''){
+ const list=[...new Set(wlCatalog.filter(r=>getFirstValue(r,['ประเภทการทำงาน'])===type).map(r=>getFirstValue(r,['รายการ'])).filter(n=>n&&!n.includes('|')))];
+ return `<option value="">${wlCatalogReady?(list.length?'เลือกรายการ':'ไม่มีรายการในฐานข้อมูล'):'กำลังรอรายการจากฐานข้อมูล'}</option>`+list.map(n=>`<option value="${esc(n)}" ${n===selected?'selected':''}>${esc(n)}</option>`).join('');
 }
-function getTargetCategory(item){
- const raw=getFirstValue(item,['Category','หมวดหมู่','ประเภท'])||'';
- return String(raw).trim()||'ไม่ระบุหมวดหมู่';
+function addWorkTask(){
+ if(wlTasks().length>=20){alert('เพิ่มได้สูงสุด 20 การทำงานต่อครั้ง');return;}
+ const el=document.createElement('div');el.className='wl-task';el.dataset.taskId=String(++wlTaskSeq);el.wlSelected=new Set();
+ el.innerHTML=`<div class="wl-task-head"><span class="wl-task-title"></span><button type="button" class="wl-remove-task" onclick="removeWorkTask(this)">ลบงาน</button></div><label><span>ประเภทการทำงาน</span><select class="wl-type" required onchange="updateWorkTypeFields(this)"><option value="">เลือกประเภทการทำงาน</option>${WL_TYPES.map(t=>`<option>${esc(t)}</option>`).join('')}</select></label><div class="wl-targets" hidden><div class="target-picker-field"><span class="wl-target-label"></span><button type="button" class="target-picker-button" onclick="openTargetPicker(this)">เลือก</button><div class="target-selected-summary">ยังไม่ได้เลือก</div></div><div class="target-selected-grid"></div></div><div class="wl-items" hidden><div class="field-title wl-items-title"></div><p class="wl-item-note"></p><div class="wl-item-list"></div><button type="button" class="add-item-btn" onclick="addWorkItem(this.closest('.wl-task'))">＋ เพิ่มรายการ</button></div>`;
+ document.getElementById('wlTasks').appendChild(el);renumberWorkTasks();markWorkLogFormDirty();
 }
-function targetCategoryTitle(category){
- const raw=String(category||'').trim();
- const key=raw.toUpperCase();
- const meta=categoryMeta(key);
- if(['A','B','C'].includes(key)) return `${key} · ${meta.th}`;
- return raw==='ไม่ระบุหมวดหมู่'?'อื่น ๆ':raw;
+function renumberWorkTasks(){const tasks=wlTasks();tasks.forEach((el,i)=>{el.querySelector('.wl-task-title').textContent='การทำงานที่ '+(i+1);el.querySelector('.wl-remove-task').disabled=tasks.length===1;});}
+function removeWorkTask(btn){if(wlTasks().length<=1)return;btn.closest('.wl-task').remove();renumberWorkTasks();markWorkLogFormDirty();}
+function addWorkItem(el){
+ const list=el.querySelector('.wl-item-list');if(list.children.length>=20){alert('เพิ่มได้สูงสุด 20 รายการต่องาน');return;}
+ const row=document.createElement('div');row.className='wl-item-row';
+ row.innerHTML=`<label><span>รายการ</span><select class="wl-item-name" required>${wlItemOptions(el.querySelector('.wl-type').value)}</select></label><label><span>จำนวน</span><input class="wl-item-qty" type="number" min="0" step="any" placeholder="0" required></label><button class="wl-remove-item" type="button" aria-label="ลบรายการ" onclick="removeWorkItem(this)">×</button>`;list.appendChild(row);markWorkLogFormDirty();
 }
-function rebuildTargetMap(){
- targetMap=new Map();
- [...beasts,...plants].forEach(x=>{
-   const id=getFirstValue(x,['ID','Target ID']);
-   const name=getFirstValue(x,['Target Name','Name','พืช/ผัก','รายการ']);
-   const image=getFirstValue(x,['Image','รูป','รูปภาพ','Photo']);
-   const category=getTargetCategory(x);
-   if(id&&name)targetMap.set(id,{id,name,image,category});
- });
- for(const id of [...targetSelection])if(!targetMap.has(id))targetSelection.delete(id);
- for(const id of [...targetDraftSelection])if(!targetMap.has(id))targetDraftSelection.delete(id);
+function removeWorkItem(btn){const list=btn.closest('.wl-item-list');if(list.children.length<=1){list.querySelector('select').value='';list.querySelector('input').value='';}else btn.closest('.wl-item-row').remove();markWorkLogFormDirty();}
+function updateWorkTypeFields(sel){
+ if(!sel)return;const el=sel.closest('.wl-task');const rule=WL_RULES[sel.value]||{};
+ el.wlSelected.clear();el.querySelector('.wl-targets').hidden=!rule.target;el.querySelector('.wl-items').hidden=!rule.items;
+ el.querySelector('.wl-item-list').innerHTML='';
+ if(rule.target){el.querySelector('.wl-target-label').textContent=wlTargetLabel(rule.target);renderSelectedTargetPreview(el);}
+ if(rule.items){el.querySelector('.wl-items-title').textContent=rule.items==='used'?'ของที่ใช้':'ของที่ได้รับ';el.querySelector('.wl-item-note').textContent='เลือกรายการและระบุจำนวน (บันทึกข้อมูลเท่านั้น)';addWorkItem(el);}
+ markWorkLogFormDirty();
 }
-function updateTargetDraftCount(){
- const count=document.getElementById('targetSelectedCount');
- if(count)count.textContent=String(targetDraftSelection.size);
+function rebuildWorkLogLookups(){initRecorderSearch();wlTasks().forEach(el=>{el.querySelectorAll('.wl-item-name').forEach(sel=>{const val=sel.value;const html=wlItemOptions(el.querySelector('.wl-type').value,val);if(sel.innerHTML!==html){sel.innerHTML=html;if([...sel.options].some(o=>o.value===val))sel.value=val;}});renderSelectedTargetPreview(el);});}
+function renderSelectedTargetPreview(el){
+ const rule=WL_RULES[el.querySelector('.wl-type').value]||{};const rows=wlTargetRows(rule.target);const selected=rows.filter(r=>el.wlSelected.has(r.id));
+ const btn=el.querySelector('.target-picker-button');btn.textContent=selected.length?`เลือกแล้ว ${selected.length} รายการ`:'เลือก'+wlTargetLabel(rule.target);
+ el.querySelector('.target-selected-summary').textContent=selected.length?selected.map(x=>x.name).join(' • '):'ยังไม่ได้เลือก';
+ el.querySelector('.target-selected-grid').innerHTML=selected.map(x=>`<div class="target-selected-card" title="${esc(x.name)}">${x.image?`<img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy">`:'<div class="target-selected-placeholder">✦</div>'}<span class="target-selected-card-name">${esc(x.name)}</span><button type="button" class="target-selected-remove" data-remove-target-id="${esc(x.id)}" aria-label="ลบ ${esc(x.name)}">×</button></div>`).join('');
+ el.querySelectorAll('[data-remove-target-id]').forEach(b=>b.onclick=()=>{el.wlSelected.delete(b.dataset.removeTargetId);renderSelectedTargetPreview(el);markWorkLogFormDirty();});
 }
-
+function openTargetPicker(btn){
+ wlPickerTask=btn.closest('.wl-task');const rule=WL_RULES[wlPickerTask.querySelector('.wl-type').value]||{};targetDraftSelection=new Set(wlPickerTask.wlSelected);
+ document.querySelector('#targetPickerModal h2').textContent='เลือก'+wlTargetLabel(rule.target);renderTargetPicker();document.getElementById('targetPickerModal').classList.add('open');
+}
 function renderTargetPicker(){
- const list=document.getElementById('targetPickerList');
- if(!list)return;
- const groups=new Map();
- [...targetMap.values()].forEach(x=>{
-   const key=x.category||'ไม่ระบุหมวดหมู่';
-   if(!groups.has(key))groups.set(key,[]);
-   groups.get(key).push(x);
- });
- const groupHtml=[...groups.entries()].map(([category,items])=>{
-   items.sort((a,b)=>a.name.localeCompare(b.name,'th'));
-   const optionHtml=items.map(x=>{
-     const id=String(x.id);
-     const checked=targetDraftSelection.has(id);
-     const visual=x.image
-       ?`<img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy">`
-       :'<div class="target-option-placeholder">✦</div>';
-     return `<div class="target-option ${checked?'is-selected':''}" data-target-id="${esc(id)}" role="checkbox" aria-checked="${checked?'true':'false'}" tabindex="0">
-       <input class="target-option-checkbox" type="checkbox" ${checked?'checked':''} aria-label="เลือก ${esc(x.name)}" data-target-id="${esc(id)}">
-       <span>${visual}</span><strong class="target-option-name">${esc(x.name)}</strong>
-     </div>`;
-   }).join('');
-   return `<section class="target-category-group">
-     <div class="target-category-heading"><span>${esc(targetCategoryTitle(category))}</span><span>${items.length} รายการ</span></div>
-     <div class="target-category-items">${optionHtml}</div>
-   </section>`;
- }).join('');
- list.innerHTML=groupHtml||'<div class="work-history-empty" style="grid-column:1/-1">ไม่พบข้อมูลสัตว์วิเศษหรือพืชผัก</div>';
- updateTargetDraftCount();
+ const list=document.getElementById('targetPickerList');if(!wlPickerTask)return;const kind=WL_RULES[wlPickerTask.querySelector('.wl-type').value]?.target;
+ const groups=new Map();wlTargetRows(kind).forEach(x=>{if(!groups.has(x.category))groups.set(x.category,[]);groups.get(x.category).push(x);});
+ list.innerHTML=[...groups].map(([c,rows])=>`<section class="target-category-group"><div class="target-category-heading"><span>${esc(c)}</span><span>${rows.length} รายการ</span></div><div class="target-category-items">${rows.map(x=>`<label class="target-option ${targetDraftSelection.has(x.id)?'is-selected':''}"><input class="target-option-checkbox" type="checkbox" data-target-id="${esc(x.id)}" ${targetDraftSelection.has(x.id)?'checked':''}><span>${x.image?`<img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy">`:'<div class="target-option-placeholder">✦</div>'}</span><strong class="target-option-name">${esc(x.name)}</strong></label>`).join('')}</div></section>`).join('')||`<div class="work-history-empty">ไม่พบข้อมูล${wlTargetLabel(kind)}ในฐานข้อมูล</div>`;
+ list.querySelectorAll('input').forEach(i=>i.onchange=()=>{if(i.checked)targetDraftSelection.add(i.dataset.targetId);else targetDraftSelection.delete(i.dataset.targetId);i.closest('.target-option').classList.toggle('is-selected',i.checked);updateTargetDraftCount();});updateTargetDraftCount();
 }
-
-function renderSelectedTargetPreview(){
- const grid=document.getElementById('wlTargetSelectedGrid');
- const count=document.getElementById('targetSelectedPanelCount');
- if(!grid)return;
- const selected=[...targetSelection]
-   .map(id=>targetMap.get(String(id)))
-   .filter(Boolean);
- if(count)count.textContent=String(selected.length);
- grid.innerHTML=selected.length
-   ? selected.map(x=>{
-       const visual=x.image
-         ?`<img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy">`
-         :'<div class="target-selected-placeholder">✦</div>';
-       return `<div class="target-selected-card" data-target-id="${esc(x.id)}" title="${esc(x.name)}">
-         ${visual}
-         <span class="target-selected-card-name">${esc(x.name)}</span>
-         <button type="button" class="target-selected-remove" data-remove-target-id="${esc(x.id)}" aria-label="ลบ ${esc(x.name)}">×</button>
-       </div>`;
-     }).join('')
-   : '<div class="target-selected-empty">ยังไม่ได้เลือกสัตว์วิเศษหรือพืชผัก</div>';
-}
-
-function syncTargetSelectionFields(){
- const ids=[...targetSelection].map(String).filter(id=>targetMap.has(id));
- const names=ids.map(id=>targetMap.get(id)?.name).filter(Boolean);
- const hiddenId=document.getElementById('wlTargetId');
- const hiddenName=document.getElementById('wlTargetName');
- if(hiddenId)hiddenId.value=ids.join(' | ');
- if(hiddenName)hiddenName.value=names.join(' | ');
- const summary=document.getElementById('wlTargetSelected');
- if(summary)summary.textContent=names.length?names.join(' • '):'ยังไม่ได้เลือก';
- const button=document.getElementById('wlTargetPickerButton');
- if(button)button.textContent=names.length?`เลือกแล้ว ${names.length} รายการ`:'เลือกสัตว์วิเศษ/พืชผัก';
- renderSelectedTargetPreview();
-}
-
-function updateTargetSelectionSummary(){
- syncTargetSelectionFields();
-}
-
-function setTargetDraft(id,checked){
- const key=String(id||'');
- if(!key || !targetMap.has(key))return;
- if(checked)targetDraftSelection.add(key);
- else targetDraftSelection.delete(key);
- const card=[...document.querySelectorAll('.target-option')].find(el=>String(el.dataset.targetId)===key);
- if(card){
-   card.classList.toggle('is-selected',checked);
-   card.setAttribute('aria-checked',checked?'true':'false');
-   const checkbox=card.querySelector('.target-option-checkbox');
-   if(checkbox)checkbox.checked=checked;
- }
- updateTargetDraftCount();
-}
-
-function toggleTargetDraft(id,checked){
- setTargetDraft(id,checked);
-}
-
-function removeTargetSelection(id){
- const key=String(id||'');
- targetSelection.delete(key);
- targetDraftSelection.delete(key);
- syncTargetSelectionFields();
- renderTargetPicker();
-}
-
-function openTargetPicker(){
- targetDraftSelection=new Set([...targetSelection].map(String).filter(id=>targetMap.has(id)));
- renderTargetPicker();
- const modal=document.getElementById('targetPickerModal');
- if(modal)modal.classList.add('open');
-}
-
-function closeTargetPicker(){
- targetDraftSelection=new Set([...targetSelection].map(String));
- updateTargetDraftCount();
- const modal=document.getElementById('targetPickerModal');
- if(modal)modal.classList.remove('open');
-}
-
-function confirmTargetPicker(){
- // บันทึก draft -> selection โดยแก้ Set เดิมโดยตรง เพื่อไม่ให้ reference ใด ๆ หลุด
- const confirmed=[...new Set([...targetDraftSelection].map(String))].filter(id=>targetMap.has(id));
- targetSelection.clear();
- confirmed.forEach(id=>targetSelection.add(id));
- targetDraftSelection.clear();
- confirmed.forEach(id=>targetDraftSelection.add(id));
- syncTargetSelectionFields();
- updateTargetDraftCount();
- const modal=document.getElementById('targetPickerModal');
- if(modal)modal.classList.remove('open');
-}
-
-function clearTargetSelection(){
- targetSelection.clear();
- targetDraftSelection.clear();
- syncTargetSelectionFields();
- renderTargetPicker();
- updateTargetDraftCount();
-}
-
-function updateTargetName(){syncTargetSelectionFields();}
-
-function initTargetPickerEvents(){
- const list=document.getElementById('targetPickerList');
- if(list && list.dataset.bound!=='1'){
-   list.dataset.bound='1';
-   list.addEventListener('click',ev=>{
-     const removeBtn=ev.target.closest('[data-remove-target-id]');
-     if(removeBtn){
-       ev.preventDefault();
-       ev.stopPropagation();
-       removeTargetSelection(removeBtn.dataset.removeTargetId);
-       return;
-     }
-     const checkbox=ev.target.closest('.target-option-checkbox');
-     if(checkbox){
-       const key=String(checkbox.dataset.targetId||'');
-       setTargetDraft(key,checkbox.checked);
-       return;
-     }
-     const card=ev.target.closest('.target-option[data-target-id]');
-     if(card){
-       const key=String(card.dataset.targetId||'');
-       setTargetDraft(key,!targetDraftSelection.has(key));
-     }
-   });
-   list.addEventListener('keydown',ev=>{
-     if((ev.key==='Enter'||ev.key===' ') && ev.target.closest('.target-option[data-target-id]')){
-       ev.preventDefault();
-       const card=ev.target.closest('.target-option[data-target-id]');
-       const key=String(card.dataset.targetId||'');
-       setTargetDraft(key,!targetDraftSelection.has(key));
-     }
-   });
- }
- const selectedGrid=document.getElementById('wlTargetSelectedGrid');
- if(selectedGrid && selectedGrid.dataset.bound!=='1'){
-   selectedGrid.dataset.bound='1';
-   selectedGrid.addEventListener('click',ev=>{
-     const removeBtn=ev.target.closest('[data-remove-target-id]');
-     if(removeBtn){
-       ev.preventDefault();
-       ev.stopPropagation();
-       removeTargetSelection(removeBtn.dataset.removeTargetId);
-     }
-   });
- }
- const confirmBtn=document.getElementById('confirmTargetPickerButton');
- if(confirmBtn && confirmBtn.dataset.bound!=='1'){
-   confirmBtn.dataset.bound='1';
-   confirmBtn.addEventListener('click',ev=>{
-     ev.preventDefault();
-     ev.stopPropagation();
-     confirmTargetPicker();
-   });
- }
-}
+function updateTargetDraftCount(){document.getElementById('targetSelectedCount').textContent=targetDraftSelection.size;}
+function closeTargetPicker(){document.getElementById('targetPickerModal').classList.remove('open');wlPickerTask=null;targetDraftSelection.clear();}
+function confirmTargetPicker(){if(wlPickerTask){wlPickerTask.wlSelected=new Set(targetDraftSelection);renderSelectedTargetPreview(wlPickerTask);markWorkLogFormDirty();}closeTargetPicker();}
+function initTargetPickerEvents(){document.getElementById('confirmTargetPickerButton').onclick=confirmTargetPicker;}
 
 const WIZARD_DAYS=[
  'วันที่ 1 ผู้วิเศษ | 02.00 - 05.59 น.',
@@ -2140,41 +1952,6 @@ const WIZARD_DAYS=[
  'วันที่ 6 ผู้วิเศษ | 22.00 - 01.59 น.'
 ];
 
-function updateWorkTypeFields(){
- const cat=document.getElementById('wlCategory')?.value||'';
- const wt=document.getElementById('wlWorkType');
- const options={
-  'งานทั่วไป':['การทำความสะอาด','การให้อาหารสัตว์วิเศษ','การรดน้ำพืชผัก'],
-  'เก็บผลผลิต':['การเก็บผลผลิตพืชผัก','การรับผลผลิตจากสัตว์วิเศษ','การแปรงขนสัตว์วิเศษ']
- };
- const current=wt?.value||'';
- if(wt)wt.innerHTML='<option value="">เลือกประเภทงาน</option>'+(options[cat]||[]).map(x=>`<option>${esc(x)}</option>`).join('');
- if(wt && options[cat]?.includes(current))wt.value=current;
- const cleaning=cat==='งานทั่วไป' && wt?.value==='การทำความสะอาด';
- const targetWrap=document.getElementById('targetFields');
- const targetId=document.getElementById('wlTargetId');
- if(targetWrap)targetWrap.hidden=cleaning;
- if(targetId)targetId.required=false;
- if(cleaning){
-   clearTargetSelection();
- }
- document.getElementById('withdrawFields').hidden=cat!=='งานทั่วไป';
- document.getElementById('receiveFields').hidden=cat!=='เก็บผลผลิต';
- // เมื่อเลือกหมวดหมู่แล้ว ให้มีแถวกรอกข้อมูลรายการแรกขึ้นมาทันที
- // ปุ่ม + เพิ่มรายการ ยังใช้สำหรับเพิ่มรายการถัดไปได้ตามปกติ
- if(cat==='งานทั่วไป'){
-   clearInventoryRows('receive');
-   ensureInventoryRow('withdraw');
- }
- if(cat==='เก็บผลผลิต'){
-   clearInventoryRows('withdraw');
-   ensureInventoryRow('receive');
- }
- if(!cat){
-   clearInventoryRows('withdraw');
-   clearInventoryRows('receive');
- }
-}
 function localDateISO(d=new Date()){
  const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
  return `${y}-${m}-${day}`;
@@ -2256,153 +2033,9 @@ function formatICTime(value){
 }
 function initWorkLogForm(){
  initTargetPickerEvents();
- const d=document.getElementById('wlDate');
- const dd=document.getElementById('wlDateDisplay');
- if(d && !d.value)d.value=localDateISO();
- if(dd)dd.value=formatMuggleDateDisplay(d?.value||localDateISO());
- const md=document.getElementById('wlMagicalDay');
- if(md){md.innerHTML='<option value="">เลือกวันผู้วิเศษ</option>'+WIZARD_DAYS.map(x=>`<option>${x}</option>`).join('');}
- initRecorderSearch(); renderTargetPicker(); resetInventoryRows();
-}
-function getInventoryCategory(item){
- return getFirstValue(item,['Category','หมวดหมู่','ประเภท']) || '';
-}
-function inventoryCategories(){
- const seen=new Set(); const out=[];
- inventory.forEach(x=>{
-  const c=getInventoryCategory(x);
-  const key=c||'__EMPTY__';
-  if(!seen.has(key)){seen.add(key);out.push(c);}
- });
- return out;
-}
-function inventoryCategoryOptionsHTML(selected=''){
- const cats=inventoryCategories();
- return '<option value="">เลือกหมวดหมู่</option>'+cats.map(c=>{
-  const label=c||'ไม่ระบุหมวดหมู่';
-  return `<option value="${esc(c)}" ${String(c)===String(selected)?'selected':''}>${esc(label)}</option>`;
- }).join('');
-}
-function inventoryOptionsHTML(category='', filterByCategory=false){
- const filtered=filterByCategory
-  ? inventory.filter(x=>getInventoryCategory(x)===String(category))
-  : inventory;
- const placeholder=filterByCategory ? (category?'เลือกรายการ':'เลือกหมวดหมู่ก่อน') : 'เลือกรายการ';
- return '<option value="">'+placeholder+'</option>'+filtered.map(x=>{
-  const id=getFirstValue(x,['ID','Item ID']);
-  const name=getFirstValue(x,['รายการ','Name','Item']);
-  const unit=getFirstValue(x,['หน่วย','Unit']);
-  const qty=getFirstValue(x,['จำนวน','Quantity'])||'0';
-  return `<option value="${esc(id || name)}" data-name="${esc(name)}" data-unit="${esc(unit)}" data-stock="${esc(qty)}">${esc(name)}</option>`;
- }).join('');
-}
-function addInventoryRow(kind){
- const list=document.getElementById(kind==='withdraw'?'withdrawRows':'receiveRows');
- if(!list)return;
- const row=document.createElement('div'); row.className='inventory-entry-row';
- const label=kind==='withdraw'?'รายการที่เบิก':'รายการที่รับเข้า';
- if(kind==='withdraw'){
-  row.innerHTML=`
-   <label class="inventory-field"><span>หมวดหมู่</span><select class="inventory-category" data-kind="${kind}" onchange="updateInventoryCategory(this)">${inventoryCategoryOptionsHTML()}</select></label>
-   <label class="inventory-field"><span>${label}</span><select class="inventory-item-template" data-kind="${kind}" onchange="updateInventoryUnit(this)" disabled>${inventoryOptionsHTML('',true)}</select></label>
-   <label class="inventory-field"><span>จำนวน</span><input class="inventory-qty" type="number" min="0" step="any" placeholder="0"></label>
-   <label class="inventory-field"><span>หน่วย</span><input class="inventory-unit" type="text" readonly></label>
-   <div class="inventory-field"><span>คงเหลือ</span><div class="inventory-stock"><span class="stock-number">—</span><span class="stock-unit"></span></div></div>
-   <button type="button" class="remove-item-btn" onclick="this.closest('.inventory-entry-row').remove()" aria-label="ลบรายการ">×</button>`;
- }else{
-  row.innerHTML=`
-   <label class="inventory-field"><span>หมวดหมู่</span><select class="inventory-category" data-kind="${kind}" onchange="updateInventoryCategory(this)">${inventoryCategoryOptionsHTML()}</select></label>
-   <label class="inventory-field"><span>${label}</span><select class="inventory-item-template" data-kind="${kind}" onchange="updateInventoryUnit(this)" disabled>${inventoryOptionsHTML('',true)}</select></label>
-   <label class="inventory-field"><span>จำนวน</span><input class="inventory-qty" type="number" min="0" step="any" placeholder="0"></label>
-   <label class="inventory-field"><span>หน่วย</span><input class="inventory-unit" type="text" readonly></label>
-   <div class="inventory-field"><span>คงเหลือ</span><div class="inventory-stock"><span class="stock-number">—</span><span class="stock-unit"></span></div></div>
-   <button type="button" class="remove-item-btn" onclick="this.closest('.inventory-entry-row').remove()" aria-label="ลบรายการ">×</button>`;
- }
- list.appendChild(row);
-}
-function updateInventoryCategory(selectEl){
- const row=selectEl.closest('.inventory-entry-row');
- if(!row)return;
- const itemSelect=row.querySelector('.inventory-item-template');
- if(!itemSelect)return;
- const category=selectEl.value||'';
- itemSelect.innerHTML=inventoryOptionsHTML(category,true);
- itemSelect.disabled=!category;
- const unit=row.querySelector('.inventory-unit');
- if(unit)unit.value='';
- const stock=row.querySelector('.inventory-stock');
- if(stock){
-  stock.classList.remove('stock-low','stock-empty');
-  stock.querySelector('.stock-number').textContent='—';
-  stock.querySelector('.stock-unit').textContent='';
- }
-}
-function updateInventoryUnit(selectEl){
- const row=selectEl.closest('.inventory-entry-row');
- if(!row)return;
- const opt=selectEl.options[selectEl.selectedIndex];
- const unit=row.querySelector('.inventory-unit');
- if(unit)unit.value=opt?.dataset?.unit||'';
- const stock=row.querySelector('.inventory-stock');
- if(stock){
-  const n=toNumberClient(opt?.dataset?.stock||0);
-  const qty=row.querySelector('.inventory-qty');
-  const requested=toNumberClient(qty?.value||0);
-  const display=Number.isInteger(n)?String(n):n.toLocaleString('th-TH',{maximumFractionDigits:2});
-  stock.querySelector('.stock-number').textContent=opt?.value?display:'—';
-  stock.querySelector('.stock-unit').textContent=opt?.value?(opt?.dataset?.unit||''):'';
-  stock.classList.toggle('stock-empty',!!opt?.value && n<=0);
-  stock.classList.toggle('stock-low',!!opt?.value && n>0 && requested>n);
- }
-}
-function refreshInventoryRowOptions(){
- document.querySelectorAll('#withdrawRows .inventory-entry-row, #receiveRows .inventory-entry-row').forEach(row=>{
-  const cat=row.querySelector('.inventory-category');
-  const item=row.querySelector('.inventory-item-template');
-  if(!cat||!item)return;
-  const currentCategory=cat.value;
-  const currentItem=item.value;
-  cat.innerHTML=inventoryCategoryOptionsHTML(currentCategory);
-  const categoryStillExists=inventoryCategories().some(c=>String(c)===String(currentCategory));
-  if(!categoryStillExists){
-   cat.value='';
-   updateInventoryCategory(cat);
-   return;
-  }
-  updateInventoryCategory(cat);
-  const stillExists=[...item.options].some(o=>o.value===currentItem);
-  if(stillExists){item.value=currentItem;updateInventoryUnit(item);}
- });
-}
-function ensureInventoryRow(kind){
- const list=document.getElementById(kind==='withdraw'?'withdrawRows':'receiveRows');
- if(!list)return;
- if(!list.querySelector('.inventory-entry-row')) addInventoryRow(kind);
-}
-function clearInventoryRows(kind){
- const id=kind==='withdraw'?'withdrawRows':'receiveRows';
- const list=document.getElementById(id); if(list)list.innerHTML='';
-}
-function resetInventoryRows(){
- clearInventoryRows('withdraw'); clearInventoryRows('receive');
- const cat=document.getElementById('wlCategory')?.value||'';
- if(cat==='งานทั่วไป')ensureInventoryRow('withdraw');
- if(cat==='เก็บผลผลิต')ensureInventoryRow('receive');
-}
-document.addEventListener('input',ev=>{
- if(ev.target?.classList?.contains('inventory-qty')){
-  const row=ev.target.closest('.inventory-entry-row');
-  const item=row?.querySelector('.inventory-item-template');
-  if(item)updateInventoryUnit(item);
- }
-});
-function collectInventoryRows(kind){
- const list=document.getElementById(kind==='withdraw'?'withdrawRows':'receiveRows');
- return [...(list?.querySelectorAll('.inventory-entry-row')||[])].map(row=>{
-  const sel=row.querySelector('.inventory-item-template'); const opt=sel?.options[sel.selectedIndex];
-  const category=row.querySelector('.inventory-category')?.value||'';
-  return {id:sel?.value||'',name:opt?.dataset?.name||'',unit:row.querySelector('.inventory-unit')?.value||'',qty:row.querySelector('.inventory-qty')?.value||'',category};
- }).filter(x=>x.id||x.qty);
+ const d=document.getElementById('wlDate'),dd=document.getElementById('wlDateDisplay');if(!d.value)d.value=localDateISO();dd.value=formatMuggleDateDisplay(d.value);
+ const md=document.getElementById('wlMagicalDay');md.innerHTML='<option value="">เลือกวันผู้วิเศษ</option>'+WIZARD_DAYS.map(x=>`<option>${esc(x)}</option>`).join('');
+ initRecorderSearch();if(!wlTasks().length)addWorkTask();
 }
 function clearWorkPhoto(){
  const input=document.getElementById('wlPhoto');const preview=document.getElementById('workPhotoPreview');if(input)input.value='';if(preview){preview.hidden=true;preview.innerHTML='';}
@@ -2436,19 +2069,9 @@ function hideUploadProcessing(){
  document.documentElement.classList.remove('upload-locked');document.body.classList.remove('upload-locked');
 }
 
-async function waitForSubmittedWorkLogVisible(expected){
- // WORK LOG และ INVENTORY LOG เป็นข้อมูลที่ซิงก์แบบ background
- // ไม่ใช้การอ่านประวัติกลับจาก Google Sheets เป็นเงื่อนไขล็อก Popup
- try{ syncData(); }catch(e){ console.warn("Background WORK LOG sync:",e); }
-
- // ให้ Apps Script มีเวลาบันทึก แล้วซิงก์อีกครั้งโดยไม่ทำให้ Popup ค้าง
- setTimeout(()=>{
-   try{ syncData(); }catch(e){ console.warn("Delayed WORK LOG sync:",e); }
- },1200);
-
- return true;
+async function waitForSubmittedWorkLogVisible(requestId,count){
+ for(let i=0;i<5;i++){try{const rows=await fetchSheet('WORK LOG');worklogs=rows;render();const found=new Set(rows.filter(r=>getFirstValue(r,['Client Request ID'])===requestId).map(r=>getFirstValue(r,['Work ID'])).filter(Boolean));if(found.size===count)return true;}catch(e){console.warn('Work log verification:',e);}if(i<4)await new Promise(r=>setTimeout(r,1800));}return false;
 }
-
 function markWorkLogFormDirty(){
  workLogFormDirty=true; workLogEditVersion++;
 }
@@ -2466,86 +2089,35 @@ function bindWorkLogDirtyTracking(){
 }
 
 async function submitWorkLog(ev){
- ev.preventDefault();
- const status=document.getElementById('workLogStatus'); const btn=document.getElementById('workLogSubmit');
- if(btn.dataset.submitting==='1') return;
- btn.dataset.submitting='1'; btn.disabled=true; workLogSaveInFlight=true; const workEditVersionAtSaveStart=workLogEditVersion;
- if(!WORKLOG_API_URL || WORKLOG_API_URL.includes('PASTE_APPS_SCRIPT')){status.textContent='กรุณาใส่ Apps Script Web App URL ใน index.html ก่อน';status.className='form-status error';btn.dataset.submitting='0';btn.disabled=false;return;}
- const cat=document.getElementById('wlCategory').value, wt=document.getElementById('wlWorkType').value;
- const muggleDate=document.getElementById('wlDate').value;
- const icTime=normalizeICTimeValue(document.getElementById('wlTime').value);
- const recorder=document.getElementById('wlRecorder').value.trim();
- const cleaning=cat==='งานทั่วไป' && wt==='การทำความสะอาด';
- const withdrawals=collectInventoryRows('withdraw'), receives=collectInventoryRows('receive');
- if(!cat){
-   status.textContent='กรุณาเลือกหมวดหมู่การทำงานก่อนประเภทการทำงาน';
-   status.className='form-status error';
-   btn.dataset.submitting='0'; btn.disabled=false; return;
- }
- if(!wt){
-   status.textContent='กรุณาเลือกประเภทการทำงาน';
-   status.className='form-status error';
-   btn.dataset.submitting='0'; btn.disabled=false; return;
- }
- if(!recorder){
-   status.textContent='กรุณาเลือกผู้ลงบันทึกจากรายการสมาชิก';
-   status.className='form-status error';
-   btn.dataset.submitting='0'; btn.disabled=false; return;
- }
- if(!muggleDate){
-   status.textContent='กรุณาเลือกวันที่ (มักเกิ้ล)';
-   status.className='form-status error';
-   btn.dataset.submitting='0'; btn.disabled=false; return;
- }
- if(!/^\d{2}:\d{2}$/.test(icTime)){
-   status.textContent='กรุณาระบุเวลา (IC) แบบ 24 ชั่วโมง เช่น 09:05 หรือ 21:30';
-   status.className='form-status error';
-   btn.dataset.submitting='0'; btn.disabled=false; return;
- }
- document.getElementById('wlTime').value=icTime;
- if(cat==='งานทั่วไป'){
-   for(const x of withdrawals){if(!x.id||Number(x.qty)<=0){status.textContent='กรุณาเลือกรายการและจำนวนที่เบิกให้ครบทุกแถว';status.className='form-status error';btn.dataset.submitting='0';btn.disabled=false;return;}}
- } else if(cat==='เก็บผลผลิต'){
-   for(const x of receives){if(!x.id||Number(x.qty)<=0){status.textContent='กรุณาเลือกรายการและจำนวนที่รับเข้าให้ครบทุกแถว';status.className='form-status error';btn.dataset.submitting='0';btn.disabled=false;return;}}
-   if(!receives.length){status.textContent='กรุณาเพิ่มรายการผลผลิตที่รับเข้าอย่างน้อย 1 รายการ';status.className='form-status error';btn.dataset.submitting='0';btn.disabled=false;return;}
- }
- let photos=[];
- showUploadProcessing('กำลังเตรียมข้อมูลสำหรับอัปโหลด…');
+ ev.preventDefault();const status=document.getElementById('workLogStatus'),btn=document.getElementById('workLogSubmit');if(workLogSaveInFlight)return;
+ const form=document.getElementById('workLogForm');let payload;
+ const fail=msg=>{status.textContent=msg;status.className='form-status error';};
  try{
-  const files=[...(document.getElementById('wlPhoto')?.files||[])];
-  if(!files.length){status.textContent='กรุณาเลือกรูปการทำงานก่อนบันทึก WORK LOG';status.className='form-status error';btn.dataset.submitting='0';btn.disabled=false;return;}
-  if(files.length>5){status.textContent='รูปการทำงานเลือกได้สูงสุด 5 รูป';status.className='form-status error';btn.dataset.submitting='0';btn.disabled=false;return;}
-  if(files.some(f=>f.size>8*1024*1024)){status.textContent='รูปต้นฉบับบางรูปใหญ่เกิน 8 MB กรุณาเลือกรูปที่เล็กลง';status.className='form-status error';btn.dataset.submitting='0';btn.disabled=false;return;}
-  status.textContent=`กำลังเตรียมรูป 0/${files.length}…`;
-  updateUploadProcessing(`กำลังเตรียมรูป 0/${files.length}…`);
-  for(const file of files){const photo=await prepareWorkPhoto(file);if(!photo||!photo.data)throw new Error('เตรียมรูปไม่สำเร็จ');photos.push(photo);status.textContent=`กำลังเตรียมรูป ${photos.length}/${files.length}…`;updateUploadProcessing(`กำลังเตรียมรูป ${photos.length}/${files.length}…`);}
- }catch(err){status.textContent='เตรียมรูปไม่สำเร็จ: '+err.message;status.className='form-status error';hideUploadProcessing();btn.dataset.submitting='0';btn.disabled=false;return;}
- const previousWorkLogCount=worklogs.length;
- const clientRequestId = (window.crypto && crypto.randomUUID)
-  ? crypto.randomUUID()
-  : ('REQ-' + Date.now() + '-' + Math.random().toString(36).slice(2));
- const payload={
-  clientRequestId,category:cat,muggleDate:muggleDate,magicalDay:document.getElementById('wlMagicalDay').value,icTime:icTime,
-  workType:wt,targetIds:cleaning?[]:[...targetSelection].filter(id=>targetMap.has(id)),targetNames:cleaning?[]:[...targetSelection].map(id=>targetMap.get(id)?.name).filter(Boolean),targetId:cleaning?'':[...targetSelection].filter(id=>targetMap.has(id))[0]||'',targetName:cleaning?'':[...targetSelection].map(id=>targetMap.get(id)?.name).filter(Boolean)[0]||'',recorder:recorder,recorderId:'',
-  withdrawals,receives,photos,photo:photos[0]
- };
- btn.disabled=true;status.textContent='กำลังบันทึก WORK LOG และอัปโหลดรูป…';status.className='form-status';updateUploadProcessing('กำลังอัปโหลด WORK LOG และรูปภาพ…');
- try{
-  await fetch(WORKLOG_API_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({payload:JSON.stringify(payload)})});
-  status.textContent='ส่ง WORK LOG และรูปแล้ว • กำลังซิงก์ประวัติ…';status.className='form-status success';
-  updateUploadProcessing('บันทึกสำเร็จ • กำลังอัปเดตประวัติการทำงานและประวัติคลังแบบเบื้องหลัง…');
-
-  // ไม่รอให้ WORK LOG ถูกอ่านกลับมาก่อนปิด Popup
-  // เพราะ Google Sheets อาจตอบช้า/ชั่วคราวอ่านไม่ได้ ทั้งที่ Apps Script บันทึกสำเร็จแล้ว
-  await waitForSubmittedWorkLogVisible({clientRequestId});
-
-  updateUploadProcessing('บันทึกสำเร็จ • ระบบจะอัปเดตประวัติให้อัตโนมัติ');
-  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-  hideUploadProcessing();
-
-  document.getElementById('workLogForm').reset();clearWorkPhoto();clearTargetSelection();initWorkLogForm();rebuildWorkLogLookups(); workLogFormDirty=false; workLogEditVersion++;
- }catch(err){status.textContent='บันทึกไม่สำเร็จ: '+err.message;status.className='form-status error';hideUploadProcessing();}
- finally{workLogSaveInFlight=false;btn.dataset.submitting='0';btn.disabled=false;}
+   commitMuggleDateDisplay();const muggleDate=document.getElementById('wlDate').value,magicalDay=document.getElementById('wlMagicalDay').value,icTime=normalizeICTimeValue(document.getElementById('wlTime').value),recorder=document.getElementById('wlRecorder').value.trim();
+   if(!members.some(r=>getMemberColumnC(r)===recorder))throw new Error('กรุณาเลือกผู้ลงบันทึกจากรายชื่อสมาชิก');
+   if(!muggleDate||!WIZARD_DAYS.includes(magicalDay)||!icTime)throw new Error('กรุณากรอกวันที่และเวลาให้ถูกต้อง');
+   const tasks=wlTasks().map((el,i)=>{
+     const workType=el.querySelector('.wl-type').value,rule=WL_RULES[workType];if(!rule)throw new Error('งานที่ '+(i+1)+': กรุณาเลือกประเภทการทำงาน');
+     const targets=rule.target?wlTargetRows(rule.target).filter(x=>el.wlSelected.has(x.id)):[];if(rule.target&&!targets.length)throw new Error('งานที่ '+(i+1)+': กรุณาเลือก'+wlTargetLabel(rule.target));
+     const items=rule.items?[...el.querySelectorAll('.wl-item-row')].map(r=>({name:r.querySelector('select').value,qty:Number(r.querySelector('input').value)})):[];
+     if(rule.items&&(!items.length||items.some(r=>!r.name||!Number.isFinite(r.qty)||r.qty<=0)))throw new Error('งานที่ '+(i+1)+': กรุณาเลือกรายการและกรอกจำนวนมากกว่า 0');
+     return {workType,targetIds:targets.map(x=>x.id),items};
+   });
+   const files=[...document.getElementById('wlPhoto').files];if(!files.length||files.length>5)throw new Error('กรุณาแนบรูป 1–5 รูป');if(files.some(f=>f.size>8*1024*1024))throw new Error('รูปต้นฉบับต้องไม่เกิน 8 MB ต่อรูป');
+   const signature=JSON.stringify({recorder,muggleDate,magicalDay,icTime,tasks,files:files.map(f=>[f.name,f.size,f.lastModified])});
+   if(wlPendingSignature&&wlPendingSignature!==signature)throw new Error('มีบันทึกเดิมที่ยังรอตรวจสอบ กรุณาคืนข้อมูลเดิมและลองส่งซ้ำ หรือตรวจประวัติก่อนรีเฟรชหน้า');
+   if(!wlBatchRequestId)wlBatchRequestId=window.crypto?.randomUUID?.()||('REQ-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+   workLogSaveInFlight=true;btn.disabled=true;showUploadProcessing('กำลังเตรียมรูปการทำงาน…');status.textContent='กำลังเตรียมข้อมูล…';status.className='form-status';
+   const photos=[];for(const file of files){const photo=await prepareWorkPhoto(file);photos.push({name:photo.name,mimeType:photo.mimeType,data:photo.data});updateUploadProcessing(`กำลังเตรียมรูป ${photos.length}/${files.length}`);}
+   payload={action:'saveWorkBatch',clientRequestId:wlBatchRequestId,recorder,muggleDate,magicalDay,icTime,tasks,photos};wlPendingSignature=signature;
+   updateUploadProcessing('กำลังบันทึกการทำงาน…');
+   let confirmed=false;
+   try{const r=await fetch(WORKLOG_API_URL,{method:'POST',body:new URLSearchParams({payload:JSON.stringify(payload)})});if(!r.ok)throw new Error('HTTP '+r.status);const result=await r.json();if(result.ok===false){fail(result.error||'ไม่สามารถบันทึกได้');if(!result.retryUnsafe){wlPendingSignature='';wlBatchRequestId='';}return;}confirmed=result.ok===true&&result.count===tasks.length&&result.clientRequestId===wlBatchRequestId;}catch(e){console.warn('API response unavailable; verifying sheet:',e);}
+   if(!confirmed){updateUploadProcessing('กำลังตรวจสอบบันทึกในฐานข้อมูล…');confirmed=await waitForSubmittedWorkLogVisible(wlBatchRequestId,tasks.length);}
+   if(!confirmed){fail('ยังยืนยันการบันทึกไม่ได้ • ข้อมูลยังอยู่ครบ กดบันทึกซ้ำได้โดยไม่สร้างรายการซ้ำ (ห้ามแก้ข้อมูลระหว่างรอตรวจสอบ)');return;}
+   form.reset();clearWorkPhoto();document.getElementById('wlTasks').innerHTML='';wlBatchRequestId='';wlPendingSignature='';initWorkLogForm();rebuildWorkLogLookups();workLogFormDirty=false;
+   status.textContent=`บันทึกสำเร็จ ${tasks.length} การทำงาน • ไม่เปลี่ยนยอดคลังชมรม`;status.className='form-status success';syncData();
+ }catch(e){fail(e.message||'บันทึกไม่สำเร็จ');}finally{workLogSaveInFlight=false;btn.disabled=false;hideUploadProcessing();}
 }
 
 async function syncData(){
@@ -2573,10 +2145,11 @@ async function syncData(){
      fetchSheetOptional("DELETED INVENTORY HISTORY"),
      fetchSheetOptional("DELETE REQUESTS"),
      fetchSheetOptional("FERMENTATION"),
-     fetchSheetOptional("FERMENTATION HISTORY")
+     fetchSheetOptional("FERMENTATION HISTORY"),
+     fetchSheet("WORK LOG OPTIONS")
    ]);
 
-   const [b,p,w,mem,del,delInv,reqs,ferm,fermHist]=results;
+   const [b,p,w,mem,del,delInv,reqs,ferm,fermHist,options]=results;
    if(b.status==='fulfilled' && b.value.length) beasts=b.value;
    if(p.status==='fulfilled') plants=p.value;
    if(w.status==='fulfilled') worklogs=w.value;
@@ -2590,7 +2163,8 @@ async function syncData(){
    if(ferm.status==='fulfilled') fermentationRows=ferm.value||[];
    if(fermHist.status==='fulfilled') fermentationHistoryRows=fermHist.value||[];
 
-   if(!workLogFormDirty && !workLogSaveInFlight) rebuildWorkLogLookups();
+   if(options.status==='fulfilled'){wlCatalog=options.value;wlCatalogReady=true;}
+   if(!workLogSaveInFlight) rebuildWorkLogLookups();
    render();
    syncInfo.textContent="เชื่อมต่อฐานข้อมูลแล้ว • อัปเดตล่าสุด "+new Date().toLocaleTimeString("th-TH");
 

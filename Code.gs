@@ -10,18 +10,55 @@ const WIZARD_DAYS = [
   'วันที่ 6 ผู้วิเศษ | 22.00 - 01.59 น.'
 ];
 
-const WORK_TYPES = {
-  'งานทั่วไป': [
-    'การทำความสะอาด',
-    'การให้อาหารสัตว์วิเศษ',
-    'การรดน้ำพืชผัก'
+const WORK_RULES_V4 = {
+ 'ให้อาหารสัตว์วิเศษ': {target:'BEASTS',items:'used'},
+ 'แปรงขนสัตว์วิเศษ': {target:'BEASTS',items:'used'},
+ 'เก็บผลผลิตสัตว์วิเศษ': {target:'BEASTS',items:'received'},
+ 'ทำความสะอาดคอก': {},
+ 'รดน้ำพืชผัก': {target:'PLANTS'},
+ 'เก็บเกี่ยวพืชผัก': {target:'PLANTS',items:'received'}
+};
+const WORK_OPTIONS_DEFAULT_V4 = {
+  "ให้อาหารสัตว์วิเศษ": [
+    "อาหารแปรรูปสัตว์ขนาดเล็ก",
+    "อาหารแปรรูปสัตว์ขนาดกลาง",
+    "อาหารแปรรูปสัตว์ขนาดใหญ่"
   ],
-  'เก็บผลผลิต': [
-    'การเก็บผลผลิตพืชผัก',
-    'การรับผลผลิตจากสัตว์วิเศษ',
-    'การแปรงขนสัตว์วิเศษ'
+  "แปรงขนสัตว์วิเศษ": [
+    "แปรงขนอ่อนเก่า",
+    "แปรงขนแข็งเก่า",
+    "แปรงขนอ่อนชั้นยอด",
+    "แปรงขนแข็งชั้นยอด"
+  ],
+  "เก็บผลผลิตสัตว์วิเศษ": [
+    "ขนมูนคาล์ฟ",
+    "ขนดิริคอว์ล",
+    "อึมูนคาล์ฟ"
+  ],
+  "เก็บเกี่ยวพืชผัก": [
+    "แครอท",
+    "แอปเปิ้ล",
+    "ฟักทอง"
   ]
 };
+const WORK_HEADERS_V4 = ['Category','Work ID','วันที่ (มักเกิ้ล)','วันผู้วิเศษ','เวลา (IC)','ประเภทการทำงาน','Target ID','Target Name','ผู้ลงบันทึก','Client Request ID','รูปการทำงาน','Work Log Version','Batch Size','Batch Position','ของที่ใช้','จำนวนของที่ใช้','ของที่ได้รับ','จำนวนของที่ได้รับ'];
+function setupWorkLogV4(){
+ const lock=LockService.getScriptLock();lock.waitLock(30000);
+ try{const ss=SpreadsheetApp.openById(SPREADSHEET_ID);const ws=getOrCreateSheet_(ss,'WORK LOG');ensureWorkHeadersV4_(ws);ensureWorkOptionsV4_(ss);SpreadsheetApp.flush();return {ok:true,optionsSheet:'WORK LOG OPTIONS',version:4};}finally{lock.releaseLock();}
+}
+function ensureWorkOptionsV4_(ss){
+ // Seed only when the tab does not exist. An intentionally emptied catalog stays empty.
+ let sheet=ss.getSheetByName('WORK LOG OPTIONS');if(sheet)return sheet;
+ sheet=ss.insertSheet('WORK LOG OPTIONS');const rows=[['ประเภทการทำงาน','รายการ']];Object.keys(WORK_OPTIONS_DEFAULT_V4).forEach(type=>WORK_OPTIONS_DEFAULT_V4[type].forEach(name=>rows.push([type,name])));sheet.getRange(1,1,rows.length,2).setValues(rows);sheet.setFrozenRows(1);return sheet;
+}
+function ensureGridV4_(sheet,rows,cols){
+ if(rows>sheet.getMaxRows())sheet.insertRowsAfter(sheet.getMaxRows(),rows-sheet.getMaxRows());
+ if(cols>sheet.getMaxColumns())sheet.insertColumnsAfter(sheet.getMaxColumns(),cols-sheet.getMaxColumns());
+}
+function ensureWorkHeadersV4_(sheet,expected=WORK_HEADERS_V4){
+ const headers=sheet.getLastRow()?sheet.getRange(1,1,1,Math.max(1,sheet.getLastColumn())).getValues()[0].map(x=>String(x||'').trim()):[];
+ expected.forEach(name=>{if(name&&!headers.includes(name))headers.push(name);});ensureGridV4_(sheet,1,headers.length);sheet.getRange(1,1,1,headers.length).setValues([headers]);return headers;
+}
 
 function doGet(e) {
   try {
@@ -43,7 +80,8 @@ function testMBASetup() {
 function setupMBA() {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   const folder = DriveApp.getFolderById('1vUYwKD8Ka-sh8yo93qpr5AiKW9MHwDse');
-  getOrCreateSheet_(ss, 'WORK LOG');
+  ensureWorkHeadersV4_(getOrCreateSheet_(ss, 'WORK LOG'));
+  ensureWorkOptionsV4_(ss);
   getOrCreateSheet_(ss, 'INVENTORY');
   getOrCreateSheet_(ss, 'INVENTORY LOG');
   getOrCreateSheet_(ss, 'DELETED WORK LOG');
@@ -62,6 +100,8 @@ function healthCheck_() {
     result.spreadsheet = true;
     result.spreadsheetName = ss.getName();
     result.workLog = !!ss.getSheetByName('WORK LOG');
+    result.workLogVersion = 4;
+    result.workLogOptions = !!ss.getSheetByName('WORK LOG OPTIONS');
     result.inventory = !!ss.getSheetByName('INVENTORY');
     result.fermentation = !!ss.getSheetByName('FERMENTATION');
     result.fermentationHistory = !!ss.getSheetByName('FERMENTATION HISTORY');
@@ -106,8 +146,8 @@ function doPost(e) {
     if (data.action === 'requestDelete') return json_(requestDeleteWork_(data));
     if (data.action === 'approveDeleteRequest') return json_(approveDeleteRequest_(data));
     if (data.action === 'rejectDeleteRequest') return json_(rejectDeleteRequest_(data));
-    const result = saveWorkLog_(data);
-    return json_(result);
+    if(data.action==='saveWorkBatch') return json_(saveWorkBatchV4_(data));
+    throw new Error('กรุณาอัปเดตเว็บไซต์เป็น WORK LOG V4 ก่อนบันทึก');
   } catch (err) {
     return json_({ ok: false, error: String(err.message || err) });
   }
@@ -440,168 +480,41 @@ function saveFermentation_(data) {
   }
 }
 
-function saveWorkLog_(data) {
-  const lock = LockService.getScriptLock();
-  lock.waitLock(30000);
-  try {
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-    const workSheet = getOrCreateSheet_(ss, 'WORK LOG');
-    const inventorySheet = getOrCreateSheet_(ss, 'INVENTORY');
-    const inventoryLogSheet = getOrCreateSheet_(ss, 'INVENTORY LOG');
-
-    validate_(data);
-
-    const workHeaders = ensureHeaders_(workSheet, [
-      'Category', 'Work ID', 'วันที่ (มักเกิ้ล)', 'วันผู้วิเศษ', 'เวลา (IC)',
-      'ประเภทการทำงาน', 'Target ID', 'Target Name', 'ผู้ลงบันทึก', 'Client Request ID',
-      'เบิกคลังชมรม', 'จำนวนที่เบิก', 'หน่วยที่เบิก', 'คืนคลังชมรม', 'จำนวนที่คืน', 'หน่วยที่คืน', 'รายการที่ได้รับ', 'จำนวนที่ได้รับ', 'หน่วยที่ได้รับ', 'รูปการทำงาน'
-    ]);
-    const inventoryHeaders = ensureHeaders_(inventorySheet, ['Category', 'ID', 'รายการ', 'จำนวน', 'หน่วย']);
-    const inventoryLogHeaders = ensureHeaders_(inventoryLogSheet, [
-      'Transaction ID', 'วันที่ (มักเกิ้ล)', 'เวลา (IC)', 'ประเภท',
-      'Item ID', 'รายการ', 'จำนวน', 'หน่วย', 'Work ID', 'ผู้ลงบันทึก', 'หมายเหตุ'
-    ]);
-
-    const workId = nextWorkId_(ss, workSheet);
-    // เก็บวันที่มักเกิ้ลเป็นข้อความ ISO โดยตรง เพื่อไม่ให้ Google Sheets/Timezone
-    // เปลี่ยนวันที่ย้อนหลังหรือเดินหน้า 1 วัน
-    const dateValue = normalizeMuggleDateText_(data.muggleDate);
-    const withdrawals = normalizeItems_(data.withdrawals);
-    const returns = normalizeItems_(data.returns);
-    const receives = normalizeItems_(data.receives);
-    const targetSelection = normalizeTargets_(data);
-
-    // ตรวจสอบรายการคลังทั้งหมดก่อนเขียน เพื่อไม่ให้เกิดรายการบางส่วนเมื่อมีข้อผิดพลาด
-    const checkedWithdrawals = [];
-    if (data.category === 'งานทั่วไป') {
-      for (const item of withdrawals) {
-        const found = findInventoryItem_(inventorySheet, inventoryHeaders, item.id, item.name);
-        if (!found) throw new Error('ไม่พบรายการที่ต้องการเบิกใน INVENTORY: ' + (item.name || item.id));
-        const qty = Number(item.qty);
-        if (!(qty > 0)) throw new Error('จำนวนที่เบิกต้องมากกว่า 0');
-        if (toNumber_(found.quantity) < qty) throw new Error('จำนวนในคลังไม่เพียงพอ: ' + found.name);
-        checkedWithdrawals.push({ item, found, qty });
-      }
-    }
-
-    const checkedReturns = [];
-    if (returns.length) {
-      for (const item of returns) {
-        const found = findInventoryItem_(inventorySheet, inventoryHeaders, item.id, item.name);
-        if (!found) throw new Error('ไม่พบรายการที่ต้องการคืนใน INVENTORY: ' + (item.name || item.id));
-        const qty = Number(item.qty);
-        if (!(qty > 0)) throw new Error('จำนวนที่คืนต้องมากกว่า 0');
-        const returnable = getOutstandingWithdrawn_(inventoryLogSheet, inventoryLogHeaders, found.id, found.name);
-        if (qty > returnable) throw new Error('คืนเกินจำนวนที่เคยเบิก: ' + found.name + ' (คืนได้สูงสุด ' + returnable + ' ' + (found.unit || item.unit || '') + ')');
-        checkedReturns.push({ item, found, qty });
-      }
-    }
-
-    const checkedReceives = [];
-    if (data.category === 'เก็บผลผลิต') {
-      if (!receives.length) throw new Error('กรุณาเพิ่มรายการผลผลิตที่รับเข้าอย่างน้อย 1 รายการ');
-      for (const item of receives) {
-        const found = findInventoryItem_(inventorySheet, inventoryHeaders, item.id, item.name);
-        if (!found) throw new Error('ไม่พบรายการผลผลิตใน INVENTORY: ' + (item.name || item.id));
-        const qty = Number(item.qty);
-        if (!(qty > 0)) throw new Error('จำนวนที่รับเข้าต้องมากกว่า 0');
-        checkedReceives.push({ item, found, qty });
-      }
-    }
-
-    const workRow = blankRow_(workHeaders.length);
-    setCell_(workRow, workHeaders, 'Category', data.category);
-    setCell_(workRow, workHeaders, 'Work ID', workId);
-    setCell_(workRow, workHeaders, 'วันที่ (มักเกิ้ล)', dateValue);
-    setCell_(workRow, workHeaders, 'วันผู้วิเศษ', data.magicalDay);
-    setCell_(workRow, workHeaders, 'เวลา (IC)', data.icTime);
-    setCell_(workRow, workHeaders, 'ประเภทการทำงาน', data.workType);
-    // รองรับการเลือกสัตว์วิเศษ/พืชผักได้หลายรายการ โดยยังเก็บ Target ID ไว้ในฐานข้อมูลเพื่อความถูกต้องของข้อมูลเดิม
-    setCell_(workRow, workHeaders, 'Target ID', '');
-    setCell_(workRow, workHeaders, 'Target Name', targetSelection.names.join(' | '));
-    setCell_(workRow, workHeaders, 'ผู้ลงบันทึก', data.recorder);
-    // ใช้ ID จากหน้าเว็บเพื่อจับคู่รายการที่เพิ่งบันทึกแบบแม่นยำ
-    // ช่วยลดปัญหารอประวัตินานจากการเทียบวันที่/เวลาที่ Google Sheets อาจแปลงรูปแบบ
-    setCell_(workRow, workHeaders, 'Client Request ID', String(data.clientRequestId || '').trim());
-
-    // คงคอลัมน์เดิมไว้เพื่อรองรับฐานข้อมูลเดิม โดยสรุปรายการหลายรายการเป็นข้อความใน WORK LOG
-    if (checkedWithdrawals.length) {
-      setCell_(workRow, workHeaders, 'เบิกคลังชมรม', checkedWithdrawals.map(x => x.found.name).join(' | '));
-      setCell_(workRow, workHeaders, 'จำนวนที่เบิก', checkedWithdrawals.map(x => String(x.qty)).join(' | '));
-      setCell_(workRow, workHeaders, 'หน่วยที่เบิก', checkedWithdrawals.map(x => x.found.unit || x.item.unit || '').join(' | '));
-    }
-    if (checkedReturns.length) {
-      setCell_(workRow, workHeaders, 'คืนคลังชมรม', checkedReturns.map(x => x.found.name).join(' | '));
-      setCell_(workRow, workHeaders, 'จำนวนที่คืน', checkedReturns.map(x => String(x.qty)).join(' | '));
-      setCell_(workRow, workHeaders, 'หน่วยที่คืน', checkedReturns.map(x => x.found.unit || x.item.unit || '').join(' | '));
-    }
-    if (checkedReceives.length) {
-      // ดึงชื่อรายการจาก INVENTORY คอลัมน์ 'รายการ' (Column C) ผ่าน findInventoryItem_
-      setCell_(workRow, workHeaders, 'รายการที่ได้รับ', checkedReceives.map(x => x.found.name).join(' | '));
-      setCell_(workRow, workHeaders, 'จำนวนที่ได้รับ', checkedReceives.map(x => String(x.qty)).join(' | '));
-      setCell_(workRow, workHeaders, 'หน่วยที่ได้รับ', checkedReceives.map(x => x.found.unit || x.item.unit || '').join(' | '));
-    }
-
-    // ต้องอัปโหลดรูปให้สำเร็จก่อน จึงจะบันทึก WORK LOG
-    // เพื่อให้ทุก WORK LOG ที่เกิดขึ้นมีรูปและหน้าเว็บสามารถแสดงรูปได้แน่นอน
-    const photoUrls = saveWorkPhotos_(data.photos || (data.photo ? [data.photo] : []), workId);
-    if (!photoUrls.length) throw new Error('อัปโหลดรูปการทำงานไม่สำเร็จ');
-    const photoUrl = photoUrls.join(' | ');
-    setCell_(workRow, workHeaders, 'รูปการทำงาน', photoUrl);
-
-    // บันทึก WORK LOG หลังจากรูปพร้อมแล้ว
-    workSheet.appendRow(workRow);
-    const workDateCol = workHeaders.indexOf('วันที่ (มักเกิ้ล)') + 1;
-    if (workDateCol > 0) workSheet.getRange(workSheet.getLastRow(), workDateCol).setNumberFormat('@');
-
-    const transactions = [];
-
-    for (const x of checkedWithdrawals) {
-      const stock = toNumber_(x.found.quantity);
-      const unit = x.found.unit || x.item.unit || '';
-      inventorySheet.getRange(x.found.row, x.found.quantityCol).setValue(stock - x.qty);
-      const txId = nextId_(inventoryLogSheet, 'Transaction ID', 'T', 5);
-      appendInventoryLog_(inventoryLogSheet, inventoryLogHeaders, {
-        txId, dateValue, time: data.icTime, type: 'เบิก', itemId: x.found.id,
-        name: x.found.name, qty: x.qty, unit, workId, recorder: data.recorder,
-        note: data.workType
-      });
-      transactions.push({ id: txId, type: 'เบิก', item: x.found.name, quantity: x.qty, unit });
-    }
-
-    for (const x of checkedReturns) {
-      const stock = toNumber_(x.found.quantity);
-      const unit = x.found.unit || x.item.unit || '';
-      inventorySheet.getRange(x.found.row, x.found.quantityCol).setValue(stock + x.qty);
-      const txId = nextId_(inventoryLogSheet, 'Transaction ID', 'T', 5);
-      appendInventoryLog_(inventoryLogSheet, inventoryLogHeaders, {
-        txId, dateValue, time: data.icTime, type: 'คืน', itemId: x.found.id,
-        name: x.found.name, qty: x.qty, unit, workId, recorder: data.recorder,
-        note: data.workType
-      });
-      transactions.push({ id: txId, type: 'คืน', item: x.found.name, quantity: x.qty, unit });
-    }
-
-    for (const x of checkedReceives) {
-      const stock = toNumber_(x.found.quantity);
-      const unit = x.found.unit || x.item.unit || '';
-      inventorySheet.getRange(x.found.row, x.found.quantityCol).setValue(stock + x.qty);
-      const txId = nextId_(inventoryLogSheet, 'Transaction ID', 'T', 5);
-      appendInventoryLog_(inventoryLogSheet, inventoryLogHeaders, {
-        txId, dateValue, time: data.icTime, type: 'รับเข้า', itemId: x.found.id,
-        name: x.found.name, qty: x.qty, unit, workId, recorder: data.recorder,
-        note: data.workType
-      });
-      transactions.push({ id: txId, type: 'รับเข้า', item: x.found.name, quantity: x.qty, unit });
-    }
-
-    SpreadsheetApp.flush();
-    return { ok: true, workId, transactions, photoUrl, photoUrls };
-  } finally {
-    lock.releaseLock();
-  }
+function saveWorkBatchV4_(data){
+ const lock=LockService.getScriptLock();lock.waitLock(30000);let writeAttempted=false;
+ try{
+   const ss=SpreadsheetApp.openById(SPREADSHEET_ID),ws=getOrCreateSheet_(ss,'WORK LOG');
+   const requestId=String(data.clientRequestId||'').trim();if(!/^[A-Za-z0-9-]{8,120}$/.test(requestId))throw new Error('Client Request ID ไม่ถูกต้อง');
+   if(!Array.isArray(data.tasks)||!data.tasks.length||data.tasks.length>20)throw new Error('ต้องมี 1–20 การทำงาน');
+   const headers=ensureWorkHeadersV4_(ws);
+   // Search both live and archived rows so a retry cannot resurrect deleted tasks.
+   const seen=[];[ws,ss.getSheetByName('DELETED WORK LOG')].forEach(s=>{if(!s||s.getLastRow()<2)return;const h=s.getRange(1,1,1,s.getLastColumn()).getValues()[0].map(String);s.getRange(2,1,s.getLastRow()-1,h.length).getValues().forEach(r=>{if(String(valueByHeader_(r,h,'Client Request ID'))===requestId)seen.push({id:String(valueByHeader_(r,h,'Work ID')),size:Number(valueByHeader_(r,h,'Batch Size'))});});});
+   const unique=[...new Set(seen.map(x=>x.id).filter(Boolean))];if(seen.length){if(unique.length===data.tasks.length&&seen.every(x=>x.size===data.tasks.length))return {ok:true,count:unique.length,workIds:unique,clientRequestId:requestId,duplicate:true,stockChanged:false};return {ok:false,retryUnsafe:true,error:'พบคำขอเดิมที่ไม่สมบูรณ์ กรุณาตรวจประวัติก่อนส่งใหม่'};}
+   const date=normalizeMuggleDateText_(data.muggleDate);if(!WIZARD_DAYS.includes(data.magicalDay))throw new Error('วันผู้วิเศษไม่ถูกต้อง');if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(String(data.icTime)))throw new Error('เวลา IC ไม่ถูกต้อง');
+   const recorder=String(data.recorder||'').trim();const mem=ss.getSheetByName('MEMBER');if(!mem||mem.getLastRow()<2||mem.getLastColumn()<3||!mem.getRange(2,3,mem.getLastRow()-1,1).getDisplayValues().some(r=>String(r[0]).trim()===recorder))throw new Error('ไม่พบชื่อผู้ลงบันทึกใน MEMBER');
+   const cat=ensureWorkOptionsV4_(ss);const raw=cat.getDataRange().getDisplayValues();const th=raw[0].indexOf('ประเภทการทำงาน'),nh=raw[0].indexOf('รายการ');if(th<0||nh<0)throw new Error('หัวตาราง WORK LOG OPTIONS ไม่ถูกต้อง');
+   const catalogs={};raw.slice(1).forEach(r=>{const type=String(r[th]).trim(),name=String(r[nh]).trim();if(WORK_RULES_V4[type]?.items&&name&&!name.includes('|'))(catalogs[type]||(catalogs[type]=new Set())).add(name);});
+   const targetsBySheet={};
+   const valid=data.tasks.map((task,i)=>{
+     const type=String(task.workType||'').trim(),rule=Object.prototype.hasOwnProperty.call(WORK_RULES_V4,type)?WORK_RULES_V4[type]:null;if(!rule)throw new Error('ประเภทงานไม่ถูกต้อง: '+(i+1));
+     let ids=[],names=[];if(rule.target){
+       if(!targetsBySheet[rule.target]){const s=ss.getSheetByName(rule.target);if(!s)throw new Error('ไม่พบแท็บ '+rule.target);const rows=s.getDataRange().getDisplayValues(),h=rows[0];const idCol=h.indexOf('ID');const nameCol=(rule.target==='BEASTS'?['Name','Target Name','รายการ']:['พืช/ผัก','Name','Target Name','รายการ']).map(n=>h.indexOf(n)).find(n=>n>=0);if(idCol<0||nameCol===undefined)throw new Error('หัวตารางเป้าหมายไม่ถูกต้อง');targetsBySheet[rule.target]=new Map(rows.slice(1).map(r=>[String(r[idCol]).trim(),String(r[nameCol]).trim()]).filter(r=>r[0]&&r[1]));}
+       ids=[...new Set((Array.isArray(task.targetIds)?task.targetIds:[]).map(x=>String(x).trim()).filter(Boolean))];const map=targetsBySheet[rule.target];if(!ids.length||ids.some(id=>!map.has(id)))throw new Error('งานที่ '+(i+1)+': เป้าหมายไม่ถูกต้อง');names=ids.map(id=>map.get(id));
+     }
+     let items=[];if(rule.items){if(!Array.isArray(task.items)||!task.items.length||task.items.length>20)throw new Error('งานที่ '+(i+1)+': ต้องมี 1–20 รายการ');items=task.items.map(x=>{const name=String(x.name||'').trim(),qty=Number(x.qty);if(!catalogs[type]?.has(name)||!Number.isFinite(qty)||qty<=0)throw new Error('งานที่ '+(i+1)+': รายการหรือจำนวนไม่ถูกต้อง (ตรวจ WORK LOG OPTIONS)');return {name,qty};});}
+     return {type,rule,ids,names,items};
+   });
+   const photos=Array.isArray(data.photos)?data.photos:[];if(!photos.length||photos.length>5||photos.some(p=>!p||!p.data))throw new Error('ต้องแนบรูป 1–5 รูป');
+   const first=Number(nextWorkId_(ss,ws).slice(1)),workIds=valid.map((_,i)=>'W'+String(first+i).padStart(4,'0'));
+   // Shared photos uploaded only once. No inventory reads or writes in this path.
+   const urls=saveWorkPhotos_(photos,workIds[0]);
+   const rows=valid.map((t,i)=>{const row=blankRow_(headers.length);const put=(k,v)=>setCell_(row,headers,k,v);
+     put('Category','บันทึกการทำงาน');put('Work ID',workIds[i]);put('วันที่ (มักเกิ้ล)',date);put('วันผู้วิเศษ',data.magicalDay);put('เวลา (IC)',data.icTime);put('ประเภทการทำงาน',t.type);put('Target ID',t.ids.join(' | '));put('Target Name',t.names.join(' | '));put('ผู้ลงบันทึก',recorder);put('Client Request ID',requestId);put('รูปการทำงาน',urls.join(' | '));put('Work Log Version','4');put('Batch Size',valid.length);put('Batch Position',i+1);
+     if(t.rule.items){put(t.rule.items==='used'?'ของที่ใช้':'ของที่ได้รับ',t.items.map(x=>x.name).join(' | '));put(t.rule.items==='used'?'จำนวนของที่ใช้':'จำนวนของที่ได้รับ',t.items.map(x=>x.qty).join(' | '));}return row;});
+   const start=ws.getLastRow()+1;ensureGridV4_(ws,start+rows.length-1,headers.length);const dateCol=headers.indexOf('วันที่ (มักเกิ้ล)')+1;ws.getRange(start,dateCol,rows.length,1).setNumberFormat('@');ws.getRange(start,headers.indexOf('เวลา (IC)')+1,rows.length,1).setNumberFormat('@');writeAttempted=true;ws.getRange(start,1,rows.length,headers.length).setValues(rows);SpreadsheetApp.flush();
+   return {ok:true,count:rows.length,workIds,clientRequestId:requestId,stockChanged:false};
+ }catch(err){if(writeAttempted)return {ok:false,retryUnsafe:true,error:'ยังยืนยันผลการบันทึกไม่ได้: '+String(err.message||err)};throw err;}finally{lock.releaseLock();}
 }
-
 
 function normalizeTargets_(data) {
   const ids = Array.isArray(data && data.targetIds)
@@ -717,52 +630,8 @@ function saveWorkPhoto_(photo, workId) {
     encodeURIComponent(fileId) + '&sz=w1200';
 }
 
-function normalizeMuggleDateText_(value) {
-  // วันที่ (มักเกิ้ล) ในระบบนี้หมายถึง “เลขวันที่” เช่น 1, 2, 3, 4, 5
-  // ไม่ใช่วัน/เดือน/ปีปฏิทิน
-  const raw = String(value ?? '').trim();
-  if (!/^\d+$/.test(raw)) {
-    throw new Error('วันที่ (มักเกิ้ล) ต้องเป็นเลขวันที่ เช่น 1, 2, 3, 4, 5');
-  }
-  const day = Number(raw);
-  if (!Number.isInteger(day) || day < 1 || day > 31) {
-    throw new Error('วันที่ (มักเกิ้ล) ต้องอยู่ระหว่าง 1–31');
-  }
-  return String(day);
-}
-
-// ใช้สำหรับแก้ข้อมูล WORK LOG / INVENTORY LOG รุ่นเก่าที่ถูกเก็บเป็น Date object
-// และอาจแสดงย้อนหลัง 1 วันเพราะ timezone ของ Spreadsheet กับ Apps Script ไม่ตรงกัน
-function repairExistingMuggleDates_() {
-  // ระบบปัจจุบันเก็บ “วันที่ (มักเกิ้ล)” เป็นเลขวันที่ 1–31 แล้ว
-  // จึงไม่แปลงข้อมูลเดิมโดยอัตโนมัติเพื่อป้องกันการตีความวันที่ปฏิทินผิด
-  return {ok:true, updated:0, message:'วันที่ (มักเกิ้ล) ปัจจุบันเป็นเลขวันที่ 1–31 แล้ว'};
-}
-
-function validate_(data) {
-  if (!data.category || !['งานทั่วไป', 'เก็บผลผลิต'].includes(data.category)) throw new Error('หมวดหมู่งานไม่ถูกต้อง');
-  if (!data.workType || !WORK_TYPES[data.category].includes(data.workType)) throw new Error('ประเภทการทำงานไม่ถูกต้อง');
-  const targets = normalizeTargets_(data);
-  if (data.category === 'งานทั่วไป' && data.workType !== 'การทำความสะอาด' && !targets.names.length) throw new Error('กรุณาเลือกสัตว์วิเศษ/พืชผักอย่างน้อย 1 รายการ');
-  if (data.category === 'เก็บผลผลิต' && !targets.names.length) throw new Error('กรุณาเลือกสัตว์วิเศษ/พืชผักอย่างน้อย 1 รายการ');
-  if (!data.recorder) throw new Error('กรุณาเลือกผู้ลงบันทึก');
-  const photos = Array.isArray(data.photos) ? data.photos : (data.photo ? [data.photo] : []);
-  if (!photos.length) throw new Error('กรุณาแนบรูปการทำงาน');
-  if (photos.length > 5) throw new Error('รูปการทำงานเลือกได้สูงสุด 5 รูป');
-  photos.forEach((photo, i) => { if (!photo || !photo.data) throw new Error('รูปการทำงานรูปที่ ' + (i + 1) + ' ไม่สมบูรณ์'); });
-  if (!data.muggleDate) throw new Error('กรุณาเลือกวันที่');
-  if (!WIZARD_DAYS.includes(data.magicalDay)) throw new Error('วันผู้วิเศษไม่ถูกต้อง');
-  if (!data.icTime) throw new Error('กรุณาเลือกเวลา IC');
-}
-
-function normalizeItems_(items) {
-  if (!Array.isArray(items)) return [];
-  return items.map(x => ({
-    id: String(x && x.id || '').trim(),
-    name: String(x && x.name || '').trim(),
-    qty: x && x.qty,
-    unit: String(x && x.unit || '').trim()
-  })).filter(x => x.id || x.name || x.qty);
+function normalizeMuggleDateText_(value){
+ const raw=String(value??'').trim(),m=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)throw new Error('วันที่ (มักเกิ้ล) ต้องเป็นวัน/เดือน/ปีที่ถูกต้อง');const y=Number(m[1]),mo=Number(m[2]),d=Number(m[3]),check=new Date(Date.UTC(y,mo-1,d));if(check.getUTCFullYear()!==y||check.getUTCMonth()!==mo-1||check.getUTCDate()!==d)throw new Error('วันที่ (มักเกิ้ล) ไม่ถูกต้อง');return raw;
 }
 
 function getOrCreateSheet_(ss, name) {
@@ -905,19 +774,15 @@ function deleteInventoryHistory_(data) {
   lock.waitLock(30000);
   try {
     const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-    const ws = ss.getSheetByName('WORK LOG');
-    if (!ws) throw new Error('ไม่พบแท็บ WORK LOG');
-
-    const wh = ws.getRange(1, 1, 1, Math.max(ws.getLastColumn(), 1)).getValues()[0].map(String);
-    const rows = ws.getLastRow() > 1
-      ? ws.getRange(2, 1, ws.getLastRow() - 1, ws.getLastColumn()).getValues()
-      : [];
-    const widCol = wh.indexOf('Work ID');
-    if (widCol < 0) throw new Error('ไม่พบคอลัมน์ Work ID ใน WORK LOG');
-    const row = rows.find(r => String(r[widCol] || '').trim() === workId);
-    if (!row) throw new Error('ไม่พบ WORK ID: ' + workId);
-
-    const category = String(valueByHeader_(row, wh, 'Category') || '').trim();
+    let row=null,wh=[];
+    for(const name of ['WORK LOG','DELETED WORK LOG']){
+      const sheet=ss.getSheetByName(name);if(!sheet||sheet.getLastRow()<2)continue;
+      const h=sheet.getRange(1,1,1,sheet.getLastColumn()).getValues()[0].map(String);
+      const found=sheet.getRange(2,1,sheet.getLastRow()-1,h.length).getValues().find(r=>String(valueByHeader_(r,h,'Work ID')).trim()===workId && String(valueByHeader_(r,h,'Work Log Version'))!=='4' && (name==='WORK LOG'||String(valueByHeader_(r,h,'Delete Without Stock'))==='YES'));
+      if(found){row=found;wh=h;break;}
+    }
+    if(!row)throw new Error('ไม่พบประวัติคลังรุ่นเดิม: '+workId);
+    const category=String(valueByHeader_(row,wh,'Category')||'').trim();
     const action = category === 'งานทั่วไป' ? 'เบิก' : category === 'เก็บผลผลิต' ? 'รับ' : '';
     if (!action) throw new Error('WORK LOG นี้ไม่มีประวัติการเบิก/รับที่สามารถลบได้');
 
@@ -1002,116 +867,15 @@ function rejectDeleteRequest_(data) {
   rs.getRange(rowNo,1,1,rh.length).setValues([row]); SpreadsheetApp.flush(); return {ok:true,requestId};
 }
 function cancelWorkLog_(data) {
-  if (String(data.password || '') !== ADMIN_PASSWORD) throw new Error('Password ไม่ถูกต้อง');
-  const email='Password Admin';
-  const workId=String(data.workId||'').trim(), reason=String(data.reason||'').trim();
-  if(!workId) throw new Error('ไม่พบ Work ID'); if(!reason) throw new Error('กรุณาระบุเหตุผลการยกเลิก');
-  const lock=LockService.getScriptLock(); lock.waitLock(30000);
-  try {
-    const ss=SpreadsheetApp.openById(SPREADSHEET_ID), ws=ss.getSheetByName('WORK LOG'), inv=ss.getSheetByName('INVENTORY'), il=ss.getSheetByName('INVENTORY LOG');
-    if(!ws||!inv||!il) throw new Error('ไม่พบแท็บฐานข้อมูลที่จำเป็น');
-    let headers=ws.getRange(1,1,1,Math.max(ws.getLastColumn(),1)).getValues()[0].map(String);
-    const statusCol=ensureColumn_(ws,headers,'Status'), byCol=ensureColumn_(ws,headers,'Cancelled By'), atCol=ensureColumn_(ws,headers,'Cancelled At'), reasonCol=ensureColumn_(ws,headers,'Cancel Reason');
-    headers=ws.getRange(1,1,1,ws.getLastColumn()).getValues()[0].map(String);
-    const widCol=headers.indexOf('Work ID'), rows=ws.getLastRow()>1?ws.getRange(2,1,ws.getLastRow()-1,ws.getLastColumn()).getValues():[];
-    let rowNo=-1,row=null; for(let i=0;i<rows.length;i++){if(String(rows[i][widCol]||'').trim()===workId){rowNo=i+2;row=rows[i];break;}}
-    if(rowNo<0) throw new Error('ไม่พบ WORK ID: '+workId);
-    if(String(row[statusCol-1]||'').toLowerCase()==='cancelled') throw new Error('รายการนี้ถูกยกเลิกไปแล้ว');
-    const ih=inv.getRange(1,1,1,Math.max(inv.getLastColumn(),1)).getValues()[0].map(String), lh=il.getRange(1,1,1,Math.max(il.getLastColumn(),1)).getValues()[0].map(String);
-    const logs=il.getLastRow()>1?il.getRange(2,1,il.getLastRow()-1,il.getLastColumn()).getValues():[], reverted=[];
+ if(String(data.password||'')!==ADMIN_PASSWORD)throw new Error('Password ไม่ถูกต้อง');
+ const workId=String(data.workId||'').trim(),reason=String(data.reason||'').trim();if(!workId||!reason)throw new Error('กรุณาระบุ Work ID และเหตุผล');
+ const lock=LockService.getScriptLock();lock.waitLock(30000);
+ try{const ss=SpreadsheetApp.openById(SPREADSHEET_ID),ws=ss.getSheetByName('WORK LOG');if(!ws||ws.getLastRow()<2)throw new Error('ไม่พบ WORK LOG');
+ const headers=ws.getRange(1,1,1,ws.getLastColumn()).getValues()[0].map(String),rows=ws.getRange(2,1,ws.getLastRow()-1,headers.length).getValues();const index=rows.findIndex(r=>String(valueByHeader_(r,headers,'Work ID')).trim()===workId);if(index<0)throw new Error('ไม่พบ WORK ID: '+workId);
+ const row=rows[index],ds=getOrCreateSheet_(ss,'DELETED WORK LOG'),dh=ensureWorkHeadersV4_(ds,headers.concat(['Deleted At','Deleted By','Delete Reason','Delete Source','Delete Request ID','Delete Without Stock']));
+ const already=ds.getLastRow()>1&&ds.getRange(2,1,ds.getLastRow()-1,dh.length).getValues().some(r=>String(valueByHeader_(r,dh,'Work ID')).trim()===workId);
+ if(!already){const out=blankRow_(dh.length);headers.forEach((k,i)=>setCell_(out,dh,k,row[i]));setCell_(out,dh,'Deleted At',new Date());setCell_(out,dh,'Deleted By','Password Admin');setCell_(out,dh,'Delete Reason',reason);setCell_(out,dh,'Delete Source',data.deleteSource||'ADMIN DIRECT');setCell_(out,dh,'Delete Request ID',data.requestId||'');setCell_(out,dh,'Delete Without Stock','YES');ensureGridV4_(ds,ds.getLastRow()+1,dh.length);ds.appendRow(out);SpreadsheetApp.flush();}
+ ws.deleteRow(index+2);SpreadsheetApp.flush();return {ok:true,workId,deleted:true,stockChanged:false,reverted:[]};
+ }finally{lock.releaseLock();}
 
-    // สำคัญ: การย้อนคลังต้องอิงจากรายการที่ WORK LOG นั้นบันทึกไว้จริง
-    // ไม่ใช่ย้อนทุก INVENTORY LOG ที่มี Work ID เดียวกันแบบไม่จำกัดจำนวน
-    // เพื่อป้องกันกรณีมีธุรกรรมซ้ำ/ข้อมูลเก่าซ้ำ ทำให้ 1 ชิ้นถูกคืนเป็นหลายชิ้น
-    const expectedWithdrawals = buildWorkInventoryMap_(row, headers, 'เบิกคลังชมรม', 'จำนวนที่เบิก');
-    const expectedReceivesTotal = toNumber_(valueByHeader_(row, headers, 'จำนวนที่ได้รับ'));
-    const expectedReturns = buildWorkInventoryMap_(row, headers, 'คืนคลังชมรม', 'จำนวนที่คืน');
-    const reversedWithdrawals = {};
-    let reversedReceivesTotal = 0;
-    const reversedReturns = {};
-
-    for(const lr of logs){
-      if(String(valueByHeader_(lr,lh,'Work ID')||'').trim()!==workId) continue;
-      const type=String(valueByHeader_(lr,lh,'ประเภท')||'').trim();
-      const id=String(valueByHeader_(lr,lh,'Item ID')||'').trim();
-      const name=String(valueByHeader_(lr,lh,'รายการ')||'').trim();
-      const qty=toNumber_(valueByHeader_(lr,lh,'จำนวน'));
-      if(!(qty>0)) continue;
-
-      const key=id || name;
-      let allowed=0, rollback='';
-      if(type==='เบิก'){
-        allowed=Math.max(0, toNumber_(expectedWithdrawals[key] ?? expectedWithdrawals[name] ?? 0) - toNumber_(reversedWithdrawals[key] ?? reversedWithdrawals[name] ?? 0));
-        if(allowed<=0) continue;
-        allowed=Math.min(qty, allowed);
-        reversedWithdrawals[key]=toNumber_(reversedWithdrawals[key])+allowed;
-        rollback='ปรับเพิ่ม';
-      } else if(type==='รับเข้า'){
-        allowed=Math.max(0, expectedReceivesTotal - reversedReceivesTotal);
-        if(allowed<=0) continue;
-        allowed=Math.min(qty, allowed);
-        reversedReceivesTotal+=allowed;
-        rollback='ปรับลด';
-      } else if(type==='คืน'){
-        allowed=Math.max(0, toNumber_(expectedReturns[key] ?? expectedReturns[name] ?? 0) - toNumber_(reversedReturns[key] ?? reversedReturns[name] ?? 0));
-        if(allowed<=0) continue;
-        allowed=Math.min(qty, allowed);
-        reversedReturns[key]=toNumber_(reversedReturns[key])+allowed;
-        rollback='ปรับลด';
-      } else {
-        continue;
-      }
-
-      const found=findInventoryItem_(inv,ih,id,name);
-      if(!found) throw new Error('ไม่พบรายการใน INVENTORY: '+name);
-      let newStock=toNumber_(found.quantity);
-      if(rollback==='ปรับลด' && newStock<allowed) throw new Error('จำนวนในคลังไม่พอสำหรับย้อนรายการ: '+found.name);
-      newStock = rollback==='ปรับเพิ่ม' ? newStock+allowed : newStock-allowed;
-      inv.getRange(found.row,found.quantityCol).setValue(newStock);
-      const txId=nextId_(il,'Transaction ID','T',5);
-      const reverseOf=type==='เบิก'?'เบิก':type==='คืน'?'คืน':'รับเข้า';
-      appendInventoryLog_(il,lh,{txId,dateValue:new Date(),time:Utilities.formatDate(new Date(),Session.getScriptTimeZone(),'HH:mm'),type:rollback,itemId:found.id,name:found.name,qty:allowed,unit:found.unit,workId:workId,recorder:email,note:'ยกเลิก '+workId+' | ย้อนรายการ: '+reverseOf+' | '+reason});
-      reverted.push({item:found.name,quantity:allowed,unit:found.unit,type:rollback});
-    }
-    // เมื่อยกเลิก WORK LOG ให้ซ่อนประวัติ Inventory ที่ผูกกับ Work ID เดียวกันด้วย
-    // แต่ห้ามย้อน Stock ซ้ำจากการซ่อนประวัติ และห้ามสร้าง audit ซ้ำ
-    const deletedInventorySheet = getOrCreateSheet_(ss, 'DELETED INVENTORY HISTORY');
-    const deletedInventoryHeaders = ensureHeaders_(deletedInventorySheet, [
-      'History ID', 'Deleted At', 'Deleted By', 'Work ID', 'ประเภท', 'เหตุผล'
-    ]);
-    const deletedInventoryRows = deletedInventorySheet.getLastRow() > 1
-      ? deletedInventorySheet.getRange(2, 1, deletedInventorySheet.getLastRow() - 1, deletedInventorySheet.getLastColumn()).getValues()
-      : [];
-    const hasDeletedInventoryAudit = deletedInventoryRows.some(r => String(valueByHeader_(r, deletedInventoryHeaders, 'Work ID') || '').trim() === workId);
-    if (!hasDeletedInventoryAudit) {
-      const category = String(valueByHeader_(row, headers, 'Category') || '').trim();
-      const action = category === 'งานทั่วไป' ? 'เบิก' : category === 'เก็บผลผลิต' ? 'รับ' : '';
-      if (action) {
-        const auditRow = blankRow_(deletedInventoryHeaders.length);
-        setCell_(auditRow, deletedInventoryHeaders, 'History ID', nextId_(deletedInventorySheet, 'History ID', 'IH', 5));
-        setCell_(auditRow, deletedInventoryHeaders, 'Deleted At', new Date());
-        setCell_(auditRow, deletedInventoryHeaders, 'Deleted By', email);
-        setCell_(auditRow, deletedInventoryHeaders, 'Work ID', workId);
-        setCell_(auditRow, deletedInventoryHeaders, 'ประเภท', action);
-        setCell_(auditRow, deletedInventoryHeaders, 'เหตุผล', 'ลบพร้อม WORK LOG: ' + reason);
-        deletedInventorySheet.appendRow(auditRow);
-      }
-    }
-
-    // เก็บสำเนาไว้ใน DELETED WORK LOG ก่อนลบจริง เพื่อให้ ADMIN ยังดูประวัติย้อนหลังได้
-    const deletedSheet=getOrCreateSheet_(ss,'DELETED WORK LOG');
-    const deletedHeaders=ensureHeaders_(deletedSheet, headers.concat(['Deleted At','Deleted By','Delete Reason','Delete Source','Delete Request ID']));
-    const deletedRow=blankRow_(deletedHeaders.length);
-    headers.forEach((h,i)=>{ if(i<row.length) deletedRow[i]=row[i]; });
-    setCell_(deletedRow, deletedHeaders, 'Deleted At', new Date());
-    setCell_(deletedRow, deletedHeaders, 'Deleted By', email);
-    setCell_(deletedRow, deletedHeaders, 'Delete Reason', reason);
-    setCell_(deletedRow, deletedHeaders, 'Delete Source', data.deleteSource || 'ADMIN DIRECT');
-    setCell_(deletedRow, deletedHeaders, 'Delete Request ID', data.requestId || '');
-    deletedSheet.appendRow(deletedRow);
-
-    // ลบรายการ WORK LOG ออกจากฐานข้อมูลจริง หลังย้อนรายการคลังและเก็บประวัติแล้ว
-    ws.deleteRow(rowNo); SpreadsheetApp.flush();
-    return {ok:true,workId:workId,deleted:true,cancelledBy:email,reverted:reverted};
-  } finally { lock.releaseLock(); }
 }
