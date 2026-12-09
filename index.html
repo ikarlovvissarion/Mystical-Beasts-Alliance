@@ -1019,7 +1019,26 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
 .work-bulk-toolbar-v493{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;border:1px solid #ad854f;background:#302216;border-radius:8px;margin:12px 0;color:#f6e7ce}
 .work-select-v493{display:inline-flex;align-items:center;gap:9px;cursor:pointer;color:#f7e4bc;font-weight:600;font-size:14px;padding:6px 0;white-space:nowrap}.work-select-v493 input{width:20px;height:20px;margin:0;accent-color:#d4af71;flex-shrink:0;cursor:pointer}.work-bulk-count-v493{color:#e2be82;font-size:13px;flex:1}.work-bulk-delete-v493{background:#623731!important;color:#fff1e6!important;border:1px solid #a86e62!important}.work-bulk-toolbar-v493 button:disabled{opacity:.45;cursor:not-allowed}.work-record-v49:has([data-work-select-v493]:checked){outline:2px solid #d6ac6c;outline-offset:-2px;background:#362718!important}.work-bulk-toolbar-v493 button{min-height:40px}#adminActiveWorkV493 .history-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}#adminActiveWorkV493 .history-heading h3{font-size:20px;margin:0;color:#ffe5b4}#adminActiveWorkV493 .history-list{display:grid;gap:12px}#adminActiveWorkV493 .work-record-v49{margin:0}
 @media(max-width:700px){.work-bulk-toolbar-v493{gap:8px}.work-bulk-toolbar-v493 button{flex:1}.work-bulk-count-v493{flex:1;text-align:right}}
-</style></head>
+</style>
+<style id="navigation-groups-v494">
+/* Four visually distinct warm-toned groups; no change to existing page content. */
+.topbar .nav-groups-v494{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:9px;min-width:0;overflow:visible}
+.topbar .nav-group-v494{display:flex;align-items:center;justify-content:center;gap:2px;padding:3px 5px;border:1px solid #75532e;border-radius:8px;background:#2a1c12;box-shadow:inset 0 1px 0 #d8ad6316;flex-shrink:0;min-width:0}
+.topbar .nav-group-v494 button{white-space:nowrap;padding:9px 7px;min-height:38px;font-size:11px;letter-spacing:.45px;line-height:1.3}
+.topbar .nav-group-v494 button:focus-visible{outline:2px solid #efd29b;outline-offset:-2px}
+.topbar .nav-group-v494 button[aria-current=page]{background:#60401e;color:#fff0cc;border-color:#c79751}
+.topbar .nav-group-v494:last-child{border-color:#a47b42;background:#382517}
+.topbar .nav-group-v494 .zone-nav-closed-v46{color:#c4a787}
+#pageBackButton{top:calc(var(--mba-topbar-height-v494,74px) + 8px)}
+html{scroll-padding-top:calc(var(--mba-topbar-height-v494,74px) + 14px)}
+#achievement .achievement-mark-v494{width:68px;height:68px;margin:0 auto 18px;color:#edc581;display:grid;place-items:center;border:1px solid #b08a4f;border-radius:50%;background:#382517}
+#achievement .achievement-mark-v494 svg{width:36px;height:36px}
+#achievement h2{font-family:var(--heading-font);letter-spacing:1.5px}
+@media(max-width:1240px){.topbar{flex-direction:column;align-items:center;gap:8px;padding:10px 18px}.topbar .nav-groups-v494{width:100%;justify-content:center;flex-wrap:wrap}.topbar .nav-group-v494 button{padding:8px 7px;font-size:11px}}
+@media(max-width:700px){.topbar{align-items:stretch;padding:9px 10px 8px;gap:7px}.topbar .nav-groups-v494{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;align-items:stretch}.topbar .nav-group-v494{flex-wrap:wrap;gap:1px;padding:2px 3px;border-radius:6px}.topbar .nav-group-v494 button{font-size:10px;letter-spacing:0;min-height:30px;padding:5px 4px;white-space:normal;overflow-wrap:anywhere}.topbar .nav-group-v494:last-child button{width:100%}.topbar .nav-group-v494 .zone-nav-badge-v46{font-size:7px;margin:2px auto 0}.topbar .nav-group-v494 button:nth-child(n){grid-column:auto}.topbar .nav-group-v494:first-child button:nth-child(3){font-size:9px}}
+@media(max-width:350px){.topbar .nav-group-v494 button{font-size:9px;padding:4px 3px}}
+</style>
+</head>
 <body>
 <button type="button" id="pageBackButton" aria-label="ย้อนกลับ" title="ย้อนกลับ">ย้อนกลับ</button>
 <div id="pageZoomControls" aria-label="ควบคุมขนาดหน้าเว็บ">
@@ -1031,14 +1050,23 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
 
 <header class="topbar">
 <button class="brand" onclick="showPage('home')"><span class="seal">✦</span><span><b>MYSTICAL BEASTS ALLIANCE</b><small>ชมรมสัตว์วิเศษ</small></span></button>
-<nav aria-label="เมนูหลัก">
+<nav aria-label="เมนูหลัก" class="nav-groups-v494">
+<div class="nav-group-v494" role="group" aria-label="ชมรมและความสำเร็จ">
 <button data-zone-nav-v46="home" onclick="showPage('home')"><span>HOME</span><span class="zone-nav-badge-v46" aria-hidden="true">ปิด</span></button>
 <button data-zone-nav-v46="team" onclick="openTeamGate()"><span>TEAM</span><span class="zone-nav-badge-v46" aria-hidden="true">ปิด</span></button>
+<button type="button" data-zone-nav-v46="achievement" onclick="showPage('achievement')"><span>ACHIEVEMENT</span><span class="zone-nav-badge-v46" aria-hidden="true">ปิด</span></button>
+</div>
+<div class="nav-group-v494" role="group" aria-label="การปฏิบัติงาน">
 <button data-zone-nav-v46="worklog" onclick="showPage('worklog')"><span>บันทึกการทำงาน</span><span class="zone-nav-badge-v46" aria-hidden="true">ปิด</span></button>
 <button data-zone-nav-v46="inventory" onclick="showPage('inventory')"><span>คลังชมรม</span><span class="zone-nav-badge-v46" aria-hidden="true">ปิด</span></button>
+</div>
+<div class="nav-group-v494" role="group" aria-label="สัตว์วิเศษและสารานุกรม">
 <button data-zone-nav-v46="vivarium" onclick="openVivariumGate()"><span>คอกสัตว์</span><span class="zone-nav-badge-v46" aria-hidden="true">ปิด</span></button>
 <button data-zone-nav-v46="magizoopedia" onclick="showPage('magizoopedia')"><span>MAGIZOOPEDIA</span><span class="zone-nav-badge-v46" aria-hidden="true">ปิด</span></button>
+</div>
+<div class="nav-group-v494" role="group" aria-label="ผู้ดูแลระบบ">
 <button data-zone-nav-v46="admin" onclick="openAdmin()"><span>ADMIN</span></button>
+</div>
 </nav>
 </header>
 
@@ -1259,6 +1287,14 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
   </div>
 </section>
 
+<section id="achievement" class="page" aria-labelledby="achievementTitleV494">
+  <div class="zone-unavailable-card-v46">
+    <div class="achievement-mark-v494" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7h18v9c0 7-4 12-9 12s-9-5-9-12zM15 10H8v4c0 7 4 10 10 10M33 10h7v4c0 7-4 10-10 10M24 28v8M17 42h14M19 36h10v6"/><path d="m24 11 1.5 4.2 4.5.1-3.6 2.7 1.3 4.3-3.7-2.6-3.7 2.6 1.3-4.3-3.6-2.7 4.5-.1z"/></svg></div>
+    <h2 id="achievementTitleV494">ACHIEVEMENT</h2>
+    <p>อยู่ระหว่างการพัฒนา</p>
+  </div>
+</section>
+
 <section id="admin" class="page">
 <div class="page-heading"><div><p class="eyebrow">CONTROL ARCHIVE</p><h2>Admin</h2></div><span class="count-badge">✦</span></div>
 <div class="admin-page-card">
@@ -1466,9 +1502,10 @@ let suppressPageHistory = false;
 
 
 // ZONE ACCESS V4.6 — persistent settings are authoritative; drafts never authorize entry.
-const ZONE_ORDER_V46=['home','team','worklog','inventory','vivarium','magizoopedia','admin'];
-const ZONE_LABELS_V46={home:'HOME',team:'TEAM',worklog:'บันทึกการทำงาน',inventory:'คลังชมรม',vivarium:'คอกสัตว์',magizoopedia:'MAGIZOOPEDIA',admin:'ADMIN'};
-const ZONE_PAGE_MAP_V46={home:'home',team:'team',ranger:'team',healer:'team',nature:'team',worklog:'worklog',inventory:'inventory',vivarium:'vivarium',beasts:'vivarium',garden:'vivarium',magizoopedia:'magizoopedia',admin:'admin'};
+const ZONE_ORDER_V46=['home','team','achievement','worklog','inventory','vivarium','magizoopedia','admin'];
+const ZONE_LEGACY_ORDER_V494=ZONE_ORDER_V46.filter(key=>key!=='achievement');
+const ZONE_LABELS_V46={home:'HOME',team:'TEAM',achievement:'ACHIEVEMENT',worklog:'บันทึกการทำงาน',inventory:'คลังชมรม',vivarium:'คอกสัตว์',magizoopedia:'MAGIZOOPEDIA',admin:'ADMIN'};
+const ZONE_PAGE_MAP_V46={home:'home',team:'team',achievement:'achievement',ranger:'team',healer:'team',nature:'team',worklog:'worklog',inventory:'inventory',vivarium:'vivarium',beasts:'vivarium',garden:'vivarium',magizoopedia:'magizoopedia',admin:'admin'};
 const ZONE_PENDING_KEY_V46='mba.zone.v46.pending.'+SHEET_ID;
 let zoneStateV46=null,zoneReadyV46=false,zoneReadBusyV46=false,zoneSaveBusyV46=false,zoneUseJsonpV46=false;
 let zoneReadEpochV46=0,zoneReadSequenceV46=0,zoneErrorV46='',zoneInitializedV46=false;
@@ -1508,6 +1545,7 @@ function zoneRenderNavigationV46(){
  document.querySelectorAll('.topbar nav [data-zone-nav-v46]').forEach(button=>{
   const key=button.dataset.zoneNavV46,closed=zoneReadyV46&&zoneStateV46?.zones[key]===false;
   button.classList.toggle('zone-nav-closed-v46',closed);
+  if(key===zoneKeyV46(currentPageId==='zoneUnavailableV46'?zoneCurrentRequestV46:currentPageId))button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
   if(key!=='admin')button.setAttribute('aria-disabled',String(!zoneCanEnterV46(key)));
   if(closed)button.title=isGoogleAdmin?'ปิดสำหรับสมาชิก · แอดมินเข้าตรวจสอบได้':'อยู่ระหว่างการพัฒนา';else button.removeAttribute('title');
  });
@@ -1593,10 +1631,11 @@ function zoneRestorePendingV46(){
  let raw;try{raw=sessionStorage.getItem(ZONE_PENDING_KEY_V46);}catch(error){zoneStorageBlockedV46=true;return;}if(!raw)return;
  try{
   const pending=JSON.parse(raw);if(pending.apiUrl!==WORKLOG_API_URL||!/^[a-f0-9]{32}$/.test(pending.operationId)||!Number.isInteger(pending.expectedRevision)||pending.expectedRevision<0)throw new Error('Invalid pending');
-  zoneValidateSettingsV46({revision:pending.expectedRevision,updatedAt:'',zones:pending.zones});
+   const legacy=pending.zones&&Object.keys(pending.zones).length===ZONE_LEGACY_ORDER_V494.length&&ZONE_LEGACY_ORDER_V494.every(key=>typeof pending.zones[key]==='boolean');
+   zoneValidateSettingsV46({revision:pending.expectedRevision,updatedAt:'',zones:legacy?{...pending.zones,achievement:false}:pending.zones});
   if(Object.prototype.hasOwnProperty.call(pending,'password'))throw new Error('Invalid pending');
   zonePendingV46={operationId:pending.operationId,expectedRevision:pending.expectedRevision,zones:{...pending.zones},apiUrl:pending.apiUrl,submittedAt:String(pending.submittedAt||'')};
-  zoneDraftV46={...pending.zones};zoneDraftBaseRevisionV46=pending.expectedRevision;zoneDraftDirtyV46=true;
+   zoneDraftV46=legacy?{...pending.zones,achievement:false}:{...pending.zones};zoneDraftBaseRevisionV46=pending.expectedRevision;zoneDraftDirtyV46=true;
  }catch(error){zoneStorageBlockedV46=true;}
 }
 function zoneSavePendingV46(pending){
@@ -3773,6 +3812,7 @@ showPage = function(id, options={}){
 
 initPageHistory();
 initPageZoom();
+(function syncGroupedHeaderV494(){const bar=document.querySelector('.topbar');if(!bar)return;const update=()=>document.documentElement.style.setProperty('--mba-topbar-height-v494',bar.offsetHeight+'px');update();if(typeof ResizeObserver==='function')new ResizeObserver(update).observe(bar);window.addEventListener('resize',update);})();
 updateBackButtonState();
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){['teamGate','vivariumGate'].forEach(closeGate);}});
