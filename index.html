@@ -790,6 +790,104 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
 .admin-review-card{padding:15px 17px!important;display:block!important}
 .admin-review-card .work-history-meta{margin-bottom:0}
 </style>
+<style id="inventory-v45-theme">
+/* INVENTORY V4.5 — shared parchment controls, compact forms and readable ledger. */
+#inventory [hidden]{display:none!important}
+#inventory .page-heading{margin-bottom:22px}
+.inv45-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 18px}
+.inv45-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1;max-width:680px}
+.inv45-tab{min-height:48px;padding:11px 17px;border:1px solid #906638;border-radius:8px;background:#2c1d12;color:#e9d1a8;font-weight:600;font-size:14px}
+.inv45-tab[aria-selected=true]{background:linear-gradient(180deg,#e3be7b,#ba853b);border-color:#efd59b;color:#25180d;box-shadow:0 3px 13px #0003}
+.inv45-tab:focus-visible,.inv45-secondary:focus-visible,.inv45-option:focus-visible{outline:3px solid #e4b66b;outline-offset:3px}
+.inv45-secondary{border:1px solid #a77e46;background:#312216;color:#f3dfb9;border-radius:8px;padding:9px 14px;min-height:44px;font-size:13px}
+.inv45-secondary:hover:not(:disabled){background:#4b321c}
+.inv45-secondary:disabled,.inv45-tab:disabled{opacity:.55;cursor:default}
+.inv45-data-status{font-size:12px;line-height:1.7;color:#d4bd98;margin:0 0 18px;overflow-wrap:anywhere}
+.inv45-data-status.error{color:#f0c0af}
+.inv45-form-card{background:linear-gradient(180deg,#251a11,#1b130d);border:1px solid #ac8249;border-radius:13px;padding:26px;box-shadow:0 12px 30px #0004}
+.inv45-form-title{margin:0 0 23px;padding:0 0 16px;border-bottom:1px solid #b68b4c66;color:#fae8c8;font-size:23px;font-weight:700}
+.inv45-fieldset{border:0;margin:0;padding:0;min-width:0}
+.inv45-section{position:relative;margin:0 0 22px;padding:0 20px 22px;min-width:0;border:1px solid #b38a50;border-radius:11px;background:linear-gradient(180deg,#2c2117,#251b13)}
+.inv45-section h3{display:flex;align-items:center;gap:12px;margin:0 -20px 20px;padding:13px 20px;background:linear-gradient(180deg,#51371c,#392613);border-radius:10px 10px 0 0;border-bottom:1px solid #c0955755;font-size:19px;color:#fff1d9;font-weight:700;line-height:1.4}
+.inv45-section h3>span{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:7px;background:linear-gradient(#dcba7a,#b9843e);color:#281b0d;font-size:14px}
+.inv45-person-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.inv45-person-grid.inv45-person-single{grid-template-columns:1fr}
+.inv45-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.inv45-field>span,.inv45-combo-label{font-size:14px;font-weight:600;color:#f0dfc3}
+.inv45-field>span small{font-size:12px;font-weight:400;color:#d6bd96}
+#inventory .inv45-field input,#inventory .inv45-field select,#inventory .inv45-field textarea,.inv45-history-tools input,.inv45-history-tools select{font:inherit;font-size:16px;line-height:1.5;min-width:0;width:100%;min-height:48px;border:1px solid #d7be95;border-radius:8px;padding:10px 12px;color:#302316;background:#f5ead7;color-scheme:light;box-sizing:border-box}
+#inventory .inv45-field textarea{resize:vertical;min-height:112px}
+#inventory .inv45-field select option,.inv45-history-tools select option{background:#fff8e9;color:#302316}
+#inventory .inv45-field input::placeholder,#inventory .inv45-field textarea::placeholder,.inv45-history-tools input::placeholder{color:#78674f;opacity:1}
+#inventory .inv45-field input:focus,#inventory .inv45-field select:focus,#inventory .inv45-field textarea:focus,.inv45-history-tools input:focus,.inv45-history-tools select:focus{outline:3px solid #d7ad6266;outline-offset:2px;border-color:#d8ad62}
+#inventory .inv45-field input:disabled,#inventory .inv45-field select:disabled,#inventory .inv45-field textarea:disabled{opacity:.65;cursor:default}
+.inv45-combo{position:relative;min-width:0}
+#inventory .inv45-combo input{padding-right:48px}
+.inv45-combo-toggle{position:absolute;right:2px;top:2px;width:42px;height:44px;display:grid;place-items:center;color:#5c4020;border-left:1px solid #d7be9588;border-radius:0 7px 7px 0;font-size:16px}
+.inv45-options{position:absolute;z-index:35;left:0;right:0;top:calc(100% + 6px);max-height:260px;overflow-y:auto;border:1px solid #b58b4a;border-radius:8px;background:#fff8ea;color:#302316;box-shadow:0 14px 28px #0008}
+.inv45-option{display:block;width:100%;text-align:left;padding:11px 13px;border-bottom:1px solid #e4d2b2;background:#fff8ea;color:#302316;font:inherit;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.inv45-option:last-child{border-bottom:0}
+.inv45-option.active,.inv45-option:hover{background:#e9d4ad;color:#21170d}
+.inv45-option small{display:block;font-size:11px;color:#6c5434;margin-top:2px}
+.inv45-option-empty{padding:13px;color:#786247;font-size:13px}
+.inv45-item-list{display:grid;gap:15px}
+.inv45-item-card{padding:0 15px 15px;background:#1f160f;border:1px solid #8e693a;border-radius:9px;min-width:0}
+.inv45-item-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -15px 15px;padding:9px 15px;border-radius:8px 8px 0 0;background:#49321b;border-bottom:1px solid #9c7542;color:#f9e7c6;font-size:14px;font-weight:600}
+.inv45-remove{min-height:36px;min-width:46px;padding:6px 12px;border-radius:6px;background:#572e27;border:1px solid #a36c58;color:#ffe6d9;font-size:12px}
+.inv45-remove:hover:not(:disabled){background:#704035}
+.inv45-item-fields{display:grid;grid-template-columns:minmax(130px,1fr) minmax(170px,1.6fr) minmax(100px,.7fr);gap:14px;align-items:start}
+.inv45-item-stock{margin-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 18px;padding:9px 11px;border-radius:6px;background:#4d351b55;color:#d8c39f;font-size:12px;line-height:1.6}
+.inv45-item-stock.is-short{color:#ffd4bd;background:#7c3d2c66;border:1px solid #ac6746}
+.inv45-item-stock strong{font-weight:600;color:#f0dbb7}
+.inv45-item-stock.is-short strong{color:#ffe3d2}
+.inv45-add{width:100%;min-height:46px;margin-top:16px;padding:10px 14px;border:1px dashed #ba8b4e;border-radius:8px;background:#392716;color:#f9e6c2;font:inherit;font-size:14px;font-weight:600}
+.inv45-add:hover:not(:disabled){background:#51391f}
+.inv45-reason-footer{text-align:right;color:#bea580;font-size:11px;margin-top:5px}
+.inv45-submit{display:block;width:100%;min-height:54px;border:1px solid #efd69c;border-radius:8px;background:linear-gradient(180deg,#e8c687,#c18b3f);color:#291b0d;font:inherit;font-size:17px;font-weight:700;padding:13px}
+.inv45-submit:disabled{opacity:.5;cursor:default}
+.inv45-form-status{font-size:13px;line-height:1.8;margin:0 0 13px;white-space:pre-line;overflow-wrap:anywhere}
+.inv45-form-status:empty{display:none}
+.inv45-form-status.error{color:#f7bea9}
+.inv45-form-status.success{color:#d4e5b3}
+.inv45-pending{margin:0 0 18px;padding:16px 18px;border:1px solid #c18a43;border-radius:9px;background:#4d331bd9;font-size:13px;color:#f6dfb7;line-height:1.8;overflow-wrap:anywhere}
+.inv45-pending strong{display:block;margin-bottom:3px;font-size:15px;color:#fff0d0}
+.inv45-pending-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.inv45-pending-code{font-size:11px;color:#d4b78d}
+.inv45-history-section{margin-top:38px;padding-top:5px}
+.inv45-history-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 19px;background:linear-gradient(180deg,#563a1e,#3d2916);border:1px solid #c49a5a;border-radius:9px;margin-bottom:17px}
+.inv45-history-heading h3{margin:0;font-size:22px;line-height:1.4;color:#fff1d6;font-weight:700}
+.inv45-history-heading .eyebrow{font-size:9px;letter-spacing:1.8px;color:#dcb77c;margin:0 0 5px}
+.inv45-history-count{font-size:12px;color:#e8ce9e;white-space:nowrap}
+.inv45-history-tools{display:grid;grid-template-columns:1fr minmax(140px,180px);gap:12px;margin:0 0 18px}
+.inv45-history-tools input,.inv45-history-tools select{font-size:14px;min-height:45px}
+.inv45-history-list{display:grid;gap:17px}
+.inv45-history-card{border:1px solid #926e40;background:linear-gradient(180deg,#2a1e14,#20170f);border-radius:11px;overflow:hidden;box-shadow:0 5px 14px #0003}
+.inv45-history-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:13px 18px;background:#402c18;border-bottom:1px solid #956b3666}
+.inv45-history-badge{padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700;border:1px solid #c8974e;background:#6b4720;color:#ffebc5}
+.inv45-history-badge.import{border-color:#9eac70;background:#3f4a2a;color:#e8edce}
+.inv45-history-id{font-size:11px;color:#d5b888;overflow-wrap:anywhere}
+.inv45-history-time{font-size:12px;color:#dfc59d;margin-left:auto}
+.inv45-history-body{padding:16px 18px 18px}
+.inv45-history-people{display:flex;flex-wrap:wrap;gap:13px 28px;margin-bottom:13px}
+.inv45-history-people small,.inv45-history-reason small{display:block;color:#bfa884;font-size:11px;margin-bottom:3px}
+.inv45-history-people b{font-size:14px;font-weight:600;color:#f3dfbb;overflow-wrap:anywhere}
+.inv45-history-reason{font-size:14px;color:#e7d3b1;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 15px}
+.inv45-history-items{display:grid;gap:0;border:1px solid #7e5b34;border-radius:7px;overflow:hidden}
+.inv45-history-item{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(135px,auto);gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid #7e5b344d;background:#3928175c;font-size:13px}
+.inv45-history-item:last-child{border-bottom:0}
+.inv45-history-item-name{overflow-wrap:anywhere}
+.inv45-history-item-name small{display:block;color:#bca17b;font-size:10px;margin-top:2px}
+.inv45-history-quantity{color:#f2d6a4;font-weight:600;text-align:right;white-space:nowrap}
+.inv45-history-balance{color:#c1ac8c;font-size:11px;text-align:right}
+.inv45-history-empty{border:1px dashed #957043;border-radius:9px;padding:30px 18px;text-align:center;color:#cdb48e;font-size:14px}
+.inv45-more{display:block;margin:18px auto 0;min-width:190px}
+.inv45-legacy{margin-top:25px;border:1px solid #785633;border-radius:8px;padding:12px 16px;background:#291c12}
+.inv45-legacy>summary{cursor:pointer;color:#d3b88d;font-size:13px}
+.inv45-legacy .inventory-history-section{margin-top:15px}
+.inv45-legacy .inventory-history-heading h3{font-size:18px}
+@media(max-width:700px){.inv45-toolbar{align-items:stretch;gap:8px}.inv45-tabs{gap:5px}.inv45-tab{font-size:12px;padding:9px 5px;min-height:45px}.inv45-toolbar>.inv45-secondary{font-size:0;width:44px;min-width:44px;padding:5px}.inv45-toolbar>.inv45-secondary::after{content:'↻';font-size:24px}.inv45-form-card{padding:14px}.inv45-form-title{font-size:21px;margin-bottom:20px}.inv45-section{padding:0 12px 16px}.inv45-section h3{margin:0 -12px 17px;padding:12px;font-size:17px}.inv45-person-grid{grid-template-columns:1fr;gap:16px}.inv45-item-card{padding:0 11px 12px}.inv45-item-head{margin:0 -11px 13px;padding:8px 11px}.inv45-item-fields{grid-template-columns:minmax(0,1fr) minmax(90px,.55fr);gap:12px}.inv45-item-fields>.inv45-field:first-child{grid-column:1/-1}.inv45-item-stock{font-size:11px}.inv45-history-heading{padding:14px 13px;gap:10px}.inv45-history-heading h3{font-size:18px}.inv45-history-count{font-size:11px}.inv45-history-tools{grid-template-columns:1fr 125px;gap:8px}.inv45-history-tools input,.inv45-history-tools select{font-size:13px;padding:9px}.inv45-history-top{padding:11px 12px;gap:7px}.inv45-history-time{width:100%;margin-left:0;font-size:11px}.inv45-history-body{padding:13px 12px}.inv45-history-item{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:10px}.inv45-history-balance{grid-column:1/-1;text-align:left;font-size:11px}.inv45-history-item-name,.inv45-history-quantity{font-size:12px}.inv45-history-people{gap:12px 20px}.inv45-pending{padding:13px}.inv45-pending-actions .inv45-secondary{font-size:12px}.inv45-history-section{margin-top:28px}}
+
+</style>
 </head>
 <body>
 <button type="button" id="pageBackButton" aria-label="ย้อนกลับ" title="ย้อนกลับ">ย้อนกลับ</button>
@@ -1049,9 +1147,82 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
 </section>
 
 <section id="inventory" class="page">
-<div class="page-heading"><div><p class="eyebrow">CENTRAL ARCHIVE</p><h2>คลังชมรม</h2></div><span id="inventoryTotal" class="count-badge">0</span></div>
-<div id="inventoryGrid" class="table-wrap"></div>
+  <div class="page-heading"><div><p class="eyebrow">CLUB INVENTORY</p><h2>คลังชมรม</h2></div><span id="inventoryTotal" class="count-badge">0</span></div>
+  <div class="inv45-toolbar">
+    <div class="inv45-tabs" role="tablist" aria-label="เมนูคลังชมรม">
+      <button id="inv45TabStock" class="inv45-tab" role="tab" type="button" aria-selected="true" aria-controls="inv45StockPanel" data-inv-tab="stock">คลังคงเหลือ</button>
+      <button id="inv45TabWithdraw" class="inv45-tab" role="tab" type="button" aria-selected="false" aria-controls="inv45FormPanel" data-inv-tab="withdraw" tabindex="-1">เบิกของ</button>
+      <button id="inv45TabImport" class="inv45-tab" role="tab" type="button" aria-selected="false" aria-controls="inv45FormPanel" data-inv-tab="import" tabindex="-1">นำเข้าของ</button>
+    </div>
+    <button id="inv45Refresh" class="inv45-secondary" type="button" aria-label="รีเฟรชคลังชมรม">↻ รีเฟรช</button>
+  </div>
+  <div id="inv45DataStatus" class="inv45-data-status" role="status" aria-live="polite">กำลังโหลดข้อมูลคลัง…</div>
+  <div id="inv45Pending" class="inv45-pending" role="status" aria-live="polite" hidden>
+    <strong id="inv45PendingTitle">กำลังตรวจสอบรายการที่ส่ง</strong>
+    <div id="inv45PendingText"></div>
+    <div id="inv45PendingCode" class="inv45-pending-code"></div>
+    <div class="inv45-pending-actions">
+      <button id="inv45CheckPending" class="inv45-secondary" type="button">ตรวจสอบรายการที่ส่ง</button>
+      <button id="inv45ResendPending" class="inv45-secondary" type="button" hidden>ส่งรายการเดิมอีกครั้ง</button>
+    </div>
+  </div>
+  <div id="inv45StockPanel" role="tabpanel" aria-labelledby="inv45TabStock"><div id="inventoryGrid" class="table-wrap"></div></div>
+  <div id="inv45FormPanel" role="tabpanel" aria-labelledby="inv45TabWithdraw" hidden>
+    <div class="inv45-form-card">
+      <h3 id="inv45FormTitle" class="inv45-form-title">เบิกของจากคลังชมรม</h3>
+      <form id="inventoryFormV45" novalidate>
+        <fieldset id="inv45Fieldset" class="inv45-fieldset">
+          <section class="inv45-section">
+            <h3><span>01</span> ผู้บันทึก</h3>
+            <div class="inv45-person-grid inv45-person-single">
+              <label class="inv45-field"><span>ผู้บันทึก</span>
+                <div class="inv45-combo" data-inv-combo="recorder">
+                  <input id="inv45Recorder" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="inv45RecorderOptions" autocomplete="off" placeholder="เลือกหรือค้นหาชื่อ" required>
+                  <button class="inv45-combo-toggle" type="button" tabindex="-1" aria-label="แสดงรายชื่อผู้บันทึก">▾</button>
+                  <div id="inv45RecorderOptions" class="inv45-options" role="listbox" aria-label="ผู้บันทึก" hidden></div>
+                </div>
+              </label>
+
+            </div>
+          </section>
+          <section class="inv45-section">
+            <h3><span>02</span> <b id="inv45ItemsTitle">รายการเบิก</b></h3>
+            <div id="inv45Items" class="inv45-item-list"></div>
+            <button id="inv45AddItem" class="inv45-add" type="button">＋ เพิ่มรายการ</button>
+          </section>
+          <section class="inv45-section">
+            <h3><span>03</span> เหตุผล</h3>
+            <label class="inv45-field"><span id="inv45ReasonLabel">เหตุผลในการเบิก</span><textarea id="inv45Reason" required maxlength="1000" rows="3" placeholder="ระบุเหตุผล"></textarea></label>
+            <div id="inv45ReasonCount" class="inv45-reason-footer">0 / 1,000</div>
+          </section>
+          <section class="inv45-section">
+            <h3><span>04</span> มอบให้ (หากมี)</h3>
+              <label class="inv45-field"><span>ชื่อผู้รับ</span>
+                <div class="inv45-combo" data-inv-combo="recipient">
+                  <input id="inv45Recipient" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="inv45RecipientOptions" autocomplete="off" placeholder="เลือกหรือค้นหาชื่อสมาชิก">
+                  <button class="inv45-combo-toggle" type="button" tabindex="-1" aria-label="แสดงรายชื่อผู้รับ">▾</button>
+                  <div id="inv45RecipientOptions" class="inv45-options" role="listbox" aria-label="มอบให้" hidden></div>
+                </div>
+              </label>
+          </section>
+        </fieldset>
+        <div id="inv45FormStatus" class="inv45-form-status" role="status" aria-live="polite"></div>
+        <button id="inv45Submit" class="inv45-submit" type="submit" disabled>บันทึกการเบิก</button>
+      </form>
+    </div>
+  </div>
+  <section class="inv45-history-section" aria-labelledby="inv45HistoryTitle">
+    <div class="inv45-history-heading"><div><p class="eyebrow">INVENTORY ARCHIVE</p><h3 id="inv45HistoryTitle">ประวัติการเบิกและนำเข้า</h3></div><span id="inv45HistoryCount" class="inv45-history-count">0 รายการ</span></div>
+    <div class="inv45-history-tools">
+      <input id="inv45HistorySearch" type="search" placeholder="ค้นหาชื่อ รายการ หรือเหตุผล" aria-label="ค้นหาประวัติการเบิกและนำเข้า">
+      <select id="inv45HistoryType" aria-label="ประเภทประวัติ"><option value="">ทั้งหมด</option value="withdraw">เบิก</option><option value="import">นำเข้า</option></select>
+    </div>
+    <div id="inv45HistoryList" class="inv45-history-list"></div>
+    <button id="inv45HistoryMore" type="button" class="inv45-secondary inv45-more" hidden>ดูประวัติเพิ่มเติม</button>
+    <details id="inv45Legacy" class="inv45-legacy" hidden><summary>ประวัติจากระบบเดิม</summary><div id="inv45LegacyHistory"></div></details>
+  </section>
 </section>
+
 </main>
 
 
@@ -1235,7 +1406,7 @@ function render(){
  plantGrid.innerHTML=plants.length?plants.map((p,i)=>`<button class="creature-card" onclick="openPlant(${i})"><div class="card-image">${img(p.Image,p["พืช/ผัก"]||p.Name||p.ID,"🌿")}</div><div class="card-body"><span class="tag">${esc(p.ID||"")}</span><h3>${esc(p["พืช/ผัก"]||p.Name||"-")}</h3><p>${esc(p.Species||p.Type||"")}</p></div></button>`).join(""):`<div class="empty">🌿<br><br>ยังไม่มีข้อมูลพืชในแท็บ PLANTS</div>`;
 
  workLogGrid.innerHTML=renderWorkHistory(worklogs);
- inventoryGrid.innerHTML=renderInventoryLarge(inventory, deletedInventoryHistory);
+ renderInventoryViewV45();
  const fermentationGrid=document.getElementById("fermentationGrid");
  if(fermentationGrid){ fermentationGrid.innerHTML=renderFermentation(); if(!fermentationFormDirty) populateFermentationForm(); }
 }
@@ -1622,7 +1793,7 @@ function renderInventoryLarge(rows, deletedHistory=[]){
    const unit=getFirstValue(r,['หน่วย','Unit'])||'';
    return `<div class="inventory-large-row"><div class="inventory-large-name">${esc(name)}</div><div class="inventory-large-qty">${esc(qty)}</div><div class="inventory-large-unit">${esc(unit)}</div></div>`;
  }).join('')}</div></section>`).join(''):`<div class="inventory-large-empty">ยังไม่มีข้อมูลในคลังชมรม</div>`;
- return `${inventoryHtml}${renderInventoryHistory([...worklogs,...deletedWorklogs.filter(r=>getFirstValue(r,['Delete Without Stock'])==='YES')].filter(r=>getFirstValue(r,['Work Log Version'])!=='4'),buildDeletedInventoryWorkIdSet(),inventoryLogs)}`;
+ return inventoryHtml;
 }
 
 function splitPipeValues(value){
@@ -2376,6 +2547,346 @@ async function submitWorkLog(ev){
  }catch(e){fail(e.message||'บันทึกไม่สำเร็จ');}finally{workLogSaveInFlight=false;btn.disabled=false;hideUploadProcessing();}
 }
 
+// INVENTORY V4.5. The catalog and successful balances come from the write API.
+// Work Log remains independent; no inventory mutations use a WORK LOG action.
+const INVENTORY_PENDING_KEY_V45='mba.inventory.v45.pending.'+SHEET_ID;
+let inventoryCatalogV45=[],inventoryRecordersV45=[],inventoryMembersV45=[],inventoryHistoryV45=[];
+let inventoryApiReadyV45=false,inventoryHasSnapshotV45=false,inventoryLoadBusyV45=false,inventoryBusyV45=false;
+let inventoryEpochV45=0,inventoryLoadSequenceV45=0,inventoryUseJsonpV45=false,inventoryUpdatedAtV45='';
+let inventoryDataErrorV45='',inventoryServerBlockedV45=false,inventoryStorageBlockedV45=false;
+let inventoryPendingV45=null,inventoryPendingCheckedV45=false,inventoryTabV45='stock',inventoryTypeV45='withdraw';
+let inventoryLineSequenceV45=0,inventoryHistoryLimitV45=30,inventoryInitializedV45=false;
+let inventoryDraftsV45={withdraw:inventoryEmptyDraftV45(),import:inventoryEmptyDraftV45()};
+
+function inventoryEmptyDraftV45(){return {recorder:'',recorderSelected:'',recipient:'',recipientSelected:'',reason:'',lines:[{category:'',id:'',qty:''}]};}
+function inventoryNumberV45(value){const n=Number(value);return Number.isFinite(n)?n.toLocaleString('th-TH',{maximumFractionDigits:3}):'—';}
+function inventoryTimeV45(value){const d=new Date(value);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('th-TH-u-ca-gregory',{timeZone:'Asia/Bangkok',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d):String(value||'—');}
+function inventoryRequestIdV45(){if(!globalThis.crypto?.getRandomValues)throw new Error('กรุณาเปิดเว็บไซต์ผ่าน HTTPS เพื่อบันทึกรายการ');return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');}
+function inventoryCatalogRowV45(id){return inventoryCatalogV45.find(x=>x.id===String(id||''));}
+function inventoryComboPartsV45(kind){const cap=kind==='recorder'?'Recorder':'Recipient';return {input:document.getElementById('inv45'+cap),box:document.getElementById('inv45'+cap+'Options')};}
+function inventoryComboNamesV45(kind){return kind==='recorder'?inventoryRecordersV45:inventoryMembersV45;}
+function inventoryCloseComboV45(kind){const {input,box}=inventoryComboPartsV45(kind);if(!input||!box)return;box.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');box.dataset.active='-1';}
+function inventoryCloseCombosV45(){inventoryCloseComboV45('recorder');inventoryCloseComboV45('recipient');}
+function inventoryShowComboV45(kind,all=false){
+ if(inventoryBusyV45||inventoryPendingV45||inventoryStorageBlockedV45)return;
+ const {input,box}=inventoryComboPartsV45(kind);if(!input||!box)return;
+ inventoryCloseComboV45(kind==='recorder'?'recipient':'recorder');
+ const q=all?'':String(input.value||'').trim().toLocaleLowerCase();
+ const people=inventoryComboNamesV45(kind).filter(p=>!q||p.name.toLocaleLowerCase().includes(q));
+ box.innerHTML=people.length?people.map((p,i)=>`<button type="button" tabindex="-1" role="option" aria-selected="false" id="${box.id}_${i}" class="inv45-option" data-name="${esc(p.name)}">${esc(p.name)}${kind==='recorder'&&p.roles?.length?`<small>${esc(p.roles.join(' · '))}</small>`:''}</button>`).join(''):`<div class="inv45-option-empty">${inventoryApiReadyV45?(kind==='recorder'&&!inventoryRecordersV45.length?'ยังไม่มีผู้บันทึกที่ได้รับสิทธิ์':'ไม่พบชื่อที่ตรงกัน'):'ยังโหลดรายชื่อไม่สำเร็จ'}</div>`;
+ box.dataset.active='-1';box.hidden=false;input.setAttribute('aria-expanded','true');input.removeAttribute('aria-activedescendant');
+}
+function inventoryChoosePersonV45(kind,name){
+ const {input}=inventoryComboPartsV45(kind);if(!input||!inventoryComboNamesV45(kind).some(p=>p.name===name))return;
+ input.value=name;input.dataset.selectedName=name;inventoryCloseComboV45(kind);input.focus();
+ inventoryCaptureDraftV45();
+}
+function inventoryMoveComboV45(kind,step){
+ const {input,box}=inventoryComboPartsV45(kind);if(box.hidden)inventoryShowComboV45(kind,input.value===input.dataset.selectedName);
+ const options=[...box.querySelectorAll('[role=option]')];if(!options.length)return;
+ let index=Number(box.dataset.active||'-1');index=index<0?(step<0?options.length-1:0):(index+step+options.length)%options.length;
+ options.forEach((el,i)=>{el.classList.toggle('active',i===index);el.setAttribute('aria-selected',String(i===index));});
+ box.dataset.active=String(index);input.setAttribute('aria-activedescendant',options[index].id);options[index].scrollIntoView({block:'nearest'});
+}
+function inventoryInitComboV45(kind){
+ const {input,box}=inventoryComboPartsV45(kind),wrap=input.closest('.inv45-combo');
+ input.addEventListener('focus',()=>inventoryShowComboV45(kind,input.value===input.dataset.selectedName));
+ input.addEventListener('input',()=>{input.dataset.selectedName='';inventoryShowComboV45(kind);inventoryCaptureDraftV45();});
+ input.addEventListener('keydown',ev=>{
+  if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();inventoryMoveComboV45(kind,ev.key==='ArrowDown'?1:-1);}
+  else if(ev.key==='Escape'){ev.preventDefault();inventoryCloseComboV45(kind);}
+  else if(ev.key==='Tab')inventoryCloseComboV45(kind);
+  else if(ev.key==='Enter'&&!box.hidden){ev.preventDefault();const options=[...box.querySelectorAll('[role=option]')],i=Number(box.dataset.active||'-1');if(options.length)inventoryChoosePersonV45(kind,options[Math.max(0,i)].dataset.name);}
+ });
+ wrap.querySelector('.inv45-combo-toggle').addEventListener('click',ev=>{ev.preventDefault();if(box.hidden){input.focus();inventoryShowComboV45(kind,true);}else inventoryCloseComboV45(kind);});
+ box.addEventListener('pointerdown',ev=>{if(ev.target.closest('[role=option]'))ev.preventDefault();});
+ box.addEventListener('click',ev=>{const option=ev.target.closest('[role=option]');if(option){ev.preventDefault();inventoryChoosePersonV45(kind,option.dataset.name);}});
+}
+
+function inventoryCaptureDraftV45(){
+ if(!inventoryInitializedV45)return;
+ const recorder=document.getElementById('inv45Recorder'),recipient=document.getElementById('inv45Recipient');
+ inventoryDraftsV45[inventoryTypeV45]={recorder:recorder.value,recorderSelected:recorder.dataset.selectedName||'',recipient:recipient.value,recipientSelected:recipient.dataset.selectedName||'',reason:document.getElementById('inv45Reason').value,lines:[...document.querySelectorAll('#inv45Items .inv45-item-card')].map(row=>({category:row.querySelector('.inv45-category').value,id:row.querySelector('.inv45-item').value,qty:row.querySelector('.inv45-qty').value}))};
+}
+function inventoryCategoryOptionsV45(selected=''){
+ const categories=[...new Set(inventoryCatalogV45.map(i=>i.category||'ไม่ระบุหมวดหมู่'))];
+ const missing=selected&&!categories.includes(selected)?`<option value="${esc(selected)}" selected>${esc(selected)} (ไม่พบในคลัง)</option>`:'';
+ return '<option value="">เลือกหมวดหมู่</option>'+categories.map(c=>`<option value="${esc(c)}" ${c===selected?'selected':''}>${esc(c)}</option>`).join('')+missing;
+}
+function inventoryItemOptionsV45(category,selected=''){
+ const options=inventoryCatalogV45.filter(i=>(i.category||'ไม่ระบุหมวดหมู่')===category),missing=selected&&!options.some(i=>i.id===selected);
+ return `<option value="">${category?(options.length?'เลือกรายการ':'ไม่มีรายการในหมวดนี้'):'เลือกหมวดหมู่ก่อน'}</option>`+options.map(i=>`<option value="${esc(i.id)}" ${i.id===selected?'selected':''}>${esc(i.name)}</option>`).join('')+(missing?`<option value="${esc(selected)}" selected>รายการนี้ไม่อยู่ในหมวดที่เลือก</option>`:'');
+}
+function inventoryAddLineV45(line={category:'',id:'',qty:''},restoring=false){
+ const container=document.getElementById('inv45Items');if(!container)return;
+ if(!restoring&&(inventoryBusyV45||inventoryPendingV45||inventoryStorageBlockedV45))return;
+ if(container.children.length>=50){inventorySetFormStatusV45('เพิ่มได้สูงสุด 50 รายการต่อครั้ง','error');return;}
+ const row=document.createElement('div'),seq=++inventoryLineSequenceV45;row.className='inv45-item-card';row.dataset.rowId=String(seq);
+ row.innerHTML=`<div class="inv45-item-head"><span class="inv45-item-number"></span><button type="button" class="inv45-remove" aria-label="ลบรายการ">ลบ</button></div><div class="inv45-item-fields"><label class="inv45-field"><span>หมวดหมู่</span><select class="inv45-category" required aria-label="หมวดหมู่รายการ">${inventoryCategoryOptionsV45(line.category)}</select></label><label class="inv45-field"><span>รายการ</span><select class="inv45-item" required aria-label="รายการในคลัง">${inventoryItemOptionsV45(line.category,line.id)}</select></label><label class="inv45-field"><span class="inv45-quantity-label">จำนวน</span><input class="inv45-qty" type="number" inputmode="decimal" min="0.001" step="0.001" placeholder="0" aria-label="จำนวน" required value="${esc(line.qty)}"></label></div><div class="inv45-item-stock" aria-live="polite"><span>คงเหลือ <strong class="inv45-current">—</strong></span><span class="inv45-after-wrap">หลังเบิก <strong class="inv45-after">—</strong></span></div>`;
+ container.appendChild(row);row.querySelector('.inv45-item').disabled=!line.category;
+ inventoryRenumberLinesV45();inventoryUpdatePreviewsV45();
+ if(!restoring)inventoryCaptureDraftV45();
+}
+function inventoryRenumberLinesV45(){
+ const rows=[...document.querySelectorAll('#inv45Items .inv45-item-card')];rows.forEach((row,i)=>{row.querySelector('.inv45-item-number').textContent='รายการที่ '+(i+1);row.querySelector('.inv45-remove').setAttribute('aria-label','ลบรายการที่ '+(i+1));});
+ const add=document.getElementById('inv45AddItem');if(add)add.disabled=rows.length>=50;
+}
+function inventoryUpdatePreviewsV45(){
+ const rows=[...document.querySelectorAll('#inv45Items .inv45-item-card')],totals=new Map();
+ rows.forEach(row=>{const id=row.querySelector('.inv45-item').value,n=Number(row.querySelector('.inv45-qty').value);if(id&&Number.isFinite(n)&&n>0)totals.set(id,(totals.get(id)||0)+Math.round(n*1000));});
+ rows.forEach(row=>{
+  const item=inventoryCatalogRowV45(row.querySelector('.inv45-item').value),stock=row.querySelector('.inv45-item-stock'),afterWrap=row.querySelector('.inv45-after-wrap');
+  row.querySelector('.inv45-quantity-label').textContent=item?.unit?'จำนวน ('+item.unit+')':'จำนวน';
+  row.querySelector('.inv45-current').textContent=item?inventoryNumberV45(item.quantity)+(item.unit?' '+item.unit:''):'—';
+  const total=totals.get(item?.id)||0,after=item?(Math.round(item.quantity*1000)+(inventoryTypeV45==='withdraw'?-total:total))/1000:null;
+  afterWrap.innerHTML=(inventoryTypeV45==='withdraw'?'หลังเบิก ':'หลังนำเข้า ')+`<strong class="inv45-after">${item?esc(inventoryNumberV45(after)+(item.unit?' '+item.unit:'')):'—'}</strong>`;
+  stock.classList.toggle('is-short',item&&after<0);row.querySelector('.inv45-item').disabled=!row.querySelector('.inv45-category').value;
+ });
+}
+function inventoryRefreshChoicesV45(){
+ if(!inventoryInitializedV45)return;
+ document.querySelectorAll('#inv45Items .inv45-item-card').forEach(row=>{
+  const category=row.querySelector('.inv45-category'),item=row.querySelector('.inv45-item'),id=item.value;
+  // Restore the reviewable labels after a reload without changing the submitted payload.
+  const c=category.value||((inventoryPendingV45&&id)?inventoryCatalogRowV45(id)?.category:'')||'';
+  category.innerHTML=inventoryCategoryOptionsV45(c);item.innerHTML=inventoryItemOptionsV45(c,id);
+ });
+ inventoryUpdatePreviewsV45();
+}
+function inventoryRenderDraftV45(){
+ const draft=inventoryDraftsV45[inventoryTypeV45],recorder=document.getElementById('inv45Recorder'),recipient=document.getElementById('inv45Recipient');
+ recorder.value=draft.recorder;recorder.dataset.selectedName=draft.recorderSelected;
+ recipient.value=draft.recipient;recipient.dataset.selectedName=draft.recipientSelected;
+ document.getElementById('inv45Reason').value=draft.reason;document.getElementById('inv45ReasonCount').textContent=draft.reason.length.toLocaleString('th-TH')+' / 1,000';
+ document.getElementById('inv45Items').innerHTML='';(draft.lines||[]).forEach(line=>inventoryAddLineV45(line,true));
+ const withdrawing=inventoryTypeV45==='withdraw';
+ document.getElementById('inv45FormTitle').textContent=withdrawing?'เบิกของจากคลังชมรม':'นำเข้าของในคลังชมรม';
+ document.getElementById('inv45ItemsTitle').textContent=withdrawing?'รายการเบิก':'รายการนำเข้า';
+ document.getElementById('inv45ReasonLabel').textContent=withdrawing?'เหตุผลในการเบิก':'เหตุผลในการนำเข้า';
+ inventoryCloseCombosV45();inventoryRefreshChoicesV45();inventoryRenderControlsV45();
+}
+function inventorySelectTabV45(tab){
+ if(!['stock','withdraw','import'].includes(tab))return;
+ inventoryCaptureDraftV45();inventoryTabV45=tab;
+ document.querySelectorAll('[data-inv-tab]').forEach(button=>{const active=button.dataset.invTab===tab;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;});
+ document.getElementById('inv45StockPanel').hidden=tab!=='stock';document.getElementById('inv45FormPanel').hidden=tab==='stock';
+ if(tab!=='stock'){
+  inventoryTypeV45=tab;document.getElementById('inv45FormPanel').setAttribute('aria-labelledby',tab==='withdraw'?'inv45TabWithdraw':'inv45TabImport');inventoryRenderDraftV45();
+  if(!inventoryPendingV45&&!inventoryBusyV45)inventorySetFormStatusV45('');
+ }else inventoryCloseCombosV45();
+}
+function inventorySetFormStatusV45(message,kind=''){const el=document.getElementById('inv45FormStatus');if(el){el.textContent=message;el.className='inv45-form-status'+(kind?' '+kind:'');}}
+function inventoryRenderControlsV45(){
+ const locked=inventoryBusyV45||!!inventoryPendingV45||inventoryStorageBlockedV45;
+ document.getElementById('inv45Fieldset').disabled=locked;
+ const submit=document.getElementById('inv45Submit');submit.disabled=locked||!inventoryApiReadyV45||inventoryServerBlockedV45||!inventoryRecordersV45.length;
+ submit.textContent=inventoryBusyV45?'กำลังตรวจสอบรายการ…':inventoryTypeV45==='withdraw'?'บันทึกการเบิก':'บันทึกการนำเข้า';
+ const pending=document.getElementById('inv45Pending');pending.hidden=!inventoryPendingV45;
+ if(inventoryPendingV45){
+  document.getElementById('inv45PendingTitle').textContent=inventoryBusyV45?'กำลังตรวจสอบรายการที่ส่ง':'ยังยืนยันผลรายการนี้ไม่ได้';
+  document.getElementById('inv45PendingText').textContent=inventoryBusyV45?'กรุณารอสักครู่':'กดตรวจสอบรายการที่ส่งก่อนบันทึกรายการใหม่';
+  document.getElementById('inv45PendingCode').textContent='รหัสรายการ: '+inventoryPendingV45.payload.clientRequestId;
+ }
+ document.getElementById('inv45CheckPending').disabled=inventoryBusyV45;
+ document.getElementById('inv45ResendPending').disabled=inventoryBusyV45;
+ document.getElementById('inv45ResendPending').hidden=!inventoryPendingCheckedV45||!inventoryPendingV45;
+ document.getElementById('inv45Refresh').disabled=inventoryLoadBusyV45||inventoryBusyV45;
+ const status=document.getElementById('inv45DataStatus');status.className='inv45-data-status'+((inventoryDataErrorV45||inventoryStorageBlockedV45||inventoryServerBlockedV45)?' error':'');
+ if(inventoryStorageBlockedV45)status.textContent='ไม่สามารถอ่านสถานะรายการที่ค้างอยู่ กรุณาตรวจสอบประวัติก่อนใช้งานต่อ';
+ else if(inventoryDataErrorV45)status.textContent=inventoryDataErrorV45;
+ else if(inventoryServerBlockedV45)status.textContent='มีรายการกำลังรอยืนยันผล กรุณารีเฟรชอีกครั้งก่อนบันทึก';
+ else if(inventoryApiReadyV45&&!inventoryRecordersV45.length)status.textContent='ยังไม่มีรายชื่อทีมเฮดหรือผู้ถือกุญแจสำหรับบันทึกคลัง';
+ else if(inventoryUpdatedAtV45)status.textContent='อัปเดตล่าสุด '+inventoryTimeV45(inventoryUpdatedAtV45);
+ else status.textContent=inventoryLoadBusyV45?'กำลังโหลดข้อมูลคลัง…':'ยังโหลดข้อมูลคลังไม่สำเร็จ';
+}
+
+function inventoryRenderHistoryV45(){
+ const search=String(document.getElementById('inv45HistorySearch').value||'').trim().toLocaleLowerCase(),type=document.getElementById('inv45HistoryType').value;
+ const rows=inventoryHistoryV45.filter(batch=>(!type||batch.type===type)&&(!search||[batch.batchId,batch.recorder,batch.recipient,batch.reason,...(batch.items||[]).flatMap(i=>[i.name,i.category])].join(' ').toLocaleLowerCase().includes(search))).sort((a,b)=>String(b.recordedAt).localeCompare(String(a.recordedAt)));
+ document.getElementById('inv45HistoryCount').textContent=rows.length.toLocaleString('th-TH')+' รายการ';
+ document.getElementById('inv45HistoryList').innerHTML=rows.length?rows.slice(0,inventoryHistoryLimitV45).map(batch=>{
+  const incoming=batch.type==='import';
+  return `<article class="inv45-history-card"><div class="inv45-history-top"><span class="inv45-history-badge ${incoming?'import':''}">${incoming?'นำเข้า':'เบิก'}</span><span class="inv45-history-id">${esc(batch.batchId)}</span><time class="inv45-history-time" datetime="${esc(batch.recordedAt)}">${esc(inventoryTimeV45(batch.recordedAt))}</time></div><div class="inv45-history-body"><div class="inv45-history-people"><div><small>ผู้บันทึก</small><b>${esc(batch.recorder)}</b></div>${batch.recipient?`<div><small>มอบให้</small><b>${esc(batch.recipient)}</b></div>`:''}</div><div class="inv45-history-reason"><small>เหตุผล</small>${esc(batch.reason)}</div><div class="inv45-history-items">${(batch.items||[]).map(item=>`<div class="inv45-history-item"><div class="inv45-history-item-name">${esc(item.name)}<small>${esc(item.category||'ไม่ระบุหมวดหมู่')}</small></div><div class="inv45-history-quantity">${incoming?'+':'−'}${esc(inventoryNumberV45(item.qty))}${item.unit?' '+esc(item.unit):''}</div><div class="inv45-history-balance">คงเหลือ ${esc(inventoryNumberV45(item.before))} → ${esc(inventoryNumberV45(item.after))}${item.unit?' '+esc(item.unit):''}</div></div>`).join('')}</div></div></article>`;
+ }).join(''):`<div class="inv45-history-empty">${search||type?'ไม่พบประวัติที่ตรงกับการค้นหา':inventoryHasSnapshotV45?'ยังไม่มีประวัติการเบิกและนำเข้า':'กำลังรอประวัติการเบิกและนำเข้า'}</div>`;
+ document.getElementById('inv45HistoryMore').hidden=rows.length<=inventoryHistoryLimitV45;
+ const legacyRows=[...worklogs,...deletedWorklogs.filter(r=>getFirstValue(r,['Delete Without Stock'])==='YES')].filter(r=>getFirstValue(r,['Work Log Version'])!=='4');
+ const legacy=renderInventoryHistory(legacyRows,buildDeletedInventoryWorkIdSet(),inventoryLogs);
+ document.getElementById('inv45Legacy').hidden=!legacy.includes('class="inventory-history-card"');document.getElementById('inv45LegacyHistory').innerHTML=legacy;
+}
+function renderInventoryViewV45(){
+ document.getElementById('inventoryGrid').innerHTML=renderInventoryLarge(inventory,deletedInventoryHistory);
+ if(!inventoryInitializedV45)return;
+ inventoryRenderControlsV45();inventoryRenderHistoryV45();inventoryUpdatePreviewsV45();
+}
+function inventorySetCatalogV45(items){
+ if(!Array.isArray(items)||items.some(i=>!i||typeof i.id!=='string'||!i.id||typeof i.name!=='string'||!i.name||!Number.isFinite(Number(i.quantity))))throw new Error('ข้อมูลคลังไม่ครบถ้วน กรุณารีเฟรชอีกครั้ง');
+ inventoryCatalogV45=items.map(i=>({id:i.id,name:i.name,category:String(i.category||'ไม่ระบุหมวดหมู่'),quantity:Number(i.quantity),unit:String(i.unit||'')}));
+ inventory=inventoryCatalogV45.map(i=>({'ID':i.id,'รายการ':i.name,'Category':i.category,'จำนวน':String(i.quantity),'หน่วย':i.unit}));
+ inventoryHasSnapshotV45=true;inventoryRefreshChoicesV45();
+}
+function inventoryJsonpV45(action,params={}){
+ return new Promise((resolve,reject)=>{
+  const callback='mbaInventory_'+inventoryRequestIdV45(),script=document.createElement('script');let timer;
+  const cleanup=late=>{clearTimeout(timer);script.remove();if(late){window[callback]=()=>{};setTimeout(()=>{delete window[callback];},60000);}else delete window[callback];};
+  window[callback]=data=>{cleanup(false);resolve(data);};script.onerror=()=>{cleanup(true);reject(new Error('ไม่สามารถเชื่อมต่อข้อมูลคลังได้'));};
+  script.src=WORKLOG_API_URL+'?'+new URLSearchParams({action,...params,callback,cb:String(Date.now())});
+  timer=setTimeout(()=>{cleanup(true);reject(new Error('หมดเวลารอข้อมูลคลัง กรุณาลองใหม่'));},8000);document.head.appendChild(script);
+ });
+}
+async function inventoryReadV45(action,params={}){
+ if(inventoryUseJsonpV45)return inventoryJsonpV45(action,params);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+ try{
+  const response=await fetch(WORKLOG_API_URL+'?'+new URLSearchParams({action,...params,cb:String(Date.now())}),{cache:'no-store',signal:controller.signal});
+  if(!response.ok)throw new Error('HTTP '+response.status);return await response.json();
+ }catch(err){inventoryUseJsonpV45=true;return inventoryJsonpV45(action,params);}finally{clearTimeout(timer);}
+}
+async function refreshInventoryV45(manual=false){
+ if(inventoryLoadBusyV45)return false;
+ inventoryLoadBusyV45=true;const epoch=inventoryEpochV45,sequence=++inventoryLoadSequenceV45;
+ if(inventoryInitializedV45)inventoryRenderControlsV45();
+ try{
+  const data=await inventoryReadV45('inventoryData');
+  if(epoch!==inventoryEpochV45||sequence!==inventoryLoadSequenceV45||inventoryBusyV45)return false;
+  if(!data||data.inventoryVersion!=='4.5')throw new Error('กรุณาอัปเดตระบบคลังเป็น V4.5 ก่อนบันทึกรายการ');
+  if(!data.ok)throw new Error(data.error||'ยังโหลดข้อมูลคลังไม่สำเร็จ');
+  if(!Array.isArray(data.recorders)||!Array.isArray(data.members)||!Array.isArray(data.history))throw new Error('ข้อมูลคลังไม่ครบถ้วน กรุณารีเฟรชอีกครั้ง');
+  inventorySetCatalogV45(data.items);
+  inventoryRecordersV45=data.recorders.filter(p=>p&&typeof p.name==='string'&&p.name.trim()).map(p=>({name:p.name,roles:Array.isArray(p.roles)?p.roles.map(String):[]}));
+  inventoryMembersV45=data.members.filter(p=>p&&typeof p.name==='string'&&p.name.trim()).map(p=>({name:p.name}));
+  inventoryHistoryV45=data.history.filter(b=>b&&b.batchId&&['withdraw','import'].includes(b.type)&&Array.isArray(b.items));
+  inventoryApiReadyV45=true;inventoryDataErrorV45='';inventoryServerBlockedV45=!!data.blockingPending;
+  inventoryUpdatedAtV45=data.serverTime||new Date().toISOString();render();return true;
+ }catch(err){
+  if(epoch===inventoryEpochV45){inventoryApiReadyV45=false;inventoryDataErrorV45=String(err.message||'ยังโหลดข้อมูลคลังไม่สำเร็จ');}
+  return false;
+ }finally{inventoryLoadBusyV45=false;if(inventoryInitializedV45)inventoryRenderControlsV45();}
+}
+
+function inventoryValidatePayloadV45(){
+ inventoryCaptureDraftV45();const draft=inventoryDraftsV45[inventoryTypeV45];
+ const recorder=draft.recorder.trim(),recipient=draft.recipient.trim(),reason=draft.reason.trim();
+ if(!inventoryApiReadyV45)throw new Error('กรุณารีเฟรชข้อมูลคลังก่อนบันทึก');
+ if(!recorder||recorder!==draft.recorderSelected||!inventoryRecordersV45.some(p=>p.name===recorder))throw new Error('กรุณาเลือกผู้บันทึกจากรายชื่อทีมเฮดหรือผู้ถือกุญแจ');
+ if(recipient&&(recipient!==draft.recipientSelected||!inventoryMembersV45.some(p=>p.name===recipient)))throw new Error('กรุณาเลือกผู้รับจากรายชื่อสมาชิก หรือเว้นช่องมอบให้ว่าง');
+ if(!reason)throw new Error('กรุณาระบุเหตุผล');if(reason.length>1000)throw new Error('เหตุผลต้องไม่เกิน 1,000 ตัวอักษร');
+ if(!draft.lines.length||draft.lines.length>50)throw new Error('กรุณาเพิ่มรายการอย่างน้อย 1 รายการ และไม่เกิน 50 รายการ');
+ const totals=new Map(),items=draft.lines.map((line,index)=>{
+  const item=inventoryCatalogRowV45(line.id),qty=Number(line.qty),units=Math.round(qty*1000);
+  if(!line.category||!item||item.category!==line.category)throw new Error('รายการที่ '+(index+1)+': กรุณาเลือกหมวดหมู่และรายการให้ครบ');
+  if(!String(line.qty).trim()||!Number.isFinite(qty)||qty<=0||!Number.isSafeInteger(units)||Math.abs(units-qty*1000)>0.000001)throw new Error('รายการที่ '+(index+1)+': จำนวนต้องมากกว่า 0 และมีทศนิยมไม่เกิน 3 ตำแหน่ง');
+  const sum=(totals.get(item.id)||0)+units;if(!Number.isSafeInteger(sum)||sum>1000000000000)throw new Error('จำนวนรวมของ '+item.name+' มากเกินไป');totals.set(item.id,sum);return {id:item.id,qty};
+ });
+ if(inventoryTypeV45==='withdraw')totals.forEach((units,id)=>{const item=inventoryCatalogRowV45(id);if(units>Math.round(item.quantity*1000))throw new Error(item.name+' มีคงเหลือ '+inventoryNumberV45(item.quantity)+(item.unit?' '+item.unit:'')+' ไม่พอสำหรับจำนวนที่เบิกรวม');});
+ return {action:'saveInventoryBatch',clientRequestId:inventoryRequestIdV45(),type:inventoryTypeV45,recorder,recipient,reason,items};
+}
+function inventorySavePendingV45(payload){
+ const pending={payload,submittedAt:new Date().toISOString(),apiUrl:WORKLOG_API_URL};
+ try{sessionStorage.setItem(INVENTORY_PENDING_KEY_V45,JSON.stringify(pending));}catch(err){throw new Error('เบราว์เซอร์ไม่อนุญาตให้เก็บสถานะรายการ กรุณาอนุญาตพื้นที่จัดเก็บของเว็บไซต์ก่อนบันทึก');}
+ inventoryPendingV45=pending;inventoryPendingCheckedV45=false;
+}
+function inventoryClearPendingV45(){
+ try{sessionStorage.removeItem(INVENTORY_PENDING_KEY_V45);}catch(err){}
+ inventoryPendingV45=null;inventoryPendingCheckedV45=false;
+}
+function inventoryRestorePendingV45(){
+ let raw;try{raw=sessionStorage.getItem(INVENTORY_PENDING_KEY_V45);}catch(err){inventoryStorageBlockedV45=true;return;}
+ if(!raw)return;
+ try{
+  const pending=JSON.parse(raw),payload=pending?.payload;
+  if(pending.apiUrl!==WORKLOG_API_URL||!payload||payload.action!=='saveInventoryBatch'||!/^[a-f0-9]{32}$/.test(payload.clientRequestId)||!['withdraw','import'].includes(payload.type)||!Array.isArray(payload.items)||!payload.items.length||payload.items.length>50||typeof payload.recorder!=='string'||typeof payload.reason!=='string'||(payload.recipient!==undefined&&typeof payload.recipient!=='string'))throw new Error('Invalid pending draft');
+  inventoryPendingV45=pending;inventoryTypeV45=payload.type;
+  inventoryDraftsV45[payload.type]={recorder:payload.recorder,recorderSelected:payload.recorder,recipient:payload.recipient||'',recipientSelected:payload.recipient||'',reason:payload.reason,lines:payload.items.map(i=>({category:'',id:String(i.id),qty:String(i.qty)}))};
+ }catch(err){inventoryStorageBlockedV45=true;}
+}
+function inventoryResultMatchesV45(result,payload){return result&&result.inventoryVersion==='4.5'&&result.clientRequestId===payload.clientRequestId&&typeof result.ok==='boolean';}
+function inventoryConfirmedResultV45(result,payload){return inventoryResultMatchesV45(result,payload)&&result.ok===true&&result.batch?.clientRequestId===payload.clientRequestId&&result.batch.type===payload.type&&!!result.batch.batchId&&Array.isArray(result.batch.items)&&Array.isArray(result.items);}
+function inventoryApplyConfirmedV45(result,payload){
+ if(!inventoryConfirmedResultV45(result,payload))throw new Error('ยังยืนยันผลรายการนี้ไม่ได้');
+ inventoryEpochV45++;inventorySetCatalogV45(result.items);
+ inventoryHistoryV45=[result.batch,...inventoryHistoryV45.filter(b=>b.clientRequestId!==payload.clientRequestId&&b.batchId!==result.batch.batchId)];
+ inventoryUpdatedAtV45=new Date().toISOString();inventoryDataErrorV45='';inventoryApiReadyV45=true;inventoryServerBlockedV45=false;
+ inventoryClearPendingV45();inventoryDraftsV45[payload.type]=inventoryEmptyDraftV45();
+ if(inventoryTypeV45===payload.type)inventoryRenderDraftV45();
+ const label=payload.type==='withdraw'?'เบิก':'นำเข้า';inventorySetFormStatusV45('บันทึกการ'+label+'สำเร็จ · '+result.batch.batchId,'success');render();
+}
+async function inventoryPollReceiptV45(attempts=3){
+ const pending=inventoryPendingV45;if(!pending)return false;const payload=pending.payload;
+ for(let i=0;i<attempts;i++){
+  try{
+   const result=await inventoryReadV45('inventoryReceipt',{clientRequestId:payload.clientRequestId});
+   if(inventoryConfirmedResultV45(result,payload)&&result.committed===true){inventoryApplyConfirmedV45(result,payload);return true;}
+   if(result?.ok===true&&result.pending===true&&result.clientRequestId===payload.clientRequestId)inventoryPendingCheckedV45=true;
+  }catch(err){}
+  if(i<attempts-1)await new Promise(resolve=>setTimeout(resolve,900));
+ }
+ return false;
+}
+async function inventorySendPendingV45(){
+ const pending=inventoryPendingV45;if(!pending||inventoryBusyV45)return;
+ const payload=pending.payload;inventoryBusyV45=true;inventoryEpochV45++;inventoryCloseCombosV45();inventoryRenderControlsV45();inventorySetFormStatusV45('กำลังบันทึกรายการ…');
+ let result=null;
+ try{
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+  try{
+   const response=await fetch(WORKLOG_API_URL,{method:'POST',body:new URLSearchParams({payload:JSON.stringify(payload)}),signal:controller.signal});
+   if(response.ok){const parsed=await response.json();if(inventoryResultMatchesV45(parsed,payload))result=parsed;}
+  }catch(err){}finally{clearTimeout(timer);}
+  if(inventoryConfirmedResultV45(result,payload)){inventoryApplyConfirmedV45(result,payload);return;}
+  if(result?.ok===false&&!result.retryUnsafe&&!result.uncertain){
+   inventoryClearPendingV45();if(result.blocked)inventoryServerBlockedV45=true;
+   inventorySetFormStatusV45(result.error||'บันทึกไม่สำเร็จ กรุณาตรวจสอบข้อมูล','error');return;
+  }
+  if(!await inventoryPollReceiptV45(3))inventorySetFormStatusV45(result?.error||'ยังยืนยันผลไม่ได้ กรุณากดตรวจสอบรายการที่ส่ง','error');
+ }catch(err){inventorySetFormStatusV45(err.message||'ยังยืนยันผลรายการนี้ไม่ได้','error');}
+ finally{inventoryBusyV45=false;inventoryRenderControlsV45();}
+}
+async function submitInventoryV45(event){
+ event.preventDefault();if(inventoryBusyV45||inventoryPendingV45||inventoryStorageBlockedV45)return;
+ try{const payload=inventoryValidatePayloadV45();inventorySavePendingV45(payload);await inventorySendPendingV45();}catch(err){inventorySetFormStatusV45(err.message||'กรุณาตรวจสอบข้อมูล','error');}
+}
+async function inventoryCheckPendingV45(){
+ if(!inventoryPendingV45||inventoryBusyV45)return;
+ inventoryBusyV45=true;inventoryEpochV45++;inventoryRenderControlsV45();
+ try{if(!await inventoryPollReceiptV45(2))inventorySetFormStatusV45('ยังไม่พบผลยืนยันของรายการนี้ กรุณาตรวจสอบอีกครั้ง','error');}
+ finally{inventoryBusyV45=false;inventoryRenderControlsV45();}
+}
+async function inventoryResendPendingV45(){
+ if(!inventoryPendingV45||inventoryBusyV45||!inventoryPendingCheckedV45)return;
+ // Recheck before replay. The stored immutable payload keeps the original idempotency key.
+ inventoryBusyV45=true;inventoryEpochV45++;inventoryRenderControlsV45();let confirmed=false;
+ try{confirmed=await inventoryPollReceiptV45(1);}finally{inventoryBusyV45=false;inventoryRenderControlsV45();}
+ if(!confirmed&&inventoryPendingV45)await inventorySendPendingV45();
+}
+
+function initInventoryV45(){
+ if(inventoryInitializedV45)return;inventoryInitializedV45=true;
+ inventoryRestorePendingV45();inventoryRenderDraftV45();inventoryInitComboV45('recorder');inventoryInitComboV45('recipient');
+ document.querySelectorAll('[data-inv-tab]').forEach(button=>{
+  button.addEventListener('click',()=>inventorySelectTabV45(button.dataset.invTab));
+  button.addEventListener('keydown',ev=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return;ev.preventDefault();const tabs=[...document.querySelectorAll('[data-inv-tab]')],index=tabs.indexOf(button),next=ev.key==='Home'?0:ev.key==='End'?tabs.length-1:(index+(ev.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[next].focus();inventorySelectTabV45(tabs[next].dataset.invTab);});
+ });
+ document.getElementById('inventoryFormV45').addEventListener('submit',submitInventoryV45);
+ document.getElementById('inv45AddItem').addEventListener('click',()=>inventoryAddLineV45());
+ document.getElementById('inv45Items').addEventListener('click',ev=>{const remove=ev.target.closest('.inv45-remove');if(remove&&!inventoryBusyV45&&!inventoryPendingV45){remove.closest('.inv45-item-card').remove();inventoryRenumberLinesV45();inventoryUpdatePreviewsV45();inventoryCaptureDraftV45();}});
+ document.getElementById('inv45Items').addEventListener('change',ev=>{
+  if(ev.target.matches('.inv45-category')){const row=ev.target.closest('.inv45-item-card'),item=row.querySelector('.inv45-item');item.innerHTML=inventoryItemOptionsV45(ev.target.value);item.disabled=!ev.target.value;}
+  inventoryUpdatePreviewsV45();inventoryCaptureDraftV45();
+ });
+ document.getElementById('inv45Items').addEventListener('input',ev=>{if(ev.target.matches('.inv45-qty')){inventoryUpdatePreviewsV45();inventoryCaptureDraftV45();}});
+ document.getElementById('inv45Reason').addEventListener('input',ev=>{document.getElementById('inv45ReasonCount').textContent=ev.target.value.length.toLocaleString('th-TH')+' / 1,000';inventoryCaptureDraftV45();});
+ document.getElementById('inv45Refresh').addEventListener('click',()=>refreshInventoryV45(true));
+ document.getElementById('inv45HistorySearch').addEventListener('input',()=>{inventoryHistoryLimitV45=30;inventoryRenderHistoryV45();});
+ document.getElementById('inv45HistoryType').addEventListener('change',()=>{inventoryHistoryLimitV45=30;inventoryRenderHistoryV45();});
+ document.getElementById('inv45HistoryMore').addEventListener('click',()=>{inventoryHistoryLimitV45+=30;inventoryRenderHistoryV45();});
+ document.getElementById('inv45CheckPending').addEventListener('click',inventoryCheckPendingV45);
+ document.getElementById('inv45ResendPending').addEventListener('click',inventoryResendPendingV45);
+ document.addEventListener('click',ev=>{if(!ev.target.closest('.inv45-combo'))inventoryCloseCombosV45();});
+ if(inventoryPendingV45){inventorySelectTabV45(inventoryPendingV45.payload.type);setTimeout(inventoryCheckPendingV45,0);}
+ inventoryRenderControlsV45();
+}
+
+
 async function syncData(){
  if(syncInFlight)return;
  syncInFlight=true;
@@ -2384,8 +2895,13 @@ async function syncData(){
    // 1) Inventory ต้องอัปเดตแยกก่อน เพื่อไม่ให้การอ่าน WORK LOG/MEMBER
    //    ที่ช้ากว่ามาหน่วงยอดคงเหลือในคลัง
    try{
-     const inv=await fetchSheet("INVENTORY");
-     if(inv && inv.length) inventory=inv;
+     await refreshInventoryV45();
+     // CSV is a read-only fallback before the V4.5 API has supplied a snapshot.
+     // Once confirmed, cached CSV must never restore a pre-transaction balance.
+     if(!inventoryHasSnapshotV45){
+       const inv=await fetchSheet("INVENTORY");
+       if(!inventoryHasSnapshotV45 && inv) inventory=inv;
+     }
      render();
    }catch(e){
      console.warn("Inventory sync:",e);
@@ -2437,7 +2953,7 @@ async function syncData(){
  }
 }
 document.getElementById('adminLoginDialog').addEventListener('cancel',e=>{if(historyOperationBusy)e.preventDefault();});
-render(); initWorkLogForm(); bindWorkLogDirtyTracking(); syncData(); setInterval(syncData,SYNC_MS); showPage('home');
+initInventoryV45(); render(); initWorkLogForm(); bindWorkLogDirtyTracking(); syncData(); setInterval(syncData,SYNC_MS); showPage('home');
 
 /* ===== TEAM / VIVARIUM GATE NAVIGATION =====
    TEAM zones are now native pages inside this same app.
