@@ -694,13 +694,13 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
 </div>
 
 <header class="topbar">
-<button class="brand" onclick="showPage('home')"><span class="seal">✦</span><span><b>MYSTICAL BEASTS ALLIANCE</b><small>ALLIANCE DATABASE</small></span></button>
+<button class="brand" onclick="showPage('home')"><span class="seal">✦</span><span><b>MYSTICAL BEASTS ALLIANCE</b><small>ชมรมสัตว์วิเศษ</small></span></button>
 <nav>
 <button onclick="showPage('home')">HOME</button>
 <button onclick="openTeamGate()">TEAM</button>
-<button onclick="openVivariumGate()">VIVARIUM</button>
-<button onclick="showPage('inventory')">INVENTORY</button>
-<button onclick="showPage('worklog')">WORK LOG</button>
+<button onclick="openVivariumGate()">คอกสัตว์</button>
+<button onclick="showPage('inventory')">คลังชมรม</button>
+<button onclick="showPage('worklog')">บันทึกการทำงาน</button>
 <button onclick="showPage('magizoopedia')">MAGIZOOPEDIA</button>
 <button onclick="openAdmin()">ADMIN</button>
 </nav>
@@ -734,9 +734,9 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
 
 <main>
 <section id="home" class="page active">
-<div class="hero"><div class="ornament">✦ ───────── ✦</div><p class="eyebrow">CENTRAL REFERENCE ARCHIVE</p>
+<div class="hero"><div class="ornament">✦ ───────── ✦</div>
 <h1>Mystical Beasts<br><em>Alliance</em></h1>
-<p>ฐานข้อมูลกลางสำหรับสัตว์วิเศษ พืช งานของชมรม และคลังชมรม</p></div>
+<p>ชมรมสัตว์วิเศษ</p></div>
 <div class="summary-grid summary-grid-3">
 <button class="summary-card" onclick="showPage('beasts')"><span class="magic-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 16c-3-5-7-3-9 1-2 4-1 8 3 9 2 1 4-1 6-1s4 2 6 1c4-1 5-5 3-9-2-4-6-6-9-1Z"/><ellipse cx="5.5" cy="11" rx="3" ry="4.5" transform="rotate(-25 5.5 11)"/><ellipse cx="12.5" cy="6.5" rx="3" ry="4.5" transform="rotate(-10 12.5 6.5)"/><ellipse cx="19.5" cy="6.5" rx="3" ry="4.5" transform="rotate(10 19.5 6.5)"/><ellipse cx="26.5" cy="11" rx="3" ry="4.5" transform="rotate(25 26.5 11)"/></svg></span><b id="creatureCount">0</b><small>BEASTS</small></button>
 <button class="summary-card" onclick="showPage('garden')"><span class="magic-icon"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M6 27C14 22 20 14 26 4M11 23C4 22 3 16 5 12c5 0 9 3 9 7M17 17c-5-4-5-9-3-13 5 2 7 6 6 9M17 17c5-6 10-6 13-4-1 5-6 8-13 4M9 24c6-4 11-3 14 0-4 5-10 5-14 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b id="plantCount">0</b><small>GARDEN PLOT</small></button>
@@ -744,9 +744,9 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
 </div>
 <div class="section-title">✦ QUICK ACCESS ✦</div>
 <div class="quick-grid quick-grid-4">
-<button onclick="showPage('beasts')"><span class="magic-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 16c-3-5-7-3-9 1-2 4-1 8 3 9 2 1 4-1 6-1s4 2 6 1c4-1 5-5 3-9-2-4-6-6-9-1Z"/><ellipse cx="5.5" cy="11" rx="3" ry="4.5" transform="rotate(-25 5.5 11)"/><ellipse cx="12.5" cy="6.5" rx="3" ry="4.5" transform="rotate(-10 12.5 6.5)"/><ellipse cx="19.5" cy="6.5" rx="3" ry="4.5" transform="rotate(10 19.5 6.5)"/><ellipse cx="26.5" cy="11" rx="3" ry="4.5" transform="rotate(25 26.5 11)"/></svg></span> <span>ดูสัตว์วิเศษ</span></button>
-<button onclick="showPage('garden')"><span class="magic-icon"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M6 27C14 22 20 14 26 4M11 23C4 22 3 16 5 12c5 0 9 3 9 7M17 17c-5-4-5-9-3-13 5 2 7 6 6 9M17 17c5-6 10-6 13-4-1 5-6 8-13 4M9 24c6-4 11-3 14 0-4 5-10 5-14 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span>ดูพืชในแปลง</span></button>
-<button onclick="showPage('worklog')"><span class="magic-icon"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M8 5h17c-4 1-5 4-5 7v12H6c-4 0-5-6 0-7h3V9c0-3-2-4-4-4M20 24c0 4 7 4 7-1v-9M12 10h5M12 14h5M12 18h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span>บันทึก WORK LOG</span></button>
+<button onclick="showPage('beasts')"><span class="magic-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 16c-3-5-7-3-9 1-2 4-1 8 3 9 2 1 4-1 6-1s4 2 6 1c4-1 5-5 3-9-2-4-6-6-9-1Z"/><ellipse cx="5.5" cy="11" rx="3" ry="4.5" transform="rotate(-25 5.5 11)"/><ellipse cx="12.5" cy="6.5" rx="3" ry="4.5" transform="rotate(-10 12.5 6.5)"/><ellipse cx="19.5" cy="6.5" rx="3" ry="4.5" transform="rotate(10 19.5 6.5)"/><ellipse cx="26.5" cy="11" rx="3" ry="4.5" transform="rotate(25 26.5 11)"/></svg></span> <span>ดูสัตว์วิเศษในคอก</span></button>
+<button onclick="showPage('garden')"><span class="magic-icon"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M6 27C14 22 20 14 26 4M11 23C4 22 3 16 5 12c5 0 9 3 9 7M17 17c-5-4-5-9-3-13 5 2 7 6 6 9M17 17c5-6 10-6 13-4-1 5-6 8-13 4M9 24c6-4 11-3 14 0-4 5-10 5-14 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span>ดูพืชผักในแปลง</span></button>
+<button onclick="showPage('worklog')"><span class="magic-icon"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M8 5h17c-4 1-5 4-5 7v12H6c-4 0-5-6 0-7h3V9c0-3-2-4-4-4M20 24c0 4 7 4 7-1v-9M12 10h5M12 14h5M12 18h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span>บันทึกการทำงาน</span></button>
 <button onclick="showPage('inventory')"><span class="magic-icon"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M4 13V10a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v3M4 13h24v13H4zM10 4v22M22 4v22M4 17h24M13 13h6v7h-6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span> <span>ดูคลังชมรม</span></button>
 </div>
 <div id="syncInfo" class="sync-info">กำลังเชื่อมต่อฐานข้อมูล…</div>
@@ -844,7 +844,7 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
 </section>
 
 <section id="worklog" class="page">
-<div class="page-heading"><div><p class="eyebrow">CENTRAL ARCHIVE</p><h2>Work Log</h2></div><span id="workTotal" class="count-badge">0</span></div>
+<div class="page-heading"><div><p class="eyebrow">CENTRAL ARCHIVE</p><h2>บันทึกการทำงาน</h2></div><span id="workTotal" class="count-badge">0</span></div>
 <div class="worklog-layout">
   <div class="worklog-form-card">
     <div class="section-title">✦ บันทึกการทำงาน ✦</div>
@@ -887,7 +887,7 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
         <button type="button" class="add-item-btn" onclick="addInventoryRow('receive')">＋ เพิ่มรายการที่รับเข้า</button>
       </div>
       <div id="workLogStatus" class="form-status" role="status"></div>
-      <button class="primary-action" type="submit" id="workLogSubmit">บันทึก WORK LOG</button>
+      <button class="primary-action" type="submit" id="workLogSubmit">บันทึกการทำงาน</button>
     </form>
   </div>
   <div id="workLogGrid" class="table-wrap"></div>
@@ -960,7 +960,7 @@ input,select,textarea{color-scheme:dark;accent-color:#e5ad60}input::placeholder,
 </section>
 
 <section id="inventory" class="page">
-<div class="page-heading"><div><p class="eyebrow">CENTRAL ARCHIVE</p><h2>Inventory <span class="inventory-title-th">คลังชมรม</span></h2></div><span id="inventoryTotal" class="count-badge">0</span></div>
+<div class="page-heading"><div><p class="eyebrow">CENTRAL ARCHIVE</p><h2>คลังชมรม</h2></div><span id="inventoryTotal" class="count-badge">0</span></div>
 <div id="inventoryGrid" class="table-wrap"></div>
 </section>
 </main>
@@ -2592,7 +2592,7 @@ async function syncData(){
 
    if(!workLogFormDirty && !workLogSaveInFlight) rebuildWorkLogLookups();
    render();
-   syncInfo.textContent="เชื่อมต่อ Google Sheets แล้ว • อัปเดตล่าสุด "+new Date().toLocaleTimeString("th-TH");
+   syncInfo.textContent="เชื่อมต่อฐานข้อมูลแล้ว • อัปเดตล่าสุด "+new Date().toLocaleTimeString("th-TH");
 
    // 3) INVENTORY LOG เป็นข้อมูลรายละเอียดของประวัติ ไม่ควรขวางการแสดงยอดคลัง
    try{
@@ -2604,7 +2604,7 @@ async function syncData(){
  }catch(e){
    if(!beasts.length)beasts=FALLBACK_BEASTS;
    render();
-   syncInfo.textContent="ใช้ข้อมูลล่าสุดที่อ่านได้ • กำลังเชื่อมต่อ Google Sheets";
+   syncInfo.textContent="ใช้ข้อมูลล่าสุดที่อ่านได้ • กำลังเชื่อมต่อฐานข้อมูล";
    console.warn("Google Sheets sync:",e);
  }finally{
    syncInFlight=false;
