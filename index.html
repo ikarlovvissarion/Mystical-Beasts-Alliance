@@ -1354,6 +1354,7 @@ body:has(#modal.beast-dossier-v413.open){overflow:hidden}
 body:has(#modal.beast-dossier-v413.open) #pageBackButton,body:has(#modal.beast-dossier-v413.open) #pageZoomControls{visibility:hidden!important;pointer-events:none!important}
 .beast-profile-facts-v413>div:last-child{grid-column:span 2}
 </style>
+<style id="perf-style-v414">.perf-sync-line-v414{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.perf-sync-line-v414 .sync-info{margin:0}.perf-sync-line-v414 button,.perf-history-more-v414{border:1px solid #98703e;border-radius:6px;padding:6px 12px;background:#382619;color:#ead2a6;font:inherit;font-size:12px}.perf-history-more-v414{display:block;margin:14px auto}.perf-sync-line-v414 button:hover,.perf-history-more-v414:hover{background:#51351e}</style>
 </head>
 <body class="dc-locked-v411">
 <section id="dcGateV411" class="dc-gate-v411" role="main" aria-labelledby="dcGateTitleV411">
@@ -1466,7 +1467,7 @@ body:has(#modal.beast-dossier-v413.open) #pageBackButton,body:has(#modal.beast-d
 <button onclick="showPage('worklog')"><span class="magic-icon"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M8 5h17c-4 1-5 4-5 7v12H6c-4 0-5-6 0-7h3V9c0-3-2-4-4-4M20 24c0 4 7 4 7-1v-9M12 10h5M12 14h5M12 18h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span>บันทึกการทำงาน</span></button>
 <button onclick="showPage('inventory')"><span class="magic-icon"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M4 13V10a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v3M4 13h24v13H4zM10 4v22M22 4v22M4 17h24M13 13h6v7h-6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span> <span>ดูคลังชมรม</span></button>
 </div>
-<div id="syncInfo" class="sync-info">กำลังเชื่อมต่อฐานข้อมูล…</div>
+<div class="perf-sync-line-v414"><div id="syncInfo" class="sync-info" role="status">กำลังเชื่อมต่อฐานข้อมูล…</div><button id="perfRefreshV414" type="button" aria-label="รีเฟรชข้อมูล">รีเฟรช</button></div>
 </section>
 
 <section id="beasts" class="page">
@@ -1842,7 +1843,7 @@ body:has(#modal.beast-dossier-v413.open) #pageBackButton,body:has(#modal.beast-d
    ============================================================ */
 const SHEET_ID="1pjxixoLuVNNbbQMaUMoPj2_nF1K0Ebibg3-MyrikeO0";
 const DATE_DISPLAY_VERSION="muggle-date-v3";
-const SYNC_MS=15000;
+
 // หลัง Deploy Apps Script แล้ว ให้นำ Web App URL มาใส่ตรงนี้
 const WORKLOG_API_URL="https://script.google.com/macros/s/AKfycbwagv-2_2y6ODt24aaxn-fK-qO8fTGw7Q9IzekJn2G2eGSQ9tvDX-4abvMV4uRrHXg/exec";
 // Admin status is derived from verified Discord identity; no shared password.
@@ -1867,7 +1868,7 @@ let targetDraftSelection=new Set();
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
 const dcSafePhotoLinkV411=src=>{try{const u=new URL(String(src));return u.protocol==='https:';}catch(e){return false;}};
-const img=(src,label,emoji)=>src?`<img src="${esc(src)}" alt="${esc(label)}">`:`<div class="placeholder">${emoji}</div>`;
+const img=(src,label,emoji)=>src?`<img loading="lazy" decoding="async" src="${esc(src)}" alt="${esc(label)}">`:`<div class="placeholder">${emoji}</div>`;
 
 let currentPageId = 'home';
 let suppressPageHistory = false;
@@ -1974,12 +1975,7 @@ function zoneApplySettingsV46(settings){
  zoneEnforceAccessV46();zoneRenderAdminV46();return true;
 }
 function zoneJsonpV46(action,params={}){return dcLegacyReadV411(action,params);}
-async function zoneReadV46(action,params={}){
- if(zoneUseJsonpV46)return zoneJsonpV46(action,params);
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
- try{const response=await dcFetchV411(WORKLOG_API_URL+'?'+new URLSearchParams({action,...params,cb:String(Date.now())}),{cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error('HTTP '+response.status);return await response.json();}
- catch(error){zoneUseJsonpV46=true;return zoneJsonpV46(action,params);}finally{clearTimeout(timer);}
-}
+async function zoneReadV46(action,params={}){return dcLegacyReadV411(action,params);}
 async function refreshZoneSettingsV46(){
  if(zoneReadBusyV46)return false;
  zoneReadBusyV46=true;const epoch=zoneReadEpochV46,sequence=++zoneReadSequenceV46;zoneRenderAdminV46();
@@ -2097,7 +2093,7 @@ function initZoneAccessV46(){
  document.getElementById('zoneSettingsResendV46').addEventListener('click',zoneResendPendingV46);
  document.getElementById('zoneRetryV46').addEventListener('click',zoneResumeV46);
  zoneRenderAdminV46();zoneRenderNavigationV46();
- refreshZoneSettingsV46();setInterval(refreshZoneSettingsV46,15000);
+ // Zone and profile refresh are handled by V4.14 combined sync.
  if(zonePendingV46)setTimeout(zoneCheckPendingV46,0);
 }
 // END ZONE ACCESS V4.6
@@ -2114,12 +2110,12 @@ function showPage(id, options={}){
  const page=document.getElementById(id);if(!page)return;
  const fromHistory=options.fromHistory===true,replaceHistory=options.replaceHistory===true;
  if(id!=='beasts'&&beastDossierV413)closeModal();
- const changed=currentPageId!==id||zoneCurrentRequestV46!==requested;
+ const previousLogical=perfPageV414(),changed=currentPageId!==id||zoneCurrentRequestV46!==requested;
  zoneCurrentRequestV46=requested;currentPageId=id;
  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));page.classList.add('active');
  if(blocked)zoneRenderUnavailableV46();
  if(!suppressPageHistory&&!fromHistory&&changed){const state={...(history.state||{}),appPage:requested};if(replaceHistory)history.replaceState(state,'',location.href);else history.pushState(state,'',location.href);}
- zoneRenderNavigationV46();scrollTo({top:0,behavior:'smooth'});achOnPageV410(id);
+ zoneRenderNavigationV46();scrollTo({top:0,behavior:'smooth'});achOnPageV410(id);if(changed){render();if(dcStartedV411){if(id==='worklog'&&!workLogSaveInFlight)rebuildWorkLogLookups();if(id==='admin')perfAdminLoadedV414=false;if(!syncInFlight||previousLogical!==perfPageV414())perfRequestSyncV414();}}
 }
 
 function initPageHistory(){
@@ -2164,16 +2160,15 @@ function normalizeCategory(value, creature){
 function render(){
  document.body.classList.toggle('admin-authenticated',isGoogleAdmin);
  zoneRenderAdminV46();zoneRenderNavigationV46();document.getElementById('achAdminPanelV410').hidden=!isGoogleAdmin;
- creatureCount.textContent=beasts.length; creatureTotal.textContent=beasts.length;
- plantCount.textContent=plants.length; plantTotal.textContent=plants.length;
- inventoryCount.textContent=inventory.length; inventoryTotal.textContent=inventory.length;
- workTotal.textContent=groupWorkHistoryV48(worklogs).length;
+ creatureCount.textContent=beasts.length;creatureTotal.textContent=beasts.length;plantCount.textContent=plants.length;plantTotal.textContent=plants.length;inventoryCount.textContent=perfInventoryCountV414??inventory.length;inventoryTotal.textContent=inventory.length;
+ if(currentPageId==='worklog'||currentPageId==='admin')workTotal.textContent=groupWorkHistoryV48(worklogs).length;
+ if(currentPageId==='admin'&&isGoogleAdmin){
  const adminWorkCount=document.getElementById('adminWorkCount');
  const adminInventoryCount=document.getElementById('adminInventoryCount');
  const adminDeletedCount=document.getElementById('adminDeletedCount');
  const adminDeletedHistory=document.getElementById('adminDeletedHistory');
  if(adminWorkCount)adminWorkCount.textContent=groupWorkHistoryV48(worklogs).length;
- if(adminInventoryCount)adminInventoryCount.textContent=inventory.length;
+ if(adminInventoryCount)adminInventoryCount.textContent=perfInventoryCountV414??inventory.length;
  if(adminDeletedCount)adminDeletedCount.textContent=groupWorkHistoryV48(deletedWorklogs,'deleted').length;
  if(adminDeletedHistory)adminDeletedHistory.innerHTML='';
  const adminActive=document.getElementById('adminActiveWorkV493');if(adminActive)adminActive.innerHTML=isGoogleAdmin?renderWorkHistory(worklogs):'';
@@ -2182,18 +2177,15 @@ function render(){
  const pendingCount=document.getElementById('adminPendingCount');if(pendingCount)pendingCount.textContent=deleteRequests.filter(q=>historyStatus(q)==='PENDING').length+' รายการ';
  const reviewed=document.getElementById('adminReviewedRequests');if(reviewed)reviewed.innerHTML=isGoogleAdmin?renderReviewedDeleteRequests(deleteRequests):'';
  const historyReadStatus=document.getElementById('adminHistoryReadStatus');if(historyReadStatus)historyReadStatus.textContent=historyReadErrors.size?'ยังอ่านข้อมูลล่าสุดไม่ครบ: '+[...historyReadErrors].join(', ')+' • แสดงข้อมูลล่าสุดที่ยืนยันได้':'';
- const fermentationHistoryList=document.getElementById('fermentationHistoryList');
- if(fermentationHistoryList)fermentationHistoryList.innerHTML=renderFermentationHistory(fermentationHistoryRows);
- renderBeastDirectoryV413();
-
- plantGrid.innerHTML=plants.length?plants.map((p,i)=>`<button class="creature-card" onclick="openPlant(${i})"><div class="card-image">${img(p.Image,p["พืช/ผัก"]||p.Name||p.ID,"🌿")}</div><div class="card-body"><span class="tag">${esc(p.ID||"")}</span><h3>${esc(p["พืช/ผัก"]||p.Name||"-")}</h3><p>${esc(p.Species||p.Type||"")}</p></div></button>`).join(""):`<div class="empty">🌿<br><br>ยังไม่มีข้อมูลพืชในแท็บ PLANTS</div>`;
-
- workLogGrid.innerHTML=renderWorkHistory(worklogs);refreshWorkBulkControlsV493();
- renderInventoryViewV45();
- const fermentationGrid=document.getElementById("fermentationGrid");
- if(fermentationGrid){ fermentationGrid.innerHTML=renderFermentation(); if(!fermentationFormDirty) populateFermentationForm(); }
+ }
+ if(currentPageId==='beasts')renderBeastDirectoryV413();
+ if(currentPageId==='garden'){
+ plantGrid.innerHTML=plants.length?plants.map((p,i)=>`<button class="creature-card" onclick="openPlant(${i})"><div class="card-image">${img(p.Image,p["พืช/ผัก"]||p.Name||p.ID,"🌿")}</div><div class="card-body"><span class="tag">${esc(p.ID||"")}</span><h3>${esc(p["พืช/ผัก"]||p.Name||"-")}</h3><p>${esc(p.Species||p.Type||"")}</p></div></button>`).join(""):`<div class="empty">🌿<br><br>ยังไม่มีข้อมูลพืชในแท็บ PLANTS</div>`; }
+ if(currentPageId==='worklog'){workLogGrid.innerHTML=renderWorkHistory(worklogs);refreshWorkBulkControlsV493();}
+ if(currentPageId==='admin')refreshWorkBulkControlsV493();
+ if(currentPageId==='inventory')renderInventoryViewV45();
+ if(currentPageId==='nature'){const fermentationHistoryList=document.getElementById('fermentationHistoryList');if(fermentationHistoryList)fermentationHistoryList.innerHTML=renderFermentationHistory(fermentationHistoryRows);const fermentationGrid=document.getElementById('fermentationGrid');if(fermentationGrid){fermentationGrid.innerHTML=renderFermentation();if(!fermentationFormDirty)populateFermentationForm();}}
 }
-
 
 const FERMENTATION_STATUSES=[
  'พร้อมใช้ปรุงอาหาร',
@@ -2794,7 +2786,7 @@ function renderWorkHistory(rows, allowDelete=true){
  if(!rows.length)return `<div class="work-history-empty"><div class="history-icon">✦</div><h3>ยังไม่มีประวัติการทำงาน</h3><p>เมื่อมีการบันทึก WORK LOG รายการจะปรากฏที่นี่โดยอัตโนมัติ</p></div>`;
  const groups=groupWorkHistoryV48(rows);
  if(isGoogleAdmin&&allowDelete)pruneWorkSelectionsV493(groups);
- return `<div class="work-history"><div class="history-heading"><div><span class="eyebrow">WORK ARCHIVE</span><h3>ประวัติการทำงาน</h3></div><span class="history-count">${groups.length} บันทึก</span></div>${isGoogleAdmin&&allowDelete?renderWorkBulkToolbarV493(groups):''}<div class="history-list">${groups.map(group=>renderWorkHistoryGroupV48(group,allowDelete)).join('')}</div></div>`;
+ return `<div class="work-history"><div class="history-heading"><div><span class="eyebrow">WORK ARCHIVE</span><h3>ประวัติการทำงาน</h3></div><span class="history-count">${groups.length} บันทึก</span></div>${isGoogleAdmin&&allowDelete?renderWorkBulkToolbarV493(groups):''}<div class="history-list">${groups.slice(0,perfHistoryLimitV414).map(group=>renderWorkHistoryGroupV48(group,allowDelete)).join('')}</div>${groups.length>perfHistoryLimitV414?`<button class="zone-v46-button perf-history-more-v414" type="button" onclick="perfMoreHistoryV414()">โหลดเพิ่ม (${Math.min(perfHistoryLimitV414,groups.length)} / ${groups.length})</button>`:''}</div>`;
 }
 function renderDeletedHistory(rows){
  if(!rows.length)return `<div class="admin-empty">ยังไม่มีประวัติรายการที่ลบ</div>`;
@@ -3115,7 +3107,7 @@ async function rejectDeleteRequest(requestId){
  }
  await performHistoryAction({action:'rejectDeleteRequest',requestId,reason:reason.trim()},'ไม่อนุมัติคำขอแล้ว');
 }
-function openAdmin(){if(!dcUserV411||!isGoogleAdmin){alert('บัญชี Discord นี้ไม่มีสิทธิ์ Admin');return;}showPage('admin');render();refreshAdminHistory();refreshZoneSettingsV46();dcRefreshAdminsV411();}
+function openAdmin(){if(!dcUserV411||!isGoogleAdmin){alert('บัญชี Discord นี้ไม่มีสิทธิ์ Admin');return;}showPage('admin');}
 function logoutAdmin(){return dcLogoutV411();}
 async function deleteFermentationHistory(batchId){
  if(historyOperationBusy||!isGoogleAdmin)return;
@@ -3839,17 +3831,10 @@ function inventorySetCatalogV45(items){
  if(!Array.isArray(items)||items.some(i=>!i||typeof i.id!=='string'||!i.id||typeof i.name!=='string'||!i.name||!Number.isFinite(Number(i.quantity))))throw new Error('ข้อมูลคลังไม่ครบถ้วน กรุณารีเฟรชอีกครั้ง');
  inventoryCatalogV45=items.map(i=>({id:i.id,name:i.name,category:String(i.category||'ไม่ระบุหมวดหมู่'),quantity:Number(i.quantity),unit:String(i.unit||'')}));
  inventory=inventoryCatalogV45.map(i=>({'ID':i.id,'รายการ':i.name,'Category':i.category,'จำนวน':String(i.quantity),'หน่วย':i.unit}));
- inventoryHasSnapshotV45=true;inventoryRefreshChoicesV45();
+ inventoryHasSnapshotV45=true;perfInventoryCountV414=inventory.length;inventoryRefreshChoicesV45();
 }
 function inventoryJsonpV45(action,params={}){return dcLegacyReadV411(action,params);}
-async function inventoryReadV45(action,params={}){
- if(inventoryUseJsonpV45)return inventoryJsonpV45(action,params);
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
- try{
-  const response=await dcFetchV411(WORKLOG_API_URL+'?'+new URLSearchParams({action,...params,cb:String(Date.now())}),{cache:'no-store',signal:controller.signal});
-  if(!response.ok)throw new Error('HTTP '+response.status);return await response.json();
- }catch(err){inventoryUseJsonpV45=true;return inventoryJsonpV45(action,params);}finally{clearTimeout(timer);}
-}
+async function inventoryReadV45(action,params={}){return dcLegacyReadV411(action,params);}
 async function refreshInventoryV45(manual=false){
  if(inventoryLoadBusyV45)return false;
  inventoryLoadBusyV45=true;const epoch=inventoryEpochV45,sequence=++inventoryLoadSequenceV45;
@@ -3998,60 +3983,97 @@ function initInventoryV45(){
 }
 
 
-async function syncData(){
- if(!dcStartedV411||!dcSessionV411||syncInFlight)return;
- syncInFlight=true;
- const historyEpochAtStart=historyReadEpoch;
- try{
-   // 1) Inventory ต้องอัปเดตแยกก่อน เพื่อไม่ให้การอ่าน WORK LOG/MEMBER
-   //    ที่ช้ากว่ามาหน่วงยอดคงเหลือในคลัง
-   try{
-     await refreshInventoryV45();
-     // CSV is a read-only fallback before the V4.5 API has supplied a snapshot.
-     // Once confirmed, cached CSV must never restore a pre-transaction balance.
-     if(!inventoryHasSnapshotV45){
-       const inv=await fetchSheet("INVENTORY");
-       if(!inventoryHasSnapshotV45 && inv) inventory=inv;
-     }
-     render();
-   }catch(e){
-     console.warn("Inventory sync:",e);
-   }
-
-   // 2) ข้อมูลส่วนอื่นอ่านพร้อมกัน แต่ใช้ Promise.allSettled เพื่อให้
-   //    แท็บใดแท็บหนึ่งช้า/ล่มไม่ทำให้ Inventory หยุดอัปเดต
-   const results=await dcReadSheetsV411(["BEASTS","PLANTS","WORK LOG","MEMBER","DELETED WORK LOG","DELETED INVENTORY HISTORY","DELETE REQUESTS","FERMENTATION","FERMENTATION HISTORY","WORK LOG OPTIONS"]);
-
-   const [b,p,w,mem,del,delInv,reqs,ferm,fermHist,options]=results;
-   beastViewV413.failed=b.status!=='fulfilled';if(b.status==='fulfilled'){beasts=b.value;beastViewV413.ready=true;}
-   if(p.status==='fulfilled') plants=p.value;
-   if(historyEpochAtStart===historyReadEpoch){
-     applyHistoryRead('WORK LOG',w);applyHistoryRead('DELETED WORK LOG',del);applyHistoryRead('DELETED INVENTORY HISTORY',delInv);applyHistoryRead('DELETE REQUESTS',reqs);applyHistoryRead('FERMENTATION HISTORY',fermHist);
-   }
-   if(mem.status==='fulfilled') members=mem.value;
-   if(ferm.status==='fulfilled') fermentationRows=ferm.value||[];
-
-   if(options.status==='fulfilled'){wlCatalog=options.value;wlCatalogReady=true;}
-   if(!workLogSaveInFlight) rebuildWorkLogLookups();
-   render();
-   syncInfo.textContent="เชื่อมต่อฐานข้อมูลแล้ว • อัปเดตล่าสุด "+new Date().toLocaleTimeString("th-TH");
-
-   // 3) INVENTORY LOG เป็นข้อมูลรายละเอียดของประวัติ ไม่ควรขวางการแสดงยอดคลัง
-   try{
-     inventoryLogs=await fetchSheetOptional("INVENTORY LOG");
-     render();
-   }catch(e){
-     console.warn("Inventory history sync:",e);
-   }
- }catch(e){
-   /* Do not display stale bundled data when private reads fail. */
-   render();
-   syncInfo.textContent="ใช้ข้อมูลล่าสุดที่อ่านได้ • กำลังเชื่อมต่อฐานข้อมูล";
-   console.warn("Google Sheets sync:",e);
- }finally{
-   syncInFlight=false;
+/* V4.14: one page-aware polling loop, conditional snapshots, jitter and backoff. */
+const PERF_VERSION_V414='4.14';
+let perfSeenAtV414=Object.create(null),perfKnownV414=Object.create(null),perfTimerV414=0,perfAgainV414=false,perfFailuresV414=0,perfIoEpochV414=0,perfForegroundV414=0,perfInventoryCountV414=null,perfLastSyncV414=0,perfHistoryLimitV414=30,perfLastPageV414='',perfAdminLoadedV414=false,perfForceFreshV414=false;
+const perfWriteActionsV414=new Set(['saveWorkBatch','saveInventoryBatch','saveFermentation','saveFermentationBatch','saveAchievementRules','saveZoneSettings','watchCheckIn','watchCheckOut','watchSubmitReport','watchDeleteHistory','discordAddAdmin','discordRemoveAdmin','discordIssueInvite']);
+function perfIsWriteV414(action){return perfWriteActionsV414.has(action)||/^(?:requestDelete|approveDelete|rejectDelete|delete|cancel|restore)/i.test(action);}
+function perfForegroundStartV414(action){if(action==='performanceSync')return ()=>{};perfForegroundV414++;perfIoEpochV414++;return ()=>{perfForegroundV414=Math.max(0,perfForegroundV414-1);perfIoEpochV414++;if(perfIsWriteV414(action)){perfKnownV414=Object.create(null);perfAgainV414=true;}if(perfAgainV414&&!perfForegroundV414&&!syncInFlight)perfScheduleV414(250+Math.random()*500);};}
+function perfPageV414(){return currentPageId==='zoneUnavailableV46'?zoneCurrentRequestV46:currentPageId;}
+function perfPlanV414(page=perfPageV414()){
+ const sheets=new Set(),add=(...n)=>n.forEach(x=>sheets.add(x));let detail='';
+ // First paint and catalog refresh only need the current view. Full work history remains accessible when needed.
+ switch(page){
+  case 'home':add('BEASTS','PLANTS','INVENTORY');break;
+  case 'beasts':add('BEASTS','WORK LOG');break;
+  case 'garden':add('PLANTS');break;
+  case 'worklog':add('BEASTS','MEMBER','WORK LOG OPTIONS','WORK LOG','DELETE REQUESTS');break;
+  case 'inventory':add('WORK LOG','DELETED INVENTORY HISTORY','INVENTORY LOG');if(isGoogleAdmin)add('DELETED WORK LOG');detail='inventory';break;
+  case 'nature':add('FERMENTATION','FERMENTATION HISTORY','MEMBER');break;
+  case 'admin':if(isGoogleAdmin){add('WORK LOG','DELETE REQUESTS','DELETED WORK LOG','DELETED INVENTORY HISTORY','FERMENTATION HISTORY','INVENTORY');}break;
+  case 'achievement':detail=achMajorV4122==='bond'?'bond':'journey';break;
+  case 'watch':detail='watch';break;
  }
+ return {sheets:[...sheets],detail,offset:detail==='watch'?watchOffsetV412:0};
 }
+function perfDelayV414(page,failures=0){if(failures)return Math.min(120000,20000*Math.pow(2,Math.min(3,failures-1)))+Math.random()*6000;return (['home','ranger','healer','garden','magizoopedia'].includes(page)?40000:22000)+Math.random()*10000;}
+function perfStatusV414(text){document.getElementById('syncInfo').textContent=text;}
+function perfScheduleV414(delay){clearTimeout(perfTimerV414);if(!dcStartedV411||!dcSessionV411||document.hidden||dcReloadingV411)return;perfTimerV414=setTimeout(()=>{perfTimerV414=0;void syncData();},Math.max(0,delay));}
+function perfRequestSyncV414(){perfAgainV414=true;if(!syncInFlight&&!perfForegroundV414)perfScheduleV414(160+Math.random()*500);}
+function perfRoleChangedV414(){perfSeenAtV414=Object.create(null);perfKnownV414=Object.create(null);deletedWorklogs=[];deletedInventoryHistory=[];deleteRequests=[];perfAdminLoadedV414=false;historyReadEpoch++;for(const id of ['adminActiveWorkV493','adminDeleteRequests','adminReviewedRequests','adminDeletedHistory'])document.getElementById(id)?.replaceChildren();}
+function perfApplySheetV414(name,entry){
+ const history=Object.prototype.hasOwnProperty.call(HISTORY_SHEET_HEADERS,name);
+ if(!entry?.ok){if(history)historyReadErrors.add(name);if(name==='BEASTS')beastViewV413.failed=true;return false;}
+ if(Number.isFinite(entry.at)&&entry.at<(perfSeenAtV414[name]||0))return true;
+ if(entry.unchanged){if(Number.isFinite(entry.at))perfSeenAtV414[name]=entry.at;if(history)historyReadErrors.delete(name);if(name==='BEASTS'){beastViewV413.failed=false;beastViewV413.ready=true;}if(name==='WORK LOG'){beastViewV413.workReady=true;beastViewV413.workReadAt=Date.now();}return true;}
+ if(!Array.isArray(entry.data)||typeof entry.tag!=='string')return false;const rows=entry.data;
+ if(history){applyHistoryRead(name,{status:'fulfilled',value:rows});}
+ else switch(name){case 'BEASTS':beasts=rows;beastViewV413.ready=true;beastViewV413.failed=false;break;case 'PLANTS':plants=rows;break;case 'MEMBER':members=rows;break;case 'WORK LOG OPTIONS':wlCatalog=rows;wlCatalogReady=true;break;case 'FERMENTATION':fermentationRows=rows;break;case 'INVENTORY LOG':inventoryLogs=rows;break;case 'INVENTORY':perfInventoryCountV414=rows.length;if(!inventoryHasSnapshotV45)inventory=rows;break;}
+ perfKnownV414[name]=entry.tag;if(Number.isFinite(entry.at))perfSeenAtV414[name]=entry.at;return true;
+}
+function perfApplyInventoryV414(data){
+ if(!data?.ok||data.inventoryVersion!=='4.5'||!Array.isArray(data.recorders)||!Array.isArray(data.members)||!Array.isArray(data.history))throw new Error('ข้อมูลคลังไม่สมบูรณ์');
+ inventorySetCatalogV45(data.items);perfInventoryCountV414=inventory.length;
+ inventoryRecordersV45=data.recorders.filter(p=>p&&typeof p.name==='string'&&p.name.trim()).map(p=>({name:p.name,roles:Array.isArray(p.roles)?p.roles.map(String):[]}));inventoryMembersV45=data.members.filter(p=>p&&typeof p.name==='string'&&p.name.trim()).map(p=>({name:p.name}));inventoryHistoryV45=data.history.filter(b=>b&&b.batchId&&['withdraw','import'].includes(b.type)&&Array.isArray(b.items));
+ inventoryApiReadyV45=true;inventoryDataErrorV45='';inventoryServerBlockedV45=!!data.blockingPending;inventoryUpdatedAtV45=data.serverTime||new Date().toISOString();
+}
+function perfApplyDetailV414(type,entry){
+ if(!type)return true;
+ if(!entry?.ok){const msg=entry?.error||'ยังอ่านข้อมูลล่าสุดไม่ได้';if(type==='inventory'){inventoryDataErrorV45=msg;inventoryApiReadyV45=false;inventoryRenderControlsV45();}else if(type==='journey')achStatusV410('achStatusV410',msg,true);else if(type==='bond')achStatusV410('bondStatusV4122',msg,true);else if(type==='watch')watchMessageV412(msg,true);return false;}
+ if(Number.isFinite(entry.at)&&entry.at<(perfSeenAtV414['@'+type]||0))return true;
+ if(entry.unchanged){if(Number.isFinite(entry.at))perfSeenAtV414['@'+type]=entry.at;if(type==='inventory'){inventoryDataErrorV45='';inventoryApiReadyV45=inventoryHasSnapshotV45;inventoryRenderControlsV45();}if(type==='journey')achStatusV410('achStatusV410','ข้อมูลล่าสุด · '+new Date().toLocaleTimeString('th-TH'));if(type==='bond')achStatusV410('bondStatusV4122','ข้อมูลล่าสุด · '+new Date().toLocaleTimeString('th-TH'));return true;}
+ const d=entry.data;
+ try{
+  if(type==='inventory'){if(inventoryBusyV45||inventoryLoadBusyV45)return false;perfApplyInventoryV414(d);}
+  else if(type==='journey'){if(achReadBusyV410)return false;const data=achValidateResponseV410(d);if(!Array.isArray(data.overall)||!data.overall.every(r=>Number.isSafeInteger(r.meters)&&r.meters>=0)||!Array.isArray(data.teams)||!ACH_TEAMS_V410.every(name=>data.teams.some(t=>t.name===name&&Number.isSafeInteger(t.meters)&&t.meters>=0&&Array.isArray(t.members)&&t.members.every(r=>Number.isSafeInteger(r.meters)&&r.meters>=0))))throw new Error('ข้อมูลอันดับไม่สมบูรณ์');achDataV410=data;achRenderV410();achStatusV410('achStatusV410','อัปเดต '+new Date(data.updatedAt).toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok'}));}
+  else if(type==='bond'){if(bondBusyV4122)return false;if(d?.bondVersion!=='4.12.2'||!d.user||!Array.isArray(d.types)||d.types.length!==3||!Array.isArray(d.beasts)||!d.beasts.every(b=>Number.isSafeInteger(b.total)&&b.total>=0&&b.counts&&d.types.every(t=>Number.isSafeInteger(b.counts[t])&&b.counts[t]>=0)))throw new Error('ข้อมูลความสัมพันธ์ไม่สมบูรณ์');bondDataV4122=d;bondRenderV4122();achStatusV410('bondStatusV4122','อัปเดต '+new Date(d.updatedAt).toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok'}));}
+  else if(type==='watch'){if(watchBusyV412||watchReadBusyV412)return false;watchApplyV412(d);watchMessageV412('');}
+  if(entry.tag)perfKnownV414['@'+type]=entry.tag;if(Number.isFinite(entry.at))perfSeenAtV414['@'+type]=entry.at;return true;
+ }catch(e){if(type==='inventory'){inventoryApiReadyV45=false;inventoryDataErrorV45=String(e.message||e);}return false;}
+}
+function perfUiBusyV414(){return perfForegroundV414>0||workLogSaveInFlight||historyOperationBusy||inventoryBusyV45||zoneSaveBusyV46||watchBusyV412||achRuleBusyV410||watchAdminBusyV4122||dcAdminBusyV411||document.getElementById('uploadProcessingOverlay')?.classList.contains('open');}
+async function syncData(){
+ if(!dcStartedV411||!dcSessionV411||dcReloadingV411||document.hidden)return false;
+ if(syncInFlight){perfAgainV414=true;return false;}
+ if(perfUiBusyV414()){perfAgainV414=true;perfScheduleV414(1200+Math.random()*1200);return false;}
+ clearTimeout(perfTimerV414);syncInFlight=true;perfAgainV414=false;
+ const page=perfPageV414(),plan=perfPlanV414(page),fresh=perfForceFreshV414,epoch=perfIoEpochV414,hEpoch=historyReadEpoch,zEpoch=zoneReadEpochV46,iEpoch=inventoryEpochV45,iSeq=inventoryLoadSequenceV45;let ok=false,changed=false,adminLoad=false;perfForceFreshV414=false;
+ try{
+  const r=await dcApiV411('performanceSync',{...plan,fresh,known:perfKnownV414});
+  if(r.performanceVersion!==PERF_VERSION_V414)throw new Error('กรุณา Deploy Apps Script V4.14 ให้ตรงกับเว็บไซต์');
+  if(epoch!==perfIoEpochV414||document.hidden||dcReloadingV411){perfAgainV414=true;return false;}
+  const roleChanged=isGoogleAdmin!==r.user.isAdmin;
+  dcUserProfileV411(r.user);
+  if(zEpoch===zoneReadEpochV46&&!zoneSaveBusyV46)zoneApplySettingsV46(r.zones);
+  const samePage=perfPageV414()===page,planNow=perfPlanV414();
+  if(!samePage||planNow.detail!==plan.detail){perfAgainV414=true;return false;}
+  if(!zoneCanEnterV46(page)&&currentPageId==='zoneUnavailableV46'){perfLastSyncV414=Date.now();ok=true;return true;}
+  let all=true;const lookupNames=new Set(['BEASTS','MEMBER','WORK LOG OPTIONS']);let lookupsChanged=false;
+  for(const name of plan.sheets){if(hEpoch!==historyReadEpoch&&Object.prototype.hasOwnProperty.call(HISTORY_SHEET_HEADERS,name)){perfAgainV414=true;continue;}const entry=r.sheets?.[name],applied=perfApplySheetV414(name,entry);if(!applied)all=false;if(!entry?.unchanged){changed=true;if(lookupNames.has(name))lookupsChanged=true;}}
+  if(plan.detail==='inventory'&&(iEpoch!==inventoryEpochV45||iSeq!==inventoryLoadSequenceV45)){perfAgainV414=true;}else if(plan.detail==='watch'&&plan.offset!==watchOffsetV412){perfAgainV414=true;}else if(!perfApplyDetailV414(plan.detail,r.detail)){all=false;changed=true;}else if(plan.detail==='inventory'&&!r.detail?.unchanged)changed=true;
+  if(lookupsChanged&&!workLogSaveInFlight&&page==='worklog')rebuildWorkLogLookups();
+  // No full-page DOM rebuild for unchanged snapshots or pages hidden by navigation.
+  if(changed||roleChanged||perfLastPageV414!==page)render();perfLastPageV414=page;
+  perfLastSyncV414=Date.now();ok=all;
+  perfStatusV414((all?'เชื่อมต่อฐานข้อมูลแล้ว':'บางข้อมูลยังอัปเดตไม่ได้ · ใช้ข้อมูลล่าสุดที่ยืนยันได้')+' • '+new Date().toLocaleTimeString('th-TH'));
+  adminLoad=page==='admin'&&isGoogleAdmin&&!perfAdminLoadedV414;
+  return all;
+ }catch(e){if(!dcReloadingV411){perfStatusV414('ยังซิงก์ไม่ได้ · '+(perfLastSyncV414?'ใช้ข้อมูลล่าสุดที่อ่านได้':'กรุณาตรวจสอบการเชื่อมต่อ'));console.warn('Sync V4.14:',String(e.message||e));if(!zoneReadyV46){zoneErrorV46=String(e.message||e);zoneRenderUnavailableV46();}}return false;}
+ finally{syncInFlight=false;if(ok)perfFailuresV414=0;else if(!perfAgainV414)perfFailuresV414++;if(!document.hidden&&!dcReloadingV411){if(adminLoad){perfAdminLoadedV414=true;void perfLoadAdminV414();}perfScheduleV414(perfAgainV414?250+Math.random()*700:perfDelayV414(perfPageV414(),perfFailuresV414));}}
+}
+async function perfLoadAdminV414(){if(currentPageId!=='admin'||!isGoogleAdmin)return;await watchAdminRefreshV4122();if(currentPageId!=='admin'||!isGoogleAdmin)return;if(!achRuleDirtyV410)await achRefreshRulesV410(true);if(currentPageId==='admin'&&isGoogleAdmin)await dcRefreshAdminsV411();}
+function perfStartV414(){document.addEventListener('visibilitychange',()=>{clearTimeout(perfTimerV414);if(!document.hidden){perfAgainV414=true;perfScheduleV414(Math.random()*2200);}});window.addEventListener('online',()=>{perfFailuresV414=0;perfRequestSyncV414();});document.getElementById('perfRefreshV414')?.addEventListener('click',()=>{perfKnownV414=Object.create(null);perfForceFreshV414=true;perfFailuresV414=0;perfRequestSyncV414();});perfScheduleV414(perfLastSyncV414?perfDelayV414('home'):Math.random()*1600);}
+function perfMoreHistoryV414(){perfHistoryLimitV414+=30;render();}
 
 /* ===== ACHIEVEMENT V4.10 ===== */
 const ACH_TYPES_V410=['ให้อาหารสัตว์วิเศษ','แปรงขนสัตว์วิเศษ','เก็บผลผลิตสัตว์วิเศษ','ทำความสะอาดคอก','รดน้ำพืชผัก','เก็บเกี่ยวพืชผัก','เฝ้าคอก'];
@@ -4062,13 +4084,7 @@ const achElV410=id=>document.getElementById(id);
 const achNumberV410=n=>Number(n).toLocaleString('th-TH');
 function achStatusV410(id,message,error=false){const el=achElV410(id);if(el){el.textContent=message;el.classList.toggle('ach-error-v410',error);}}
 function achJsonpV410(action){return dcLegacyReadV411(action);}
-async function achFetchV410(action,payload=null){
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
- try{
-  const r=payload?await dcFetchV411(WORKLOG_API_URL,{method:'POST',body:new URLSearchParams({payload:JSON.stringify({action,...payload})}),signal:ctrl.signal}):await dcFetchV411(WORKLOG_API_URL+'?'+new URLSearchParams({action,cb:String(Date.now())}),{cache:'no-store',signal:ctrl.signal});
-  if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();
- }catch(err){if(payload)throw err;return await achJsonpV410(action);}finally{clearTimeout(timer);}
-}
+async function achFetchV410(action,payload=null){if(action!=='saveAchievementRules')return dcLegacyReadV411(action,payload||{});const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000);try{const r=await dcFetchV411(WORKLOG_API_URL,{method:'POST',body:new URLSearchParams({payload:JSON.stringify({action,...payload})}),signal:ctrl.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(timer);}}
 function achValidateResponseV410(data){
  if(!data||data.achievementVersion!=='4.12')throw new Error('กรุณา Deploy Apps Script V4.12 และรีเฟรชหน้าเว็บ');
  if(data.ok!==true)throw new Error(data.error||'ไม่สามารถอ่านข้อมูลได้');return data;
@@ -4153,7 +4169,7 @@ async function achSaveRulesV410(event){
 /* V4.12.2: separate relationship view and administrator's permanent report deletion. */
 let achMajorV4122='journey',bondDataV4122=null,bondBusyV4122=false,watchAdminDataV4122=null,watchAdminBusyV4122=false;
 const bondElV4122=id=>document.getElementById(id);
-function achMajorSelectV4122(mode){achMajorV4122=mode;const bond=mode==='bond';bondElV4122('achJourneyPanelV4122').hidden=bond;bondElV4122('achBondPanelV4122').hidden=!bond;bondElV4122('achJourneyTabV4122').setAttribute('aria-pressed',String(!bond));bondElV4122('achBondTabV4122').setAttribute('aria-pressed',String(bond));document.querySelector('.ach-member-total-v4121').hidden=bond;if(bond){bondRenderV4122();bondRefreshV4122();}else{achRenderV410();achRefreshV410();}}
+function achMajorSelectV4122(mode,request=true){achMajorV4122=mode;const bond=mode==='bond';bondElV4122('achJourneyPanelV4122').hidden=bond;bondElV4122('achBondPanelV4122').hidden=!bond;bondElV4122('achJourneyTabV4122').setAttribute('aria-pressed',String(!bond));bondElV4122('achBondTabV4122').setAttribute('aria-pressed',String(bond));document.querySelector('.ach-member-total-v4121').hidden=bond;if(bond){bondRenderV4122();}else{achRenderV410();}if(request)perfRequestSyncV414();}
 function bondRenderV4122(){
  const el=bondElV4122('bondCardsV4122'),data=bondDataV4122;if(!data){el.innerHTML='<div class="ach-empty-v410 bond-empty-v4122">กำลังอ่านข้อมูลการดูแลสัตว์วิเศษ</div>';return;}
  bondElV4122('bondMemberV4122').textContent=data.user.name+(data.user.team?' · '+data.user.team:'');
@@ -4170,9 +4186,9 @@ async function watchAdminDeleteV4122(id){if(!isGoogleAdmin||currentPageId!=='adm
 function initV4122(){bondElV4122('achJourneyTabV4122').addEventListener('click',()=>achMajorSelectV4122('journey'));bondElV4122('achBondTabV4122').addEventListener('click',()=>achMajorSelectV4122('bond'));bondElV4122('bondRefreshV4122').addEventListener('click',bondRefreshV4122);bondElV4122('bondSearchV4122').addEventListener('input',bondRenderV4122);bondElV4122('bondFilterV4122').addEventListener('change',bondRenderV4122);bondElV4122('watchAdminRefreshV4122').addEventListener('click',()=>watchAdminRefreshV4122());bondElV4122('watchAdminPrevV4122').addEventListener('click',()=>watchAdminRefreshV4122(Math.max(0,(watchAdminDataV4122?.historyOffset||0)-30)));bondElV4122('watchAdminNextV4122').addEventListener('click',()=>watchAdminRefreshV4122((watchAdminDataV4122?.historyOffset||0)+30));bondElV4122('watchAdminHistoryV4122').addEventListener('click',e=>{const b=e.target.closest('[data-watch-delete-v4122]');if(b)watchAdminDeleteV4122(b.dataset.watchDeleteV4122);});}
 
 function achOnPageV410(id){
- if(id==='watch'){watchRefreshV412();watchTickV412();}
- if(id==='achievement'){achMajorSelectV4122(achMajorV4122);}
- if(id==='admin'&&isGoogleAdmin){watchAdminRefreshV4122();if(!achRuleDirtyV410)achRefreshRulesV410(true);else achRuleControlsV410();dcRefreshAdminsV411();}
+ if(id==='watch')watchTickV412();
+ if(id==='achievement')achMajorSelectV4122(achMajorV4122,false);
+ if(id==='admin'&&isGoogleAdmin)achRuleControlsV410();
 }
 function initAchievementV410(){
  initV4122();
@@ -4183,7 +4199,7 @@ function initAchievementV410(){
  achElV410('achRulesRefreshV410').addEventListener('click',()=>achRefreshRulesV410(true));
  achElV410('achRulesFormV410').addEventListener('submit',achSaveRulesV410);
  achElV410('achRulesFieldsV410').addEventListener('input',()=>{achRuleDirtyV410=true;achRuleControlsV410();});
- setInterval(()=>{if(!document.hidden&&currentPageId==='achievement'){if(achMajorV4122==='bond')bondRefreshV4122();else achRefreshV410();}},15000);
+ // Achievement data is included in the page-aware sync.
 }
 
 /* ===== V4.12 Stable Watch ===== */
@@ -4205,7 +4221,7 @@ function watchApplyV412(data){
  if(data?.watchWorkflowVersion!=='4.12.1')throw new Error('กรุณา Deploy Apps Script V4.12.1 ก่อนใช้งานเฝ้าคอก');if(!Number.isFinite(data.serverNow)||!data.user||!Array.isArray(data.history))throw new Error('ข้อมูลเฝ้าคอกไม่ถูกต้อง');
  const previous=watchDataV412?.active?.id||'',next=data.active?.id||'';if(previous!==next)watchClearPhotosV412();watchDataV412=data;watchOffsetV412=data.historyOffset||0;watchClockAnchorV412=data.serverNow;watchClockPerfV412=performance.now();
  watchElV412('watchMemberV412').textContent=data.user.name;watchElV412('watchTeamV412').textContent=data.user.team||'ไม่ระบุทีม';const pending=!!data.active&&data.active.end!==null;watchElV412('watchStateLabelV412').textContent=pending?'รอส่งรายงาน':data.active?'กำลังเฝ้าคอก':'ยังไม่เริ่มต้น';watchElV412('watchStartAtV412').textContent=data.active?'เริ่มต้น '+watchFmtV412(data.active.start)+(pending?'\nสิ้นสุด '+watchFmtV412(data.active.end):''):'—';watchElV412('watchSessionV412').classList.toggle('watch-active-v412',!!data.active&&!pending);watchElV412('watchSessionV412').classList.toggle('watch-pending-v4121',pending);
- watchElV412('watchHistoryV412').innerHTML=data.history.length?data.history.map(r=>`<article class="watch-record-v412"><div class="watch-record-top-v412"><div><b>${esc(r.name)}</b><small>${esc(r.team||'ไม่ระบุทีม')}</small></div><strong>${esc(watchDurationV412(r.durationSeconds))}</strong></div><div class="watch-times-v412"><div><small>เริ่มต้น</small><span>${esc(watchFmtV412(r.start))}</span></div><div><small>สิ้นสุด</small><span>${esc(watchFmtV412(r.end))}</span></div></div>${renderWorkRecordPhotosV49(Array.isArray(r.photos)?r.photos:[])}</article>`).join(''):'<div class="ach-empty-v410">ยังไม่มีประวัติการเฝ้าคอก</div>';
+ const historyKey=JSON.stringify(data.history);if(watchElV412('watchHistoryV412').dataset.perfKey!==historyKey){watchElV412('watchHistoryV412').dataset.perfKey=historyKey;watchElV412('watchHistoryV412').innerHTML=data.history.length?data.history.map(r=>`<article class="watch-record-v412"><div class="watch-record-top-v412"><div><b>${esc(r.name)}</b><small>${esc(r.team||'ไม่ระบุทีม')}</small></div><strong>${esc(watchDurationV412(r.durationSeconds))}</strong></div><div class="watch-times-v412"><div><small>เริ่มต้น</small><span>${esc(watchFmtV412(r.start))}</span></div><div><small>สิ้นสุด</small><span>${esc(watchFmtV412(r.end))}</span></div></div>${renderWorkRecordPhotosV49(Array.isArray(r.photos)?r.photos:[])}</article>`).join(''):'<div class="ach-empty-v410">ยังไม่มีประวัติการเฝ้าคอก</div>';}
  watchElV412('watchPageCountV412').textContent=data.historyCount?`${watchOffsetV412+1}–${Math.min(watchOffsetV412+30,data.historyCount)} / ${data.historyCount}`:'0';watchTickV412();watchControlsV412();
 }
 async function watchRefreshV412(offset=watchOffsetV412,silent=false){if(watchBusyV412||watchReadBusyV412||currentPageId!=='watch'||!zoneCanEnterV46('watch'))return;watchReadBusyV412=true;watchControlsV412();if(!silent&&!watchDataV412)watchMessageV412('กำลังโหลดข้อมูล…');try{const data=await dcApiV411('watchState',{offset});if(currentPageId==='watch'){watchApplyV412(data);if(!silent)watchMessageV412('');}}catch(e){if(currentPageId==='watch')watchMessageV412(String(e.message||e),true);}finally{watchReadBusyV412=false;watchControlsV412();}}
@@ -4222,7 +4238,7 @@ async function watchActionV412(action){
   if(submit){watchClearPhotosV412();achDataV410=null;}watchMessageV412(start?'เริ่มต้นเฝ้าคอกแล้ว':stop?(result.requested.reported?'ส่งรายงานแล้ว':'หยุดเวลาแล้ว สามารถแนบรูปและส่งรายงานได้'):'ส่งรายงานสำเร็จ');
  }catch(e){watchMessageV412(String(e.message||e)+' · กรุณารีเฟรชเพื่อตรวจสอบสถานะก่อนลองอีกครั้ง',true);}finally{watchBusyV412=false;watchStopPreviewV412=null;if(submit)hideUploadProcessing();watchTickV412();watchControlsV412();}
 }
-function initWatchV412(){watchElV412('watchStartV412').addEventListener('click',()=>watchActionV412('watchCheckIn'));watchElV412('watchStopV412').addEventListener('click',()=>watchActionV412('watchCheckOut'));watchElV412('watchCheckoutV412').addEventListener('submit',e=>{e.preventDefault();watchActionV412('watchSubmitReport');});watchElV412('watchPhotoV412').addEventListener('change',watchPrepareV412);watchElV412('watchRefreshV412').addEventListener('click',()=>watchRefreshV412());watchElV412('watchPrevV412').addEventListener('click',()=>watchRefreshV412(Math.max(0,watchOffsetV412-30)));watchElV412('watchNextV412').addEventListener('click',()=>watchRefreshV412(watchOffsetV412+30));setInterval(()=>{if(!document.hidden&&currentPageId==='watch')watchTickV412();},250);setInterval(()=>{if(!document.hidden&&currentPageId==='watch')watchRefreshV412(watchOffsetV412,true);},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentPageId==='watch')watchRefreshV412();});watchControlsV412();}
+function initWatchV412(){watchElV412('watchStartV412').addEventListener('click',()=>watchActionV412('watchCheckIn'));watchElV412('watchStopV412').addEventListener('click',()=>watchActionV412('watchCheckOut'));watchElV412('watchCheckoutV412').addEventListener('submit',e=>{e.preventDefault();watchActionV412('watchSubmitReport');});watchElV412('watchPhotoV412').addEventListener('change',watchPrepareV412);watchElV412('watchRefreshV412').addEventListener('click',()=>watchRefreshV412());watchElV412('watchPrevV412').addEventListener('click',()=>watchRefreshV412(Math.max(0,watchOffsetV412-30)));watchElV412('watchNextV412').addEventListener('click',()=>watchRefreshV412(watchOffsetV412+30));setInterval(()=>{if(!document.hidden&&currentPageId==='watch')watchTickV412();},250);watchControlsV412();}
 
 // Main application is initialized only by dcOpenAppV411 after Discord verification.
 
@@ -4547,7 +4563,7 @@ function dcClearStoredV411(){try{localStorage.removeItem(DC_SESSION_KEY_V411);se
 function dcForceLoginV411(message){if(dcReloadingV411)return;dcReloadingV411=true;dcClearStoredV411();dcShowGateV411(message,true);try{sessionStorage.setItem(DC_NOTICE_KEY_V411,message);}catch(e){}if(dcStartedV411)location.reload();else{dcReloadingV411=false;dcResetGateV411();}}
 function dcUserProfileV411(user){
  if(!user||typeof user.name!=='string'||!user.name||typeof user.discordId!=='string'||!/^\d{15,20}$/.test(user.discordId)||typeof user.isAdmin!=='boolean')throw new Error('ข้อมูลบัญชี Discord ไม่ถูกต้อง');
- const roleChanged=isGoogleAdmin!==user.isAdmin;dcUserV411=user;isGoogleAdmin=user.isAdmin;if(dcStartedV411)initRecorderSearch();
+ const roleChanged=isGoogleAdmin!==user.isAdmin,identityChanged=!dcUserV411||dcUserV411.name!==user.name||dcUserV411.team!==user.team;dcUserV411=user;isGoogleAdmin=user.isAdmin;if(dcStartedV411&&(identityChanged||roleChanged))initRecorderSearch();if(roleChanged&&dcStartedV411)perfRoleChangedV414();
  const profile=dcElV411('dcProfileV411');profile.hidden=false;dcElV411('dcProfileNameV411').textContent=user.name;dcElV411('dcProfileRoleV411').textContent=user.isAdmin?'ADMIN':'MEMBER';
  const adminNav=document.querySelector('.nav-group-v494:last-child');if(adminNav)adminNav.hidden=!user.isAdmin;
  if(roleChanged&&dcStartedV411){if(!user.isAdmin){watchAdminDataV4122=null;bondElV4122('watchAdminPanelV4122').hidden=true;bondElV4122('watchAdminHistoryV4122').replaceChildren();adminSelectedWorkV493.clear();achRulesStateV410=null;achRuleDirtyV410=false;dcElV411('dcAdminPanelV411').hidden=true;dcElV411('dcIssuedCodeV411').value='';dcElV411('dcIssuedBoxV411').hidden=true;if(currentPageId==='admin')showPage('home',{force:true});}zoneEnforceAccessV46();render();}
@@ -4555,8 +4571,8 @@ function dcUserProfileV411(user){
 function dcCheckAuthResponseV411(data){if(data?.authVersion==='4.11'&&['AUTH_REQUIRED','AUTH_REVOKED'].includes(data.code)){dcForceLoginV411(data.error||'สิทธิ์เข้าสู่ระบบถูกยกเลิก');throw new Error(data.error||'กรุณาเข้าสู่ระบบ Discord');}if(data?.authVersion==='4.11'&&data.code==='ADMIN_REQUIRED'&&dcStartedV411)void dcRefreshProfileV411();}
 async function dcApiV411(action,payload={},authenticated=true){
  if(authenticated&&!dcSessionV411)throw new Error('กรุณาเข้าสู่ระบบ Discord');
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000);
- try{const r=await dcNativeFetchV411(WORKLOG_API_URL,{method:'POST',body:new URLSearchParams({payload:JSON.stringify({action,...payload,...(authenticated?{session:dcSessionV411}:{})})}),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();if(authenticated)dcCheckAuthResponseV411(data);if(data?.authVersion!=='4.11')throw new Error('กรุณา Deploy Apps Script V4.11 ก่อนเปิดใช้งาน');if(!data.ok)throw new Error(data.error||'ระบบปฏิเสธคำขอ');return data;}finally{clearTimeout(timer);}
+ const done=authenticated?perfForegroundStartV414(action):()=>{},ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),action==='watchSubmitReport'?90000:30000);
+ try{const r=await dcNativeFetchV411(WORKLOG_API_URL,{method:'POST',body:new URLSearchParams({payload:JSON.stringify({action,...payload,...(authenticated?{session:dcSessionV411}:{})})}),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();if(authenticated)dcCheckAuthResponseV411(data);if(data?.authVersion!=='4.11')throw new Error('กรุณา Deploy Apps Script V4.11 ก่อนเปิดใช้งาน');if(!data.ok)throw new Error(data.error||'ระบบปฏิเสธคำขอ');return data;}finally{clearTimeout(timer);done();}
 }
 // All legacy read/write calls use the same authenticated API. Do not put session tokens in GET, local draft or receipt state.
 async function dcFetchV411(input,init={}){
@@ -4565,9 +4581,9 @@ async function dcFetchV411(input,init={}){
  let payload;if((init.method||'GET').toUpperCase()==='POST'){const form=init.body;if(!(form instanceof URLSearchParams))throw new Error('รูปแบบคำขอไม่ถูกต้อง');payload=JSON.parse(form.get('payload'));}else{payload=Object.fromEntries(url.searchParams);}
  delete payload.password;delete payload.callback;delete payload.cb;payload.session=dcSessionV411;
  const opts={...init,method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',body:new URLSearchParams({payload:JSON.stringify(payload)}),cache:'no-store'};
- const r=await dcNativeFetchV411(WORKLOG_API_URL,opts);if(r.ok){let data;try{data=await r.clone().json();}catch(e){}if(data)dcCheckAuthResponseV411(data);}return r;
+ const done=perfForegroundStartV414(payload.action);try{const r=await dcNativeFetchV411(WORKLOG_API_URL,opts);if(!r.ok)return r;const data=await r.json();dcCheckAuthResponseV411(data);return {ok:r.ok,status:r.status,json:async()=>data};}finally{done();}
 }
-async function dcLegacyReadV411(action,params={}){const r=await dcFetchV411(WORKLOG_API_URL+'?'+new URLSearchParams({action,...params}),{});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();}
+async function dcLegacyReadV411(action,params={}){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000);try{const r=await dcFetchV411(WORKLOG_API_URL+'?'+new URLSearchParams({action,...params}),{signal:ctrl.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(timer);}}
 async function dcReadSheetsV411(names){try{const data=await dcApiV411('discordReadSheets',{sheets:names});return names.map(name=>data.sheets?.[name]?.ok?{status:'fulfilled',value:data.sheets[name].rows}:{status:'rejected',reason:new Error(data.sheets?.[name]?.error||'อ่านข้อมูลไม่สำเร็จ')});}catch(e){return names.map(()=>({status:'rejected',reason:e}));}}
 function dcApplyLoginV411(data){
  if(!dcValidTokenV411(data.session))throw new Error('เซสชันไม่ถูกต้อง');
@@ -4578,7 +4594,7 @@ function dcApplyLoginV411(data){
 function dcOpenAppV411(){document.body.classList.remove('dc-locked-v411');dcElV411('dcGateV411').hidden=true;dcResetGateV411();if(dcStartedV411){render();return;}dcStartedV411=true;
  // Never replay a different member's pending operation from browser storage.
  ZONE_PENDING_KEY_V46+='.'+dcUserV411.discordId;WORK_GROUP_CONFIRM_KEY_V49+='.'+dcUserV411.discordId;INVENTORY_PENDING_KEY_V45+='.'+dcUserV411.discordId;
- initAchievementV410();initWatchV412();initGroupHistoryV49();initZoneAccessV46();initInventoryV45();render();initWorkLogForm();bindWorkLogDirtyTracking();initPageZoom();showPage('home',{replaceHistory:true});initPageHistory();syncData();setInterval(syncData,SYNC_MS);setInterval(()=>{if(!document.hidden)dcRefreshProfileV411();},15000);
+ initAchievementV410();initWatchV412();initGroupHistoryV49();initZoneAccessV46();initInventoryV45();render();initWorkLogForm();bindWorkLogDirtyTracking();initPageZoom();showPage('home',{replaceHistory:true});initPageHistory();perfStartV414();
 }
 async function dcRefreshProfileV411(){if(!dcSessionV411||dcCheckingV411||dcReloadingV411)return;dcCheckingV411=true;try{const r=await dcApiV411('discordStatus');dcUserProfileV411(r.user);}catch(e){/* Network failure is not revocation. All operations still require live server authorization. */}finally{dcCheckingV411=false;}}
 async function dcStartLoginV411(){if(dcBusyV411)return;dcSetBusyV411(true);dcStatusV411('กำลังเชื่อมต่อ Discord…');try{
@@ -4601,7 +4617,7 @@ async function dcInitialV411(){
    const data=await dcApiV411('discordFinish',{code,state,verifier:pending.verifier},false);if(data.registrationRequired)dcRegistrationFormV411(data,pending.verifier);else dcApplyLoginV411(data);return;
   }
   const notice=sessionStorage.getItem(DC_NOTICE_KEY_V411);sessionStorage.removeItem(DC_NOTICE_KEY_V411);const token=localStorage.getItem(DC_SESSION_KEY_V411);
-  if(dcValidTokenV411(token)){dcSessionV411=token;const r=await dcApiV411('discordStatus');dcUserProfileV411(r.user);dcOpenAppV411();}else dcStatusV411(notice||'เข้าสู่ระบบด้วยบัญชี Discord ของคุณ',!!notice);
+  if(dcValidTokenV411(token)){dcSessionV411=token;await new Promise(resolve=>setTimeout(resolve,Math.random()*1800));const r=await dcApiV411('performanceSync',{...perfPlanV414('home'),known:{}});if(r.performanceVersion!==PERF_VERSION_V414)throw new Error('กรุณา Deploy Apps Script V4.14 ก่อนเปิดใช้งาน');dcUserProfileV411(r.user);zoneApplySettingsV46(r.zones);let ready=true;for(const name of perfPlanV414('home').sheets){if(!perfApplySheetV414(name,r.sheets?.[name]))ready=false;}if(ready){perfLastSyncV414=Date.now();perfLastPageV414='home';perfStatusV414('เชื่อมต่อฐานข้อมูลแล้ว • '+new Date().toLocaleTimeString('th-TH'));}dcOpenAppV411();}else dcStatusV411(notice||'เข้าสู่ระบบด้วยบัญชี Discord ของคุณ',!!notice);
  }catch(e){dcStatusV411(String(e.message||e),true);if(dcSessionV411){dcElV411('dcRetryV411').hidden=false;dcElV411('dcLoginButtonV411').hidden=true;}}finally{dcSetBusyV411(false);}}
 async function dcLogoutV411(){if(dcBusyV411||!dcSessionV411)return;if(!confirm('ต้องการออกจากระบบ Discord ของเว็บไซต์ใช่หรือไม่?'))return;dcSetBusyV411(true);try{await dcApiV411('discordLogout');dcClearStoredV411();location.reload();}catch(e){alert('ยังยืนยันการออกจากระบบไม่ได้ กรุณาลองใหม่: '+e.message);}finally{dcSetBusyV411(false);}}
 function dcAdminStatusV411(message,error=false){const el=dcElV411('dcAdminStatusV411');el.textContent=message;el.classList.toggle('dc-error-v411',error);}
@@ -4614,7 +4630,7 @@ async function dcRemoveAdminV411(discordId){if(!confirm('ถอนสิทธ�
 async function dcIssueInviteV411(event){event.preventDefault();const name=dcElV411('dcInviteMemberV411').value;if(!name)return;if(!confirm('สร้างรหัสสมัครสำหรับ '+name+'? รหัสเดิมของสมาชิกคนนี้จะใช้ไม่ได้'))return;await dcAdminTaskV411(async()=>{const r=await dcApiV411('discordIssueInvite',{name});dcElV411('dcIssuedCodeV411').value=r.invite;dcElV411('dcIssuedBoxV411').hidden=false;dcAdminStatusV411('ส่งรหัสนี้ให้ '+r.name+' เป็นการส่วนตัว');});}
 function dcInitUIV411(){
  dcElV411('dcLoginButtonV411').addEventListener('click',dcStartLoginV411);dcElV411('dcRetryV411').addEventListener('click',dcInitialV411);dcElV411('dcRegisterFormV411').addEventListener('submit',dcRegisterV411);dcElV411('dcRegisterCancelV411').addEventListener('click',()=>{dcResetGateV411();dcStatusV411('เข้าสู่ระบบใหม่เพื่อสมัครสมาชิก');});dcElV411('dcLogoutV411').addEventListener('click',dcLogoutV411);dcElV411('dcAdminRefreshV411').addEventListener('click',dcRefreshAdminsV411);dcElV411('dcAdminAddFormV411').addEventListener('submit',dcAddAdminV411);dcElV411('dcInviteFormV411').addEventListener('submit',dcIssueInviteV411);dcElV411('dcCopyInviteV411').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(dcElV411('dcIssuedCodeV411').value);dcAdminStatusV411('คัดลอกรหัสแล้ว');}catch(e){dcElV411('dcIssuedCodeV411').select();dcAdminStatusV411('กรุณาคัดลอกรหัสจากช่องข้อความ');}});
- window.addEventListener('storage',e=>{if(e.key===DC_SESSION_KEY_V411&&e.newValue!==dcSessionV411){dcShowGateV411('บัญชีในเบราว์เซอร์นี้เปลี่ยนแปลง');location.reload();}});window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dcStartedV411)dcRefreshProfileV411();});
+ window.addEventListener('storage',e=>{if(e.key===DC_SESSION_KEY_V411&&e.newValue!==dcSessionV411){dcShowGateV411('บัญชีในเบราว์เซอร์นี้เปลี่ยนแปลง');location.reload();}});window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
  void dcInitialV411();
 }
 
