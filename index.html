@@ -1563,36 +1563,22 @@ html.zoomed-v415{overflow-x:auto!important}html.zoomed-v415 body{overflow-x:visi
 
 </style>
 <style>
-/* V4.20.7 - visible presence, shared across all authenticated pages */
-#onlineMembersV427{margin:22px 0 16px;position:relative;border:1px solid #9b7848;border-left:3px solid #78cf95;border-radius:10px;overflow:hidden;background:linear-gradient(104deg,#253b2d 0%,#29251a 44%,#21160e 100%);box-shadow:0 6px 24px #0005,inset 0 1px 0 #e3c58a1c;color:#f2e6cb;min-width:0}
-.online-head-v427{display:flex;align-items:center;gap:20px;padding:14px 20px;min-width:0}
-.online-identity-v427{display:flex;align-items:center;gap:13px;min-width:0;flex:0 0 auto}
-.online-beacon-v427{display:flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;border:1px solid #83dba47d;border-radius:50%;background:#173727;box-shadow:0 0 18px #68c88526}
-.online-beacon-v427 span{width:12px;height:12px;background:#92f1ad;border-radius:50%;box-shadow:0 0 13px #8cf3a9,0 0 0 5px #80de9b24}
-.online-heading-v427{display:block;margin:0;color:#b5eac6;font-size:12px;line-height:1.3;font-weight:700;letter-spacing:2px;white-space:nowrap}
-.online-countline-v427{display:flex;align-items:baseline;gap:8px;margin-top:2px;line-height:1.05}
-#onlineCountV427{font-size:35px;line-height:1;font-weight:650;font-variant-numeric:tabular-nums;color:#ecf9e9;letter-spacing:-1px}
-.online-countline-v427 small{font-size:12px;color:#c2dbc4;white-space:nowrap}
-.online-preview-v427{display:flex;gap:7px;min-width:0;flex:1;align-items:center;overflow:hidden}
-.online-chip-v427{max-width:205px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#e3dcc4;border:1px solid #b3a17d45;border-radius:20px;padding:6px 11px;background:#16150f60}
-.online-chip-v427::before{content:'';display:inline-block;width:6px;height:6px;margin-right:7px;vertical-align:1px;background:#81d79c;border-radius:50%}
-.online-more-v427{color:#c8b897;font-size:11px;white-space:nowrap}
-.online-actions-v427{display:grid;gap:6px;justify-items:end;flex:none}
-#onlineToggleV427{display:flex;align-items:center;gap:8px;background:#533c24;border:1px solid #b19462;border-radius:6px;padding:9px 13px;color:#f5ddb5;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
-#onlineToggleV427:hover:not(:disabled){background:#6b4d2d}#onlineToggleV427:focus-visible{outline:2px solid #f5d8a3;outline-offset:2px}#onlineToggleV427:disabled{opacity:.55;cursor:default}
-#onlineToggleV427[aria-expanded=true] .online-arrow-v427{transform:rotate(180deg)}
-#onlineStatusV427{color:#c8b995;font-size:10px;line-height:1.35;text-align:right}
-#onlineMembersV427[data-state=unknown]{border-left-color:#b6a282;background:linear-gradient(104deg,#352b1d,#21160e)}
-#onlineMembersV427[data-state=unknown] .online-beacon-v427{background:#31291f;border-color:#a88b60}#onlineMembersV427[data-state=unknown] .online-beacon-v427 span{background:#c4b18c;box-shadow:none}#onlineMembersV427[data-state=unknown] .online-heading-v427{color:#e4cba1}
-.online-list-v427{padding:14px 20px 17px;border-top:1px solid #94734455;background:#19150e66}
-.online-list-title-v427{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:11px;color:#e7d2aa;font-size:12px}.online-list-title-v427 small{color:#b9ae94;font-size:10px;text-align:right}
-#onlineRosterV427{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;max-height:280px;overflow:auto;margin:0;padding:0;list-style:none}
-#onlineRosterV427 li{display:flex;align-items:center;gap:9px;padding:9px 10px;background:#342a1b;border:1px solid #92744745;border-radius:6px;min-width:0}
-.online-person-dot-v427{flex:none;width:8px;height:8px;border-radius:50%;background:#8ee4a5;box-shadow:0 0 7px #79d39555}
-.online-person-v427{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:2px}.online-person-v427 b{font-size:12px;color:#eee4cc;font-weight:500}.online-person-v427 small{font-size:10px;color:#bcb19a}
-#onlineEmptyV427{color:#c8b995;font-size:12px;margin:0}
-@media(max-width:860px){.online-preview-v427{display:none}.online-head-v427{justify-content:space-between;gap:10px}}
-@media(max-width:480px){#onlineMembersV427{margin:12px 0 10px}.online-head-v427{padding:10px 11px;gap:8px}.online-identity-v427{gap:9px}.online-beacon-v427{width:33px;height:33px}.online-beacon-v427 span{width:9px;height:9px}.online-heading-v427{font-size:10px;letter-spacing:1px}#onlineCountV427{font-size:28px}.online-countline-v427 small{font-size:10px}#onlineToggleV427{padding:7px 9px;font-size:11px}#onlineStatusV427{font-size:9px;max-width:115px}.online-list-v427{padding:10px 11px}.online-list-title-v427{align-items:flex-start;gap:8px;font-size:11px}#onlineRosterV427{grid-template-columns:minmax(0,1fr);max-height:235px}}
+/* V4.20.8 - compact side presence. Does not participate in main layout. */
+#onlineMembersV427{position:fixed;left:12px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:6;color:#f2e6cb;max-width:calc(100vw - 24px);font-family:Prompt,sans-serif}
+#onlineMembersV427[hidden],#onlineListV427[hidden],#onlineEmptyV427[hidden],.online-arrow-v427[hidden]{display:none!important}
+#onlineToggleV427{font:inherit;display:flex;align-items:center;gap:9px;min-height:49px;max-width:100%;padding:7px 11px;border:1px solid #78966a;border-radius:11px;background:linear-gradient(115deg,#263b2b,#1f2117 70%,#2b1d13);box-shadow:0 4px 18px #0008,inset 0 1px 0 #a2d8a21a;color:#eaf7e8;text-align:left;cursor:pointer;line-height:1.15}
+#onlineToggleV427:not(:disabled):hover{border-color:#a7e4aa;background:linear-gradient(115deg,#334d37,#2c2c1d)}#onlineToggleV427:focus-visible{outline:2px solid #c7edbc;outline-offset:3px}#onlineToggleV427:disabled{opacity:1;cursor:default}
+.online-beacon-v427{display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;background:#173727;border:1px solid #83dba47d}.online-beacon-v427 span{width:9px;height:9px;border-radius:50%;background:#92f1ad;box-shadow:0 0 11px #8cf3a9,0 0 0 3px #80de9b24}
+.online-text-v428{display:grid;gap:3px;min-width:0}.online-heading-v427{font-size:10px;letter-spacing:1px;color:#b5eac6;white-space:nowrap;font-weight:650}.online-countline-v427{display:flex;gap:5px;align-items:baseline;line-height:1}
+#onlineCountV427{font-size:24px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;color:#eaf8e6}.online-countline-v427 small{font-size:10px;color:#bed6be;white-space:nowrap}
+.online-arrow-v427{font-size:14px;margin-left:1px;color:#b9d8b6;flex:none}#onlineToggleV427[aria-expanded=true] .online-arrow-v427{transform:rotate(180deg)}
+#onlineMembersV427[data-state=unknown] #onlineToggleV427{background:linear-gradient(115deg,#352b1d,#21160e);border-color:#a48c60}#onlineMembersV427[data-state=unknown] .online-beacon-v427{background:#31291f;border-color:#a88b60}#onlineMembersV427[data-state=unknown] .online-beacon-v427 span{background:#c4b18c;box-shadow:none}#onlineMembersV427[data-state=unknown] .online-heading-v427{color:#e4cba1}
+.online-list-v427{position:absolute;bottom:calc(100% + 9px);left:0;width:min(300px,calc(100vw - 24px));max-height:min(340px,46vh);display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid #9b7848;border-radius:11px;background:linear-gradient(155deg,#30271b,#1e160f);box-shadow:0 8px 28px #000b;overflow:auto}
+.online-list-title-v427{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#e7d2aa;font-size:12px}.online-list-title-v427 strong{font-size:13px}#onlineCloseV428{font:inherit;font-size:20px;line-height:1;background:#463421;border:1px solid #927447;border-radius:6px;color:#efdfbf;width:30px;height:30px;cursor:pointer;flex:none;padding:0}#onlineStatusV427{color:#c8b995;font-size:10px;line-height:1.35}
+#onlineRosterV427{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;max-height:240px;overflow:auto;margin:0;padding:0;list-style:none}#onlineRosterV427 li{display:flex;align-items:center;gap:9px;padding:8px 9px;background:#342a1b;border:1px solid #92744745;border-radius:6px;min-width:0}.online-person-dot-v427{flex:none;width:8px;height:8px;border-radius:50%;background:#8ee4a5;box-shadow:0 0 7px #79d39555}.online-person-v427{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:2px}.online-person-v427 b{font-size:12px;color:#eee4cc;font-weight:500}.online-person-v427 small{font-size:10px;color:#bcb19a}#onlineEmptyV427{color:#c8b995;font-size:12px;margin:0}
+@media(max-width:700px){#onlineMembersV427{left:10px;bottom:calc(80px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 20px)}#onlineToggleV427{min-height:44px;padding:6px 9px;gap:7px}.online-heading-v427{font-size:9px;letter-spacing:.7px}#onlineCountV427{font-size:21px}.online-list-v427{width:min(290px,calc(100vw - 20px));max-height: min(310px,43vh)}.online-beacon-v427{width:22px;height:22px}}
+/* Existing blocking dialogs should take precedence over the floating control. */
+body.dc-locked-v411 #onlineMembersV427,body:has(dialog[open],.modal.open,#uploadProcessingOverlay.open) #onlineMembersV427{display:none!important}
 @media print{#onlineMembersV427{display:none!important}}
 </style>
 </head>
@@ -1677,15 +1663,12 @@ html.zoomed-v415{overflow-x:auto!important}html.zoomed-v415 body{overflow-x:visi
 
 <div id="zoneFade" aria-hidden="true"><span class="fade-star star-1">✦</span><span class="fade-star star-2">✦</span><span class="fade-star star-3">✧</span><span class="fade-star star-4">✦</span><span class="fade-star star-5">✧</span><span class="fade-star star-6">✦</span><span class="fade-star star-7">✦</span><span class="fade-star star-8">✧</span><span class="fade-star star-9">✦</span><span class="fade-star star-10">✧</span><span class="fade-star star-11">✦</span><span class="fade-star star-12">✧</span></div>
 
+<aside id="onlineMembersV427" aria-label="สมาชิกออนไลน์" data-state="unknown" hidden>
+ <button type="button" id="onlineToggleV427" disabled><span class="online-beacon-v427" aria-hidden="true"><span></span></span><span class="online-text-v428"><span class="online-heading-v427">ONLINE MEMBERS</span><span class="online-countline-v427"><strong id="onlineCountV427" role="status" aria-live="polite">—</strong><small>คนออนไลน์</small></span></span><span class="online-arrow-v427" id="onlineArrowV428" aria-hidden="true" hidden>⌃</span></button>
+ <div class="online-list-v427" id="onlineListV427" hidden><div class="online-list-title-v427"><strong>สมาชิกที่กำลังใช้งาน</strong><button type="button" id="onlineCloseV428" aria-label="ปิดรายชื่อ">×</button></div><small id="onlineStatusV427">กำลังตรวจสอบ…</small><ul id="onlineRosterV427"></ul><p id="onlineEmptyV427" hidden>ยังไม่มีสมาชิกที่ตรวจพบออนไลน์</p></div>
+</aside>
 <main>
-<section id="onlineMembersV427" aria-label="สมาชิกที่กำลังออนไลน์" data-state="unknown" hidden>
- <div class="online-head-v427">
-  <div class="online-identity-v427"><div class="online-beacon-v427" aria-hidden="true"><span></span></div><div><h2 class="online-heading-v427">ONLINE MEMBERS</h2><div class="online-countline-v427"><strong id="onlineCountV427" role="status" aria-live="polite">—</strong><small>คนออนไลน์</small></div></div></div>
-  <div id="onlinePreviewV427" class="online-preview-v427" aria-hidden="true"></div>
-  <div class="online-actions-v427"><button type="button" id="onlineToggleV427" aria-controls="onlineListV427" aria-expanded="false" disabled>ดูรายชื่อ <span class="online-arrow-v427" aria-hidden="true">⌄</span></button><small id="onlineStatusV427">กำลังตรวจสอบ…</small></div>
- </div>
- <div class="online-list-v427" id="onlineListV427" hidden><div class="online-list-title-v427"><strong>สมาชิกที่กำลังใช้งาน</strong><small>ตรวจจากการเชื่อมต่อเว็บไซต์ภายใน 2 นาที</small></div><ul id="onlineRosterV427"></ul><p id="onlineEmptyV427" hidden>ยังไม่มีสมาชิกที่ตรวจพบออนไลน์</p></div>
-</section>
+
 
 <section id="zoneUnavailableV46" class="page active" aria-labelledby="zoneUnavailableTitleV46">
   <div class="zone-unavailable-card-v46">
@@ -4552,11 +4535,11 @@ async function syncData(){
  const page=perfPageV414(),plan=perfPlanV414(page),fresh=perfForceFreshV414,epoch=perfIoEpochV414,hEpoch=historyReadEpoch,zEpoch=zoneReadEpochV46,iEpoch=inventoryEpochV45,iSeq=inventoryLoadSequenceV45;let ok=false,changed=false,adminLoad='',busyRetry=false;perfForceFreshV414=false;const controller=new AbortController();perfActiveReadV423={controller,key:perfPlanKeyV423(page,plan)};const readStarted=performance.now();
  try{
   const r=await dcApiV411('performanceSync',{...plan,fresh,known:perfKnownV414},true,controller.signal);fastQueueSupportedV423=r.fastQueueVersion==='4.20.3';console.debug('MBA_SYNC_V423',JSON.stringify({page,detail:plan.detail,roundTripMs:Math.round(performance.now()-readStarted),serverReadMs:r.serverReadMs??null,cacheHits:r.cacheHits??null,cacheMisses:r.cacheMisses??null}));
-  if(r.performanceVersion!==PERF_VERSION_V414)throw new Error('กรุณา Deploy Apps Script V4.20.7 ให้ตรงกับเว็บไซต์');
+  if(r.performanceVersion!==PERF_VERSION_V414)throw new Error('กรุณา Deploy Apps Script V4.20.8 ให้ตรงกับเว็บไซต์');
   if(epoch!==perfIoEpochV414||document.hidden||dcReloadingV411){perfAgainV414=true;return false;}
   busyRetry=[...Object.values(r.sheets||{}),r.detail].some(x=>x&&!x.ok&&['SYNC_BUSY','INVENTORY_BUSY'].includes(x.code));
   const roleChanged=dcUserV411?.adminRole!==r.user.adminRole;
-  dcUserProfileV411(r.user);
+  dcUserProfileV411(r.user);presenceReceiveV427(r.presence);
   applyRankedMemberCountV416(r);
   if(zEpoch===zoneReadEpochV46&&!zoneSaveBusyV46)zoneApplySettingsV46(r.zones);
   const samePage=perfPageV414()===page,planNow=perfPlanV414();
@@ -5085,50 +5068,62 @@ function dcResetGateV411(){dcRegistrationV411=null;dcElV411('dcRegisterFormV411'
 function dcClearStoredV411(){try{localStorage.removeItem(DC_SESSION_KEY_V411);sessionStorage.removeItem(DC_OAUTH_KEY_V411);}catch(e){}dcSessionV411='';presenceClearV427();}
 function dcForceLoginV411(message){if(dcReloadingV411)return;dcReloadingV411=true;dcClearStoredV411();dcShowGateV411(message,true);try{sessionStorage.setItem(DC_NOTICE_KEY_V411,message);}catch(e){}if(dcStartedV411)location.reload();else{dcReloadingV411=false;dcResetGateV411();}}
 function dcUserProfileV411(user){
- if(!user||typeof user.name!=='string'||!user.name||typeof user.discordId!=='string'||!/^\d{15,20}$/.test(user.discordId)||!['MEMBER','ADMIN','SUPER_ADMIN'].includes(user.adminRole)||user.isAdmin!==(user.adminRole!=='MEMBER'))throw new Error('กรุณา Deploy Apps Script V4.20.7 ให้ตรงกับเว็บไซต์');
- const roleChanged=dcUserV411?.adminRole!==user.adminRole,identityChanged=!dcUserV411||dcUserV411.name!==user.name||dcUserV411.team!==user.team;dcUserV411=user;isGoogleAdmin=user.isAdmin;stockReportAccessRenderV419();if(dcStartedV411&&(identityChanged||roleChanged))initRecorderSearch();if(roleChanged&&dcStartedV411)perfRoleChangedV414();
+ if(!user||typeof user.name!=='string'||!user.name||typeof user.discordId!=='string'||!/^\d{15,20}$/.test(user.discordId)||!['MEMBER','ADMIN','SUPER_ADMIN'].includes(user.adminRole)||user.isAdmin!==(user.adminRole!=='MEMBER'))throw new Error('กรุณา Deploy Apps Script V4.20.8 ให้ตรงกับเว็บไซต์');
+ const roleChanged=dcUserV411?.adminRole!==user.adminRole,identityChanged=!dcUserV411||dcUserV411.name!==user.name||dcUserV411.team!==user.team;dcUserV411=user;isGoogleAdmin=user.isAdmin;presenceProfileV428();stockReportAccessRenderV419();if(dcStartedV411&&(identityChanged||roleChanged))initRecorderSearch();if(roleChanged&&dcStartedV411)perfRoleChangedV414();
  const profile=dcElV411('dcProfileV411');profile.hidden=false;dcElV411('dcProfileNameV411').textContent=user.name;dcElV411('dcProfileRoleV411').textContent=adminRoleLabelV424(user.adminRole);
  const adminNav=document.querySelector('.nav-group-v494:last-child');if(adminNav)adminNav.hidden=!user.isAdmin;
  if(roleChanged){adminCategoryRenderV419();if(!isSuperAdminV424()){achRulesStateV410=null;achRuleDirtyV410=false;bondRulesStateV417=null;bondRuleDirtyV417=false;document.getElementById('achRulesFieldsV410').replaceChildren();document.getElementById('bondRulesFieldsV417').replaceChildren();dcElV411('dcNewAdminIdV411').value='';dcElV411('dcNewAdminRoleV424').value='ADMIN';dcElV411('dcAdminListV411').replaceChildren();}if(!user.isAdmin){statClearV426();reportAdminDataV419=null;reportAdminDirtyV419=false;extElV419('stockReportPeopleV419').replaceChildren();}dcElV411('dcIssuedCodeV411').value='';dcElV411('dcIssuedBoxV411').hidden=true;}
  if(roleChanged&&dcStartedV411){if(!user.isAdmin){watchAdminDataV4122=null;bondElV4122('watchAdminPanelV4122').hidden=true;bondElV4122('watchAdminHistoryV4122').replaceChildren();adminSelectedWorkV493.clear();achRulesStateV410=null;achRuleDirtyV410=false;bondRulesStateV417=null;bondRuleDirtyV417=false;document.getElementById('bondRulesFieldsV417').replaceChildren();bondRuleControlsV417();dcElV411('dcAdminPanelV411').hidden=true;dcElV411('dcIssuedCodeV411').value='';dcElV411('dcIssuedBoxV411').hidden=true;if(currentPageId==='admin')showPage('home',{force:true});}zoneEnforceAccessV46();render();}
 }
-function dcCheckAuthResponseV411(data){if(data?.authVersion==='4.11'&&['AUTH_REQUIRED','AUTH_REVOKED'].includes(data.code)){dcForceLoginV411(data.error||'สิทธิ์เข้าสู่ระบบถูกยกเลิก');throw new Error(data.error||'กรุณาเข้าสู่ระบบ Discord');}if(data?.authVersion==='4.11'&&['ADMIN_REQUIRED','SUPER_ADMIN_REQUIRED'].includes(data.code)&&dcStartedV411)void dcRefreshProfileV411();}
-/* V4.20.7: presence rides on existing performanceSync; no separate polling API. */
+function dcCheckAuthResponseV411(data){if(data?.authVersion==='4.11'&&['AUTH_REQUIRED','AUTH_REVOKED'].includes(data.code)){dcForceLoginV411(data.error||'สิทธิ์เข้าสู่ระบบถูกยกเลิก');throw new Error(data.error||'กรุณาเข้าสู่ระบบ Discord');}if(data?.authVersion==='4.11'&&['ADMIN_REQUIRED','SUPER_ADMIN_REQUIRED'].includes(data.code)&&dcStartedV411){presenceClearV427();void dcRefreshProfileV411();}}
+/* V4.20.8: existing sync, server-authorized roster, compact floating indicator. */
 let presenceSnapshotV427=null,presenceTimerV427=0,presenceSignatureV427='';
 function presenceElementV427(id){return document.getElementById(id);}
-function presenceClearV427(){presenceSnapshotV427=null;presenceRenderV427();presenceElementV427('onlineMembersV427').hidden=true;}
+function presenceAdminV428(){return dcUserV411?.isAdmin===true&&['ADMIN','SUPER_ADMIN'].includes(dcUserV411.adminRole);}
+function presenceCloseV428(){const b=presenceElementV427('onlineToggleV427');presenceElementV427('onlineListV427').hidden=true;if(b.hasAttribute('aria-expanded'))b.setAttribute('aria-expanded','false');}
+function presenceClearV427(){presenceSnapshotV427=null;presenceCloseV428();presenceRenderV427();presenceElementV427('onlineMembersV427').hidden=true;}
+function presenceProfileV428(){
+ // A profile downgrade immediately discards roster data, including hidden DOM, not just the button.
+ if(!presenceAdminV428()&&presenceSnapshotV427?.canViewRoster){presenceSnapshotV427={...presenceSnapshotV427,canViewRoster:false,members:[]};presenceCloseV428();}
+ presenceRenderV427();
+}
 function presenceReceiveV427(data){
- if(data?.ok===true&&data.version==='4.20.7'&&data.ttlSeconds===120&&Array.isArray(data.members)&&data.count===data.members.length&&data.members.every(m=>typeof m.name==='string'&&typeof m.team==='string'&&Number.isFinite(m.remainingMs)&&m.remainingMs>0&&m.remainingMs<=120000)){
-  const at=performance.now();presenceSnapshotV427={at,members:data.members.map(m=>({name:m.name,team:m.team,expires:at+m.remainingMs})),wall:Date.now()};
+ if(data?.ok===true&&data.version==='4.20.8'&&data.ttlSeconds===120&&Number.isSafeInteger(data.count)&&data.count>=0&&typeof data.canViewRoster==='boolean'){
+  const at=performance.now(),canViewRoster=presenceAdminV428()&&data.canViewRoster===true&&Array.isArray(data.members)&&data.count===data.members.length&&data.members.every(m=>typeof m.name==='string'&&typeof m.team==='string'&&Number.isFinite(m.remainingMs)&&m.remainingMs>0&&m.remainingMs<=120000);
+  presenceSnapshotV427={at,count:data.count,canViewRoster,members:canViewRoster?data.members.map(m=>({name:m.name,team:m.team,expires:at+m.remainingMs})):[],wall:Date.now()};
  }else presenceSnapshotV427=null;
  presenceRenderV427();
 }
 function presenceRenderV427(){
- const panel=presenceElementV427('onlineMembersV427'),count=presenceElementV427('onlineCountV427'),status=presenceElementV427('onlineStatusV427'),toggle=presenceElementV427('onlineToggleV427'),list=presenceElementV427('onlineListV427');
+ const panel=presenceElementV427('onlineMembersV427'),count=presenceElementV427('onlineCountV427'),status=presenceElementV427('onlineStatusV427'),toggle=presenceElementV427('onlineToggleV427'),roster=presenceElementV427('onlineRosterV427');
  if(!panel)return;clearTimeout(presenceTimerV427);presenceTimerV427=0;
- const auth=!!dcSessionV411&&!dcReloadingV411;panel.hidden=!auth;if(!auth)return;
- const now=performance.now(),s=presenceSnapshotV427,live=!!s&&navigator.onLine!==false&&now-s.at<120000,members=live?s.members.filter(m=>m.expires>now):[];
- panel.dataset.state=live?'live':'unknown';const text=live?String(members.length):'—';if(count.textContent!==text)count.textContent=text;
- toggle.disabled=!live;if(!live){toggle.setAttribute('aria-expanded','false');list.hidden=true;}
- status.textContent=live?'อัปเดต '+new Date(s.wall).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):'รออัปเดตสถานะ';
- const signature=JSON.stringify([live,members.map(m=>[m.name,m.team])]);
- if(signature!==presenceSignatureV427){presenceSignatureV427=signature;const roster=presenceElementV427('onlineRosterV427'),preview=presenceElementV427('onlinePreviewV427');roster.replaceChildren();preview.replaceChildren();
-  for(const m of members){const li=document.createElement('li'),dot=document.createElement('span'),body=document.createElement('span'),name=document.createElement('b');dot.className='online-person-dot-v427';dot.setAttribute('aria-hidden','true');body.className='online-person-v427';name.textContent=m.name;body.append(name);if(m.team){const team=document.createElement('small');team.textContent=m.team;body.append(team);}li.append(dot,body);roster.append(li);}
-  for(const m of members.slice(0,3)){const chip=document.createElement('span');chip.className='online-chip-v427';chip.textContent=m.name;preview.append(chip);}if(members.length>3){const extra=document.createElement('span');extra.className='online-more-v427';extra.textContent='+'+(members.length-3)+' คน';preview.append(extra);}presenceElementV427('onlineEmptyV427').hidden=!live||members.length>0;
- }
- // Expire locally without an extra server call. A new sync can renew another member's presence.
+ const auth=!!dcSessionV411&&!!dcUserV411&&!dcReloadingV411,now=performance.now(),s=presenceSnapshotV427,live=auth&&!!s&&navigator.onLine!==false&&now-s.at<120000,canView=live&&presenceAdminV428()&&s.canViewRoster===true,members=canView?s.members.filter(m=>m.expires>now):[];
+ panel.hidden=!auth;panel.dataset.state=live?'live':'unknown';const text=live?String(canView?members.length:s.count):'—';if(count.textContent!==text)count.textContent=text;
+ toggle.disabled=!canView;presenceElementV427('onlineArrowV428').hidden=!canView;
+ if(!canView){presenceCloseV428();toggle.removeAttribute('aria-controls');toggle.removeAttribute('aria-expanded');}else{toggle.setAttribute('aria-controls','onlineListV427');toggle.setAttribute('aria-expanded',String(!presenceElementV427('onlineListV427').hidden));}
+ toggle.title=live?(canView?'ดูรายชื่อสมาชิกออนไลน์':'สมาชิกออนไลน์ '+text+' คน'):'รออัปเดตสถานะ';
+ status.textContent=live?'อัปเดต '+new Date(s.wall).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' · จากการเชื่อมต่อเว็บ':'รออัปเดตสถานะ';
+ const signature=JSON.stringify([canView,members.map(m=>[m.name,m.team])]);
+ if(signature!==presenceSignatureV427){presenceSignatureV427=signature;roster.replaceChildren();for(const m of members){const li=document.createElement('li'),dot=document.createElement('span'),body=document.createElement('span'),name=document.createElement('b');dot.className='online-person-dot-v427';dot.setAttribute('aria-hidden','true');body.className='online-person-v427';name.textContent=m.name;body.append(name);if(m.team){const team=document.createElement('small');team.textContent=m.team;body.append(team);}li.append(dot,body);roster.append(li);}}
+ presenceElementV427('onlineEmptyV427').hidden=!canView||members.length>0;
+ // Count-only viewers receive a single approximate count, refreshed on the existing sync.
+ // Administrators can also expire individual entries locally; no extra request.
  if(live&&!document.hidden){let next=120000-(now-s.at);for(const m of members)next=Math.min(next,m.expires-now);presenceTimerV427=setTimeout(presenceRenderV427,Math.max(50,next+10));}
 }
 function presenceInitV427(){
- presenceElementV427('onlineToggleV427').addEventListener('click',()=>{const b=presenceElementV427('onlineToggleV427'),list=presenceElementV427('onlineListV427');if(b.disabled)return;list.hidden=!list.hidden;b.setAttribute('aria-expanded',String(!list.hidden));});
+ const panel=presenceElementV427('onlineMembersV427'),b=presenceElementV427('onlineToggleV427'),list=presenceElementV427('onlineListV427');
+ b.addEventListener('click',()=>{if(b.disabled||!presenceAdminV428())return;list.hidden=!list.hidden;b.setAttribute('aria-expanded',String(!list.hidden));});
+ presenceElementV427('onlineCloseV428').addEventListener('click',()=>{presenceCloseV428();if(!b.disabled)b.focus();});
+ document.addEventListener('pointerdown',e=>{if(!list.hidden&&!panel.contains(e.target))presenceCloseV428();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){presenceCloseV428();if(!b.disabled)b.focus();}});
  document.addEventListener('visibilitychange',presenceRenderV427);window.addEventListener('offline',presenceRenderV427);window.addEventListener('online',presenceRenderV427);presenceRenderV427();
 }
 
 async function dcApiV411(action,payload={},authenticated=true,externalSignal=null){
- const presenceSession=dcSessionV411;if(action==='performanceSync')payload={...payload,presenceVisibleV427:!document.hidden};
+ if(action==='performanceSync')payload={...payload,presenceVisibleV427:!document.hidden};
  if(authenticated&&!dcSessionV411)throw new Error('กรุณาเข้าสู่ระบบ Discord');
  const done=authenticated?perfForegroundStartV414(action):()=>{},ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),action==='watchSubmitReport'?90000:30000);const cancel=()=>ctrl.abort();if(externalSignal?.aborted)cancel();else externalSignal?.addEventListener('abort',cancel,{once:true});
- try{const r=await dcNativeFetchV411(WORKLOG_API_URL,{method:'POST',body:new URLSearchParams({payload:JSON.stringify({action,...payload,...(authenticated?{session:dcSessionV411}:{})})}),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();if(authenticated)dcCheckAuthResponseV411(data);if(data?.authVersion!=='4.11')throw new Error('กรุณา Deploy Apps Script V4.11 ก่อนเปิดใช้งาน');if(!data.ok)throw new Error(data.error||'ระบบปฏิเสธคำขอ');if(authenticated)fastQueueAfterCommitV423(action,data);if(action==='performanceSync'&&authenticated&&presenceSession===dcSessionV411&&!document.hidden&&!ctrl.signal.aborted&&data.performanceVersion===PERF_VERSION_V414)presenceReceiveV427(data.presence);return data;}finally{clearTimeout(timer);externalSignal?.removeEventListener('abort',cancel);done();}
+ try{const r=await dcNativeFetchV411(WORKLOG_API_URL,{method:'POST',body:new URLSearchParams({payload:JSON.stringify({action,...payload,...(authenticated?{session:dcSessionV411}:{})})}),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();if(authenticated)dcCheckAuthResponseV411(data);if(data?.authVersion!=='4.11')throw new Error('กรุณา Deploy Apps Script V4.11 ก่อนเปิดใช้งาน');if(!data.ok)throw new Error(data.error||'ระบบปฏิเสธคำขอ');if(authenticated)fastQueueAfterCommitV423(action,data);return data;}finally{clearTimeout(timer);externalSignal?.removeEventListener('abort',cancel);done();}
 }
 // All legacy read/write calls use the same authenticated API. Do not put session tokens in GET, local draft or receipt state.
 async function dcFetchV411(input,init={}){
@@ -5173,7 +5168,7 @@ async function dcInitialV411(){
    const data=await dcApiV411('discordFinish',{code,state,verifier:pending.verifier},false);if(data.registrationRequired)dcRegistrationFormV411(data,pending.verifier);else dcApplyLoginV411(data);return;
   }
   const notice=sessionStorage.getItem(DC_NOTICE_KEY_V411);sessionStorage.removeItem(DC_NOTICE_KEY_V411);const token=localStorage.getItem(DC_SESSION_KEY_V411);
-  if(dcValidTokenV411(token)){dcSessionV411=token;const hint=history.state?.appPage;const bootPage=typeof hint==='string'&&Object.prototype.hasOwnProperty.call(ZONE_PAGE_MAP_V46,hint)&&document.getElementById(hint)?.classList.contains('page')?hint:'home';const bootPlan=perfPlanV414(bootPage);if(bootPage==='achievement'&&history.state?.appMajor==='bond')bootPlan.detail='bond';bootPlan.offset=0;const r=await dcApiV411('performanceSync',{...bootPlan,known:{}});if(r.performanceVersion!==PERF_VERSION_V414)throw new Error('กรุณา Deploy Apps Script V4.20.5 ก่อนเปิดใช้งาน');fastQueueSupportedV423=r.fastQueueVersion==='4.20.3';dcUserProfileV411(r.user);applyRankedMemberCountV416(r);zoneApplySettingsV46(r.zones);let ready=true;for(const name of bootPlan.sheets){if(!perfApplySheetV414(name,r.sheets?.[name]))ready=false;}if(ready){perfLastSyncV414=Date.now();perfLastPageV414=bootPage;perfStatusV414(perfPlanV414(bootPage).detail?'กำลังโหลดข้อมูลของหน้านี้…':'เชื่อมต่อฐานข้อมูลแล้ว • '+new Date().toLocaleTimeString('th-TH'));}dcOpenAppV411();const actual=perfPlanV414();if(ready&&perfPageV414()===bootPage&&actual.detail===bootPlan.detail&&actual.offset===bootPlan.offset&&actual.sheets.every(n=>perfKnownV414[n])&&(!actual.detail||perfApplyDetailV414(actual.detail,r.detail))){render();perfLastSyncV414=Date.now();perfLastPageV414=bootPage;perfAgainV414=false;perfStatusV414('เชื่อมต่อฐานข้อมูลแล้ว • '+new Date().toLocaleTimeString('th-TH'));perfScheduleV414(perfDelayV414(bootPage));}}else dcStatusV411(notice||'เข้าสู่ระบบด้วยบัญชี Discord ของคุณ',!!notice);
+  if(dcValidTokenV411(token)){dcSessionV411=token;const hint=history.state?.appPage;const bootPage=typeof hint==='string'&&Object.prototype.hasOwnProperty.call(ZONE_PAGE_MAP_V46,hint)&&document.getElementById(hint)?.classList.contains('page')?hint:'home';const bootPlan=perfPlanV414(bootPage);if(bootPage==='achievement'&&history.state?.appMajor==='bond')bootPlan.detail='bond';bootPlan.offset=0;const r=await dcApiV411('performanceSync',{...bootPlan,known:{}});if(r.performanceVersion!==PERF_VERSION_V414)throw new Error('กรุณา Deploy Apps Script V4.20.5 ก่อนเปิดใช้งาน');fastQueueSupportedV423=r.fastQueueVersion==='4.20.3';dcUserProfileV411(r.user);presenceReceiveV427(r.presence);applyRankedMemberCountV416(r);zoneApplySettingsV46(r.zones);let ready=true;for(const name of bootPlan.sheets){if(!perfApplySheetV414(name,r.sheets?.[name]))ready=false;}if(ready){perfLastSyncV414=Date.now();perfLastPageV414=bootPage;perfStatusV414(perfPlanV414(bootPage).detail?'กำลังโหลดข้อมูลของหน้านี้…':'เชื่อมต่อฐานข้อมูลแล้ว • '+new Date().toLocaleTimeString('th-TH'));}dcOpenAppV411();const actual=perfPlanV414();if(ready&&perfPageV414()===bootPage&&actual.detail===bootPlan.detail&&actual.offset===bootPlan.offset&&actual.sheets.every(n=>perfKnownV414[n])&&(!actual.detail||perfApplyDetailV414(actual.detail,r.detail))){render();perfLastSyncV414=Date.now();perfLastPageV414=bootPage;perfAgainV414=false;perfStatusV414('เชื่อมต่อฐานข้อมูลแล้ว • '+new Date().toLocaleTimeString('th-TH'));perfScheduleV414(perfDelayV414(bootPage));}}else dcStatusV411(notice||'เข้าสู่ระบบด้วยบัญชี Discord ของคุณ',!!notice);
  }catch(e){dcStatusV411(String(e.message||e),true);if(dcSessionV411){dcElV411('dcRetryV411').hidden=false;dcElV411('dcLoginButtonV411').hidden=true;}}finally{dcSetBusyV411(false);}}
 async function dcLogoutV411(){if(dcBusyV411||!dcSessionV411)return;if(!confirm('ต้องการออกจากระบบ Discord ของเว็บไซต์ใช่หรือไม่?'))return;dcSetBusyV411(true);try{await dcApiV411('discordLogout');dcClearStoredV411();location.reload();}catch(e){alert('ยังยืนยันการออกจากระบบไม่ได้ กรุณาลองใหม่: '+e.message);}finally{dcSetBusyV411(false);}}
 function dcAdminStatusV411(message,error=false){const el=dcElV411('dcAdminStatusV411');el.textContent=message;el.classList.toggle('dc-error-v411',error);}
