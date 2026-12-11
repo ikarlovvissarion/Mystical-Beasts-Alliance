@@ -1622,24 +1622,17 @@ body.dc-locked-v411 #onlineMembersV427,body:has(dialog[open],.modal.open,#upload
 #achievement .journey-axis-v4211 span{position:absolute;white-space:nowrap;transform:translateX(-50%);font-variant-numeric:tabular-nums}
 #achievement .journey-axis-v4211 span:first-child{transform:none}
 #achievement .journey-axis-v4211 span:last-child{transform:translateX(-100%)}
-.bond-heart-meter-v4211{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:0;max-width:100%;color:#efafae;line-height:1.35;vertical-align:middle}
-.bond-heart-icons-v4211{display:inline-flex;flex-wrap:nowrap;gap:3px;max-width:100%;font-size:clamp(16px,1.8vw,24px);font-family:Arial,sans-serif;line-height:1.12}
-.bond-heart-cell-v4211{color:#9d7b7066;display:inline-block;position:relative;flex:none}
-.bond-heart-cell-v4211::before{content:'♥︎';position:absolute;inset:0;color:#e68e96;clip-path:inset(0 calc(100% - var(--heart-fill)) 0 0)}
-.bond-heart-count-v4212{font-size:clamp(15px,1.5vw,20px);font-weight:700;color:inherit;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bond-heart-value-v4211{font-size:11px;overflow-wrap:anywhere;text-align:right;color:inherit}
-.bond-heart-value-v4211 b{font:inherit;font-weight:700;font-size:15px!important;color:inherit!important}
+/* V4.20.13: one heart glyph and the exact accumulated value at every score. */
+.bond-heart-meter-v4211{display:inline-flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:5px;min-width:0;max-width:100%;color:#efafae;line-height:1.35;vertical-align:middle;font-variant-numeric:tabular-nums;font-weight:700;font-size:clamp(16px,1.7vw,22px)}
+.bond-heart-icon-v4213{flex:none;color:#e68e96;font-family:Arial,sans-serif;line-height:1}
+.bond-heart-count-v4213{min-width:0;overflow-wrap:anywhere;color:inherit}
+.bond-heart-value-v4211{font-size:15px;color:inherit}
 .bond-affinity-v417{flex-wrap:wrap;justify-content:space-between}
 .bond-heart-legend-v4211{margin:0 0 12px;line-height:1.5}
-#notebook .journal-bond-pct-v417 .bond-heart-meter-v4211{display:flex;align-items:flex-start;margin-top:4px;color:#8b3d50}
-#notebook .bond-heart-icons-v4211{font-size:18px;gap:2px}
-#notebook .bond-heart-cell-v4211{color:#a9837955}
-#notebook .bond-heart-cell-v4211::before{color:#b44760}
-#notebook .bond-heart-value-v4211{text-align:left}
-#notebook .journal-bond-v415 .bond-heart-value-v4211 b{display:inline;font-size:15px!important}
-.stat-beast-v426 .bond-heart-meter-v4211{display:flex;align-items:flex-end}
-.stat-beast-v426 .bond-heart-icons-v4211{font-size:17px;gap:1px}
-@media(max-width:700px){#achievement .journey-axis-v4211 span{font-size:8px}.bond-heart-icons-v4211{font-size:20px}.stat-beast-v426 .bond-heart-icons-v4211{font-size:13px;gap:0px}}
+#notebook .journal-bond-pct-v417 .bond-heart-meter-v4211{display:inline-flex;align-items:center;justify-content:flex-start;color:#8b3d50;font-size:15px}
+#notebook .bond-heart-icon-v4213{color:#b44760}
+.stat-beast-v426 .bond-heart-meter-v4211{display:inline-flex;align-items:center;font-size:17px}
+@media(max-width:700px){#achievement .journey-axis-v4211 span{font-size:8px}.stat-beast-v426 .bond-heart-meter-v4211{font-size:15px}}
 @media(max-width:460px){#achievement .journey-axis-v4211 span:nth-child(2):not(:last-child),#achievement .journey-axis-v4211 span:nth-child(4):not(:last-child){display:none}#achievement .journey-axis-v4211 span:nth-child(2):nth-last-child(2){display:inline}}
 </style>
 </head>
@@ -5281,14 +5274,13 @@ async function dcRemoveAdminV411(discordId){if(!isSuperAdminV424()||discordId===
 async function dcIssueInviteV411(event){event.preventDefault();const name=dcElV411('dcInviteMemberV411').value;if(!name)return;if(!confirm('สร้างรหัสสมัครสำหรับ '+name+'? รหัสเดิมของสมาชิกคนนี้จะใช้ไม่ได้'))return;await dcAdminTaskV411(async()=>{const r=await dcApiV411('discordIssueInvite',{name});if(!isGoogleAdmin)return;dcElV411('dcIssuedCodeV411').value=r.invite;dcElV411('dcIssuedBoxV411').hidden=false;dcAdminStatusV411('ส่งรหัสนี้ให้ '+r.name+' เป็นการส่วนตัว');});}
 
 // V4.16: atomic reversal controls and saved per-beast relationship percentages.
-// V4.20.12 display unit only: 1 heart = 100 stored basis points (1 old percentage point).
+// V4.20.13 single-heart display; unit unchanged: 1 heart = 100 stored basis points (1 old percentage point).
 const BOND_HEART_BP_V4211=100;
 function bondHeartTextV4211(value){return Number.isSafeInteger(value)&&value>=0?(value/BOND_HEART_BP_V4211).toLocaleString('th-TH',{maximumFractionDigits:2}):'—';}
 function bondHeartMeterV4211(value){
- const valid=Number.isSafeInteger(value)&&value>=0,hearts=valid?value/BOND_HEART_BP_V4211:0,label=bondHeartTextV4211(value);
- if(!valid)return `<span class="bond-heart-value-v4211">—</span>`;
- const icons=hearts>10?`<span class="bond-heart-count-v4212">♥︎ × ${esc(label)}</span>`:Array.from({length:10},(_,i)=>`<span class="bond-heart-cell-v4211" style="--heart-fill:${100*Math.max(0,Math.min(BOND_HEART_BP_V4211,(valid?value:0)-i*BOND_HEART_BP_V4211))/BOND_HEART_BP_V4211}%">♥︎</span>`).join('');
- return `<span class="bond-heart-meter-v4211" role="img" aria-label="${esc(label)} หัวใจ"><span class="bond-heart-icons-v4211" aria-hidden="true">${icons}</span>${hearts>10?'':`<span class="bond-heart-value-v4211" aria-hidden="true"><b>${esc(label)}</b> หัวใจ</span>`}</span>`;
+ if(!Number.isSafeInteger(value)||value<0)return `<span class="bond-heart-value-v4211">—</span>`;
+ const label=bondHeartTextV4211(value);
+ return `<span class="bond-heart-meter-v4211" role="img" aria-label="${esc(label)} หัวใจ"><span class="bond-heart-icon-v4213" aria-hidden="true">♥︎</span><span class="bond-heart-count-v4213" aria-hidden="true">${esc(label)}</span></span>`;
 }
 let bondRulesStateV417=null,bondRuleBusyV417=false,bondRuleDirtyV417=false;
 function bondRuleControlsV417(){const ready=isSuperAdminV424()&&!!bondRulesStateV417&&!bondRuleBusyV417;document.getElementById('bondRulesSaveV417').disabled=!ready||!bondRuleDirtyV417;document.getElementById('bondRulesRefreshV417').disabled=bondRuleBusyV417;document.querySelectorAll('#bondRulesFieldsV417 input').forEach(e=>e.disabled=!ready);}
