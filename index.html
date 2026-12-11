@@ -1635,6 +1635,31 @@ body.dc-locked-v411 #onlineMembersV427,body:has(dialog[open],.modal.open,#upload
 @media(max-width:700px){#achievement .journey-axis-v4211 span{font-size:8px}.stat-beast-v426 .bond-heart-meter-v4211{font-size:15px}}
 @media(max-width:460px){#achievement .journey-axis-v4211 span:nth-child(2):not(:last-child),#achievement .journey-axis-v4211 span:nth-child(4):not(:last-child){display:none}#achievement .journey-axis-v4211 span:nth-child(2):nth-last-child(2){display:inline}}
 </style>
+
+<style id="floating-journal-v4214">
+/* Dedicated corner slot in the sticky header: the artwork floats, but never covers another control. */
+.topbar{grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-template-areas:"brand nav online profile journal"}
+#journalQuickV4214{grid-area:journal;justify-self:end;align-self:center;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:82px;min-height:68px;flex:none;padding:1px 3px 2px;color:#f3d39b;font-family:Prompt,sans-serif;font-size:10px;font-weight:600;line-height:1.3;border-radius:9px;isolation:isolate;touch-action:manipulation;transition:background .18s,color .18s}
+#journalQuickV4214::before{content:'';position:absolute;z-index:-1;left:3px;right:3px;top:0;bottom:12px;background:radial-gradient(ellipse,#eac08030,transparent 72%);opacity:.75;transition:opacity .18s;pointer-events:none}
+#journalQuickV4214 svg{display:block;width:61px;height:58px;flex:none;overflow:visible;filter:drop-shadow(0 5px 4px #0009);animation:journalFloatV4214 3.6s ease-in-out infinite;transform-origin:50% 50%}
+#journalQuickV4214 .journal-quick-label-v4214{white-space:nowrap;text-shadow:0 1px 3px #000;letter-spacing:0;position:relative}
+#journalQuickV4214:hover,#journalQuickV4214:focus-visible,#journalQuickV4214[aria-current=page]{color:#ffefc7;background:#78562d33}
+#journalQuickV4214:hover::before,#journalQuickV4214:focus-visible::before,#journalQuickV4214[aria-current=page]::before{opacity:1}
+#journalQuickV4214:hover svg,#journalQuickV4214:focus-visible svg{animation-play-state:paused;filter:drop-shadow(0 2px 7px #e9b76080)}
+#journalQuickV4214:focus-visible{outline:2px solid #e9c484;outline-offset:2px}
+#journalQuickV4214:active svg{transform:translateY(1px) scale(.96);animation:none}
+#journalQuickV4214[aria-current=page] .journal-quick-label-v4214::after{content:'';position:absolute;bottom:-4px;left:22%;right:22%;height:2px;border-radius:2px;background:#e7bc76}
+@keyframes journalFloatV4214{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+body:has(#livingBorderV495[data-paused=true]) #journalQuickV4214 svg{animation:none}
+@media(prefers-reduced-motion:reduce){#journalQuickV4214 svg{animation:none}#journalQuickV4214::before{transition:none}}
+@media(max-width:1240px){.topbar{grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"brand online profile journal" "nav nav nav nav"}#journalQuickV4214{width:72px;min-height:60px}#journalQuickV4214 svg{width:54px;height:50px}}
+@media(max-width:700px){.topbar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand online journal" "nav nav nav" "profile profile profile"}#journalQuickV4214{width:56px;min-height:51px;padding:1px 0 2px;font-size:9px}#journalQuickV4214 svg{width:45px;height:43px}}
+@media(max-width:390px){.topbar{column-gap:5px;padding-inline:8px}.topbar>.brand{gap:5px;padding:0}.topbar>.brand .seal{width:30px;height:30px;flex:0 0 30px;font-size:15px}.topbar .brand-top-v497{font-size:10px}.topbar .brand-main-v497{font-size:19px}.topbar .brand-sub-v497{font-size:10px}.topbar .brand-th-v497{font-size:9px}#journalQuickV4214{width:47px;font-size:8px}#journalQuickV4214 svg{width:41px;height:41px}#onlineToggleV427{padding-inline:5px;gap:4px}.online-heading-v427{font-size:8.5px;letter-spacing:.1px}}
+/* Blocking dialogs take priority. Preserve the reserved header space. */
+body.dc-locked-v411 #journalQuickV4214,.topbar:has(#dcProfileV411[hidden]) #journalQuickV4214{visibility:hidden;pointer-events:none}
+body:has(dialog[open],.modal.open,.gate-overlay.show,#uploadProcessingOverlay.open,#zoneFade.active) #journalQuickV4214{visibility:hidden;pointer-events:none}
+@media print{#journalQuickV4214{display:none!important}}
+</style>
 </head>
 <body class="dc-locked-v411">
 <section id="dcGateV411" class="dc-gate-v411" role="main" aria-labelledby="dcGateTitleV411">
@@ -1693,6 +1718,35 @@ body.dc-locked-v411 #onlineMembersV427,body:has(dialog[open],.modal.open,#upload
  <div class="online-list-v427" id="onlineListV427" hidden><div class="online-list-title-v427"><strong>สมาชิกที่กำลังใช้งาน</strong><button type="button" id="onlineCloseV428" aria-label="ปิดรายชื่อ">×</button></div><small id="onlineStatusV427">กำลังตรวจสอบ…</small><ul id="onlineRosterV427"></ul><p id="onlineEmptyV427" hidden>ยังไม่มีสมาชิกที่ตรวจพบออนไลน์</p></div>
 </aside>
 <div id="dcProfileV411" class="dc-profile-v411" hidden><button id="journalOpenV415" class="journal-open-v415" type="button" onclick="showPage('notebook')" title="บันทึกนักสัตว์วิเศษ"><strong id="dcProfileNameV411"></strong><small id="dcProfileRoleV411"></small><span class="journal-book-mark-v415" aria-hidden="true">&#x25C8;</span></button><button id="dcLogoutV411" type="button">ออกจากระบบ</button></div>
+<button id="journalQuickV4214" type="button" aria-label="เปิดบันทึกนักสัตว์วิเศษ" title="เปิดบันทึกนักสัตว์วิเศษ" aria-controls="notebook" onclick="showPage('notebook')">
+ <svg viewBox="0 0 96 92" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+   <linearGradient id="jqLeather4214" x1="20" y1="12" x2="82" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#98623b"/><stop offset=".35" stop-color="#59351f"/><stop offset=".8" stop-color="#3a2117"/><stop offset="1" stop-color="#25130c"/></linearGradient>
+   <linearGradient id="jqSpine4214" x1="10" y1="0" x2="30" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#2c160e"/><stop offset=".45" stop-color="#79492c"/><stop offset=".76" stop-color="#57311e"/><stop offset="1" stop-color="#29160e"/></linearGradient>
+   <linearGradient id="jqGold4214" x1="20" y1="12" x2="80" y2="77" gradientUnits="userSpaceOnUse"><stop stop-color="#f9e2a3"/><stop offset=".36" stop-color="#bb8742"/><stop offset=".62" stop-color="#f0cc80"/><stop offset="1" stop-color="#9b6730"/></linearGradient>
+   <linearGradient id="jqPaper4214" x1="0" y1="72" x2="0" y2="87" gradientUnits="userSpaceOnUse"><stop stop-color="#fff0c8"/><stop offset=".5" stop-color="#dac092"/><stop offset="1" stop-color="#ae8c5a"/></linearGradient>
+  </defs>
+  <ellipse cx="48" cy="86" rx="30" ry="3.6" fill="#0b0704" opacity=".55"/>
+  <g transform="rotate(-11 48 47)">
+   <path d="M20 13 74 9Q80 9 81 15L84 74Q84 80 78 82L25 88Q13 89 12 78L10 25Q10 16 20 13Z" fill="#26170f" stroke="#a77740" stroke-width="1.2"/>
+   <path d="m24 73 54-6 1 12-54 6q-7 0-8-6t7-6Z" fill="url(#jqPaper4214)" stroke="#8f6b40" stroke-width=".9"/>
+   <g stroke="#997a50" stroke-width=".8" opacity=".62"><path d="m24 76 52-6M23 79l53-6M24 82l52-6"/></g>
+   <path d="M21 8 72 4Q78 4 79 10L81 68Q81 72 76 73L24 80Q18 80 17 74L13 18Q12 10 21 8Z" fill="url(#jqLeather4214)" stroke="url(#jqGold4214)" stroke-width="1.45"/>
+   <path d="M22 8q-9 0-9 9l4 57q0 6 7 6l-2-72Z" fill="url(#jqSpine4214)"/>
+   <path d="m24 13 48-4 3 59-48 6Z" stroke="url(#jqGold4214)" stroke-width="1.4" stroke-linejoin="round"/>
+   <path d="m28 18 39-3 3 48-38 5Z" stroke="#cfa760" stroke-opacity=".7" stroke-width=".65"/>
+   <g stroke="url(#jqGold4214)" stroke-width="1.7" stroke-linecap="round"><path d="m26 24-.4-8 8-.7m32-2 5-.5.4 8m3 35 .4 9-8 1M29 62l.5 9 8-1"/><path d="m15 23 7-1m-6 9 7-1m-5 32 6-1m-5 9 6-1"/></g>
+   <ellipse cx="50" cy="41" rx="17" ry="18" transform="rotate(4 50 41)" stroke="url(#jqGold4214)" stroke-width="1.15"/>
+   <ellipse cx="50" cy="41" rx="14" ry="15" stroke="#e0b96a" stroke-width=".7" stroke-dasharray="1 2.1"/>
+   <g fill="url(#jqGold4214)"><ellipse cx="42.5" cy="36" rx="3.2" ry="4.5" transform="rotate(-25 42.5 36)"/><ellipse cx="48.5" cy="31.7" rx="3" ry="4.3"/><ellipse cx="55.1" cy="33.2" rx="3" ry="4.4" transform="rotate(19 55.1 33.2)"/><ellipse cx="59.8" cy="39" rx="2.7" ry="3.9" transform="rotate(32 59.8 39)"/><path d="M50 39c-3.4 0-5 3.8-8.1 7.2-3.1 4 1.1 7.5 5.1 5.5 2.7-1.3 3.6-1.1 6.2-.1 4.7 1.5 7.6-3 3.6-7.1-2.8-2.9-4.5-5.5-6.8-5.5Z"/></g>
+   <path d="M42 21l7-1m-3 40 9-1" stroke="#e0b86d" stroke-width="1.1" stroke-linecap="round"/>
+   <path d="m66 73 6-.7 1 14-3.4-3.3L66 88Z" fill="#962d31" stroke="#d39665" stroke-width=".6"/>
+   <path d="m75 39 8-.7q3 0 3 3v6l-10 1Z" fill="#4a2816" stroke="#d0a461" stroke-width="1"/>
+   <circle cx="79" cy="44" r="2" fill="url(#jqGold4214)"/>
+  </g>
+  <g fill="#f9daa0"><path d="M84 8l1.5 4.4L90 14l-4.5 1.6L84 20l-1.5-4.4L78 14l4.5-1.6Z"/><path d="M7 49l1.1 3.1L11 53l-2.9 1L7 57l-1-3-3-1 3-.9Z" opacity=".9"/><circle cx="90" cy="28" r="1.1" opacity=".7"/><circle cx="12" cy="6" r="1.15" opacity=".8"/></g>
+ </svg><span class="journal-quick-label-v4214">สมุดบันทึก</span>
+</button>
 </header>
 
 
@@ -2282,6 +2336,7 @@ function zoneRenderUnavailableV46(){
  retry.disabled=zoneReadBusyV46;home.hidden=zoneCurrentRequestV46==='home'||!zoneCanEnterV46('home');
 }
 function zoneRenderNavigationV46(){
+ const journalQuick=document.getElementById('journalQuickV4214');if(journalQuick){if(currentPageId==='notebook')journalQuick.setAttribute('aria-current','page');else journalQuick.removeAttribute('aria-current');}
  document.querySelectorAll('.topbar nav [data-zone-nav-v46]').forEach(button=>{
   const key=button.dataset.zoneNavV46,closed=zoneReadyV46&&zoneStateV46?.zones[key]===false;
   button.classList.toggle('zone-nav-closed-v46',closed);
