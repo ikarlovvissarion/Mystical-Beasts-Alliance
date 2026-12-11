@@ -1479,6 +1479,21 @@ html.zoomed-v415{overflow-x:auto!important}html.zoomed-v415 body{overflow-x:visi
 @media(max-width:700px){#stockReportAdminV419>.admin-actions,#stockReportAdminV419>.ach-rule-help-v410,#stockReportAdminV419>.report-permission-head-v419,#stockReportAdminV419>.report-people-v419,#stockReportAdminV419>.zone-settings-actions-v46,#stockReportAdminV419>.ach-status-v410{margin-left:10px;margin-right:10px}#stockReportAdminV419>#stockReportMemberSearchV419{margin:8px 10px;width:calc(100% - 20px)}.medicine-table-v419{min-width:275px;font-size:12px}.medicine-table-v419 td,.medicine-table-v419 th{padding:9px 7px}.medicine-table-v419 td:last-child b{font-size:15px}}
 
 </style>
+<style id="multiStockCssV420">
+#stockPickerV420{box-sizing:border-box;width:min(720px,calc(100vw - 28px));max-height:85vh;margin:auto;padding:0;color:#f6e4c6;background:#20170f;border:1px solid #a47b42;border-radius:16px;box-shadow:0 22px 80px #000b;overflow:hidden;z-index:99999;font-family:inherit}
+#stockPickerV420::backdrop{background:#090604bc;backdrop-filter:blur(3px)}
+#stockPickerV420[open]{display:flex;flex-direction:column}
+.stock-picker-head-v420,.stock-picker-foot-v420{display:flex;gap:10px;align-items:center;padding:16px 20px;background:#302116}
+.stock-picker-head-v420 h3{font-size:1.18rem;margin:0;flex:1;color:#f0d4a0}
+.stock-picker-search-v420{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 20px;border-bottom:1px solid #71512e}
+.stock-picker-search-v420 input,.stock-picker-search-v420 select{width:100%;min-width:0;padding:10px;border:1px solid #8d6b3a;border-radius:8px;background:#170f0a;color:#f6e4c6;font:inherit;box-sizing:border-box}
+.stock-picker-list-v420{overflow-y:auto;min-height:100px;flex:1;padding:8px 20px;overscroll-behavior:contain}
+.stock-picker-row-v420{display:grid;grid-template-columns:23px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid #624827;cursor:pointer;line-height:1.4}
+.stock-picker-row-v420:has(input:checked){background:#7b57352e}.stock-picker-row-v420:has(input:disabled){opacity:.48;cursor:default}
+.stock-picker-row-v420 input{width:19px;height:19px;accent-color:#d7af69;margin:0}.stock-picker-row-v420 b,.stock-picker-row-v420 small{display:block;overflow-wrap:anywhere}.stock-picker-row-v420 small{color:#bca684;font-size:.8rem}.stock-picker-row-v420 strong{font-size:.86rem;text-align:right;color:#e9c58c;max-width:132px;overflow-wrap:anywhere}
+.stock-picker-foot-v420{border-top:1px solid #71512e;flex-wrap:wrap}.stock-picker-foot-v420 span{flex:1;min-width:130px;color:#e1c59d;font-size:.9rem}.stock-picker-foot-v420 button,.stock-picker-head-v420 button{padding:10px 14px;border:1px solid #a57d44;border-radius:8px;color:#f4e3c7;background:#3a291b;font:inherit;cursor:pointer}.stock-picker-foot-v420 button:last-child{background:#bc8e48;color:#20140a;font-weight:700}.stock-picker-foot-v420 button:disabled{opacity:.45;cursor:default}
+@media(max-width:480px){#stockPickerV420{max-height:88dvh}.stock-picker-search-v420{grid-template-columns:1fr;padding:10px 12px}.stock-picker-list-v420{padding:6px 12px}.stock-picker-head-v420,.stock-picker-foot-v420{padding:12px}.stock-picker-row-v420{gap:8px;grid-template-columns:20px minmax(0,1fr) minmax(60px,100px)}}
+</style>
 </head>
 <body class="dc-locked-v411">
 <section id="dcGateV411" class="dc-gate-v411" role="main" aria-labelledby="dcGateTitleV411">
@@ -1921,7 +1936,7 @@ html.zoomed-v415{overflow-x:auto!important}html.zoomed-v415 body{overflow-x:visi
           <section class="inv45-section">
             <h3><span>02</span> <b id="inv45ItemsTitle">รายการเบิก</b></h3>
             <div id="inv45Items" class="inv45-item-list"></div>
-            <button id="inv45AddItem" class="inv45-add" type="button">＋ เพิ่มรายการ</button>
+            <button id="inv45AddItem" class="inv45-add" type="button">+ เลือกหลายรายการ</button>
           </section>
           <section class="inv45-section">
             <h3><span>03</span> เหตุผล <small>(ไม่บังคับกรอก)</small></h3>
@@ -1966,7 +1981,7 @@ html.zoomed-v415{overflow-x:auto!important}html.zoomed-v415 body{overflow-x:visi
  <div class="inv45-form-card" id="medicineFormPanelV419" role="tabpanel" hidden><h3 id="medicineFormTitleV419" class="inv45-form-title">เบิกยา</h3>
   <form id="medicineFormV419"><fieldset id="medicineFieldsV419" class="inv45-fieldset" disabled>
    <section class="inv45-section"><h3><span>01</span> ผู้บันทึก</h3><label class="inv45-field"><span>ผู้บันทึก</span><select id="medicineRecorderV419" required></select></label></section>
-   <section class="inv45-section"><h3><span>02</span> รายการยา</h3><div id="medicineLinesV419" class="medicine-lines-v419"></div><button type="button" class="inv45-add" id="medicineAddV419">＋ เพิ่มรายการ</button></section>
+   <section class="inv45-section"><h3><span>02</span> รายการยา</h3><div id="medicineLinesV419" class="medicine-lines-v419"></div><button type="button" class="inv45-add" id="medicineAddV419">+ เลือกหลายรายการ</button></section>
    <section class="inv45-section"><h3><span>03</span> รายละเอียด</h3><div class="medicine-fields-v419"><label class="inv45-field"><span>ผู้รับ (ไม่บังคับ)</span><select id="medicineRecipientV419"><option value="">ไม่ระบุ</option></select></label><label class="inv45-field"><span>เหตุผล (ไม่บังคับ)</span><textarea id="medicineReasonV419" maxlength="1000" rows="2" placeholder="ระบุเหตุผล"></textarea></label></div></section>
    <button class="primary-action" type="submit" id="medicineSaveV419">บันทึก</button>
   </fieldset></form>
@@ -3906,7 +3921,7 @@ function initExtensionV419(){
  adminCategoryRenderV419();extElV419('adminMenuV419').addEventListener('click',e=>{const b=e.target.closest('[data-admin-nav-v419]');if(b)adminCategorySelectV419(b.dataset.adminNavV419);});extElV419('stockReportAdminRefreshV419').addEventListener('click',()=>stockReportAdminLoadV419(true));extElV419('stockReportAdminSaveV419').addEventListener('click',stockReportAdminSaveV419);extElV419('stockReportMemberSearchV419').addEventListener('input',stockReportAdminFilterV419);extElV419('stockReportPeopleV419').addEventListener('change',()=>{reportAdminDirtyV419=true;stockReportAdminControlsV419();});
  for(const scope of ['inventory','medicine']){const cap=reportCapV419(scope);try{const r=JSON.parse(sessionStorage.getItem(extStorageKeyV419('report.'+scope))||'null');if(r&&/^[a-f0-9]{32}$/.test(r.id))reportLocalV419[scope].record={id:r.id,unknown:!!r.unknown};}catch(e){}extElV419('stockReportSend'+cap+'V419').addEventListener('click',()=>stockReportSubmitV419(scope));extElV419('stockReportCheck'+cap+'V419').addEventListener('click',()=>stockReportCheckV419(scope));}stockReportAccessRenderV419();
  try{const p=JSON.parse(sessionStorage.getItem(extStorageKeyV419('medicine.pending'))||'null');if(p){if(!/^[a-f0-9]{32}$/.test(p.clientRequestId))throw new Error('invalid');medicinePendingV419=p;}}catch(e){medicineStorageFaultV419=true;}
- for(const b of document.querySelectorAll('[data-med-tab-v419]'))b.addEventListener('click',()=>medicineSelectTabV419(b.dataset.medTabV419));extElV419('medicineRefreshV419').addEventListener('click',()=>{perfForceFreshV414=true;delete perfKnownV414['@medicine'];perfRequestSyncV414();});extElV419('medicineCheckV419').addEventListener('click',medicineCheckPendingV419);extElV419('medicineStockSearchV419').addEventListener('input',medicineRenderStockV419);extElV419('medicineHistorySearchV419').addEventListener('input',()=>{medicineHistoryLimitV419=30;medicineRenderHistoryV419();});extElV419('medicineHistoryTypeV419').addEventListener('change',()=>{medicineHistoryLimitV419=30;medicineRenderHistoryV419();});extElV419('medicineHistoryMoreV419').addEventListener('click',()=>{medicineHistoryLimitV419+=30;medicineRenderHistoryV419();});extElV419('medicineHistoryListV419').addEventListener('click',e=>{const b=e.target.closest('[data-med-reverse-v419]');if(b)medicineReverseV419(b.dataset.medReverseV419);});extElV419('medicineAddV419').addEventListener('click',medicineAddLineV419);const lines=extElV419('medicineLinesV419');lines.addEventListener('input',e=>{const row=e.target.closest('.medicine-line-v419');if(row)for(const x of lines.children)medicineLinePreviewV419(x);});lines.addEventListener('change',e=>{const row=e.target.closest('.medicine-line-v419');if(row)for(const x of lines.children)medicineLinePreviewV419(x);});lines.addEventListener('click',e=>{if(e.target.closest('[data-med-remove-v419]')){e.target.closest('.medicine-line-v419').remove();if(!lines.children.length)medicineAddLineV419();for(const x of lines.children)medicineLinePreviewV419(x);medicineControlsV419();}});extElV419('medicineFormV419').addEventListener('submit',medicineSubmitV419);medicineRenderV419();
+ for(const b of document.querySelectorAll('[data-med-tab-v419]'))b.addEventListener('click',()=>medicineSelectTabV419(b.dataset.medTabV419));extElV419('medicineRefreshV419').addEventListener('click',()=>{perfForceFreshV414=true;delete perfKnownV414['@medicine'];perfRequestSyncV414();});extElV419('medicineCheckV419').addEventListener('click',medicineCheckPendingV419);extElV419('medicineStockSearchV419').addEventListener('input',medicineRenderStockV419);extElV419('medicineHistorySearchV419').addEventListener('input',()=>{medicineHistoryLimitV419=30;medicineRenderHistoryV419();});extElV419('medicineHistoryTypeV419').addEventListener('change',()=>{medicineHistoryLimitV419=30;medicineRenderHistoryV419();});extElV419('medicineHistoryMoreV419').addEventListener('click',()=>{medicineHistoryLimitV419+=30;medicineRenderHistoryV419();});extElV419('medicineHistoryListV419').addEventListener('click',e=>{const b=e.target.closest('[data-med-reverse-v419]');if(b)medicineReverseV419(b.dataset.medReverseV419);});extElV419('medicineAddV419').addEventListener('click',()=>openStockPickerV420('medicine'));const lines=extElV419('medicineLinesV419');lines.addEventListener('input',e=>{const row=e.target.closest('.medicine-line-v419');if(row)for(const x of lines.children)medicineLinePreviewV419(x);});lines.addEventListener('change',e=>{const row=e.target.closest('.medicine-line-v419');if(row)for(const x of lines.children)medicineLinePreviewV419(x);});lines.addEventListener('click',e=>{if(e.target.closest('[data-med-remove-v419]')){e.target.closest('.medicine-line-v419').remove();if(!lines.children.length)medicineAddLineV419();for(const x of lines.children)medicineLinePreviewV419(x);medicineControlsV419();}});extElV419('medicineFormV419').addEventListener('submit',medicineSubmitV419);medicineRenderV419();
 }
 
 function inventoryEmptyDraftV45(){return {recorder:'',recorderSelected:'',recipient:'',recipientSelected:'',reason:'',lines:[{category:'',id:'',qty:''}]};}
@@ -4205,7 +4220,7 @@ function initInventoryV45(){
   button.addEventListener('keydown',ev=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return;ev.preventDefault();const tabs=[...document.querySelectorAll('[data-inv-tab]')],index=tabs.indexOf(button),next=ev.key==='Home'?0:ev.key==='End'?tabs.length-1:(index+(ev.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[next].focus();inventorySelectTabV45(tabs[next].dataset.invTab);});
  });
  document.getElementById('inventoryFormV45').addEventListener('submit',submitInventoryV45);
- document.getElementById('inv45AddItem').addEventListener('click',()=>inventoryAddLineV45());
+ document.getElementById('inv45AddItem').addEventListener('click',()=>openStockPickerV420('inventory'));
  document.getElementById('inv45Items').addEventListener('click',ev=>{const remove=ev.target.closest('.inv45-remove');if(remove&&!inventoryBusyV45&&!inventoryPendingV45){remove.closest('.inv45-item-card').remove();inventoryRenumberLinesV45();inventoryUpdatePreviewsV45();inventoryCaptureDraftV45();}});
  document.getElementById('inv45Items').addEventListener('change',ev=>{
   if(ev.target.matches('.inv45-category')){const row=ev.target.closest('.inv45-item-card'),item=row.querySelector('.inv45-item');item.innerHTML=inventoryItemOptionsV45(ev.target.value);item.disabled=!ev.target.value;}
@@ -4366,7 +4381,7 @@ function achRankRowsV410(rows){
  if(!rows.length)return '<div class="ach-empty-v410">ยังไม่มีสมาชิกในหมวดนี้</div>';
  const longest=Math.max(0,...(achDataV410?.overall||rows).map(r=>r.meters));
  const target=Math.max(1000,longest*1.10),base=10**Math.floor(Math.log10(target)),scale=([1,2,5,10].find(x=>x*base>=target)||10)*base;
- const hero=`<div class="journey-map-head-v419"><div><span class="journey-map-kicker-v419">THE ENDLESS TRAIL</span><h4>เส้นทางการเดินทาง</h4><p>ทุกก้าวจากการดูแลสัตว์วิเศษ · ไม่มีเส้นชัย</p></div><div class="journey-map-compass-v419" aria-hidden="true">✧<small>N</small></div><div class="journey-map-total-v419"><small>ระยะทางไกลที่สุด</small><strong>${esc(journeyKmV412(longest))} <span>กม.</span></strong></div></div>`;
+ const hero=`<div class="journey-map-head-v419"><div><span class="journey-map-kicker-v419">THE ENDLESS TRAIL</span><h4>เส้นทางการเดินทาง</h4><p>ทุกก้าวจากการดูแลสัตว์วิเศษ</p></div><div class="journey-map-compass-v419" aria-hidden="true">✧<small>N</small></div><div class="journey-map-total-v419"><small>ระยะทางไกลที่สุด</small><strong>${esc(journeyKmV412(longest))} <span>กม.</span></strong></div></div>`;
  return hero+`<div class="ach-rank-head-v410 journey-head-v412"><span>อันดับ</span><span>นักเดินทาง</span><span>ระยะทางสะสม · ${esc(journeyKmV412(scale))} กม. / ช่วงแผนที่</span></div>${rows.map(r=>{
  const active=r.meters>0,rank=active?r.rank:0,top=active&&rank>=1&&rank<=10,anonymous=!active&&achScopeV410!=='team',pct=Math.max(0,Math.min(100,r.meters/scale*100));
  const tier=!top?'':rank===1?'rank-gold-v419':rank===2?'rank-silver-v419':rank===3?'rank-bronze-v419':'rank-explorer-v419';
@@ -5134,6 +5149,35 @@ document.addEventListener('focusin',syncVisibility);document.addEventListener('f
 document.addEventListener('visibilitychange',sync);
 sync();
 })();
+</script>
+<dialog id="stockPickerV420" aria-labelledby="stockPickerTitleV420"></dialog>
+<script>
+let stockPickerStateV420=null;
+const stockPickerLabelsV420={title:'\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2b\u0e25\u0e32\u0e22\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23',search:'\u0e04\u0e49\u0e19\u0e2b\u0e32\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23',all:'\u0e17\u0e38\u0e01\u0e2b\u0e21\u0e27\u0e14',selected:'\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e41\u0e25\u0e49\u0e27',added:'\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23',close:'\u0e22\u0e01\u0e40\u0e25\u0e34\u0e01',existing:'\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e44\u0e27\u0e49\u0e41\u0e25\u0e49\u0e27',empty:'\u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23',none:'\u0e01\u0e23\u0e38\u0e13\u0e32\u0e23\u0e35\u0e40\u0e1f\u0e23\u0e0a\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e04\u0e25\u0e31\u0e07'};
+function stockPickerReadyV420(scope){return scope==='inventory'?inventoryApiReadyV45&&!inventoryBusyV45&&!inventoryPendingV45&&!inventoryStorageBlockedV45&&!inventoryServerBlockedV45&&inventoryTabV45!=='stock'&&zoneCanEnterV46('inventory'):medicineReadyV419&&!medicineBusyV419&&!medicinePendingV419&&!medicineStorageFaultV419&&!medicineDataV419?.blockingPending&&medicineTabV419!=='stock'&&zoneCanEnterV46('medicine');}
+function stockPickerRowsV420(scope){const root=document.getElementById(scope==='inventory'?'inv45Items':'medicineLinesV419');return [...root.children].map(row=>({row,id:row.querySelector(scope==='inventory'?'.inv45-item':'select').value}));}
+function stockPickerItemsV420(scope){return scope==='inventory'?inventoryCatalogV45:(medicineDataV419?.items||[]);}
+function openStockPickerV420(scope){
+ if(!stockPickerReadyV420(scope)){if(scope==='inventory')inventorySetFormStatusV45(stockPickerLabelsV420.none,'error');return;}
+ const rows=stockPickerRowsV420(scope),items=stockPickerItemsV420(scope),existing=new Set(rows.map(x=>x.id).filter(Boolean));
+ if(!items.length)return;
+ stockPickerStateV420={scope,type:scope==='inventory'?inventoryTypeV45:medicineTabV419,selected:new Set(),existing,capacity:Math.max(0,50-rows.filter(x=>x.id).length)};
+ const d=document.getElementById('stockPickerV420'),l=stockPickerLabelsV420;
+ d.innerHTML=`<div class="stock-picker-head-v420"><h3 id="stockPickerTitleV420">${l.title}</h3><button type="button" data-close-picker-v420 aria-label="${l.close}">\u00d7</button></div><div class="stock-picker-search-v420"><input id="stockPickerSearchV420" placeholder="${l.search}" aria-label="${l.search}" autocomplete="off"><select id="stockPickerCategoryV420" aria-label="${l.all}"><option value="">${l.all}</option>${[...new Set(items.map(i=>i.category))].map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></div><div class="stock-picker-list-v420" id="stockPickerListV420"></div><div class="stock-picker-foot-v420"><span id="stockPickerCountV420" aria-live="polite"></span><button type="button" data-close-picker-v420>${l.close}</button><button type="button" id="stockPickerApplyV420">${l.added}</button></div>`;
+ d.querySelectorAll('[data-close-picker-v420]').forEach(b=>b.onclick=()=>d.close());d.querySelector('#stockPickerSearchV420').oninput=renderStockPickerV420;d.querySelector('#stockPickerCategoryV420').onchange=renderStockPickerV420;d.querySelector('#stockPickerApplyV420').onclick=applyStockPickerV420;
+ d.querySelector('#stockPickerListV420').onchange=e=>{const input=e.target;if(!input.matches('input[type=checkbox]')||!stockPickerStateV420)return;const s=stockPickerStateV420;if(input.checked&&s.selected.size<s.capacity)s.selected.add(input.value);else if(!input.checked)s.selected.delete(input.value);else input.checked=false;updateStockPickerCountV420();};
+ d.onclose=()=>{stockPickerStateV420=null;};renderStockPickerV420();d.showModal();
+}
+function updateStockPickerCountV420(){const s=stockPickerStateV420;if(!s)return;document.getElementById('stockPickerCountV420').textContent=stockPickerLabelsV420.selected+' '+s.selected.size+' / '+s.capacity;document.getElementById('stockPickerApplyV420').disabled=!s.selected.size;document.querySelectorAll('#stockPickerListV420 input').forEach(el=>el.disabled=s.existing.has(el.value)||(!el.checked&&s.selected.size>=s.capacity));}
+function renderStockPickerV420(){const s=stockPickerStateV420;if(!s)return;const q=document.getElementById('stockPickerSearchV420').value.trim().toLocaleLowerCase(),c=document.getElementById('stockPickerCategoryV420').value,items=stockPickerItemsV420(s.scope).filter(i=>(!c||i.category===c)&&(!q||[i.name,i.id,i.category].join(' ').toLocaleLowerCase().includes(q)));document.getElementById('stockPickerListV420').innerHTML=items.length?items.map(i=>`<label class="stock-picker-row-v420"><input type="checkbox" value="${esc(i.id)}" ${s.existing.has(i.id)||s.selected.has(i.id)?'checked':''} ${s.existing.has(i.id)?'disabled':''}><span><b>${esc(i.name)}</b><small>${esc(i.category)}${s.existing.has(i.id)?' / '+stockPickerLabelsV420.existing:''}</small></span><strong>${esc(inventoryNumberV45(i.quantity))} ${esc(i.unit)}</strong></label>`).join(''):`<p>${stockPickerLabelsV420.empty}</p>`;updateStockPickerCountV420();}
+function applyStockPickerV420(){const s=stockPickerStateV420,d=document.getElementById('stockPickerV420');if(!s||!stockPickerReadyV420(s.scope)||(s.scope==='inventory'?inventoryTypeV45:medicineTabV419)!==s.type){d.close();return;}
+ const rows=stockPickerRowsV420(s.scope),existing=new Set(rows.map(x=>x.id).filter(Boolean)),items=stockPickerItemsV420(s.scope),byId=new Map(items.map(i=>[i.id,i])),chosen=[...s.selected].filter(id=>!existing.has(id)&&byId.has(id));
+ if(!chosen.length||rows.filter(x=>x.id).length+chosen.length>50){d.close();return;}
+ rows.filter(x=>!x.id).forEach(x=>x.row.remove());
+ for(const id of chosen){const item=byId.get(id);if(s.scope==='inventory')inventoryAddLineV45({category:item.category,id,qty:''},true);else{medicineAddLineV419();const row=document.getElementById('medicineLinesV419').lastElementChild;row.querySelector('select').value=id;}}
+ if(s.scope==='inventory'){inventoryRenumberLinesV45();inventoryUpdatePreviewsV45();inventoryCaptureDraftV45();inventoryRenderControlsV45();}else{for(const row of document.getElementById('medicineLinesV419').children)medicineLinePreviewV419(row);medicineControlsV419();}
+ d.close();const target=s.scope==='inventory'?'#inv45Items .inv45-qty:invalid':'#medicineLinesV419 input:invalid';document.querySelector(target)?.focus();
+}
 </script>
 </body>
 </html>
