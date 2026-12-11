@@ -1553,6 +1553,9 @@ html.zoomed-v415{overflow-x:auto!important}html.zoomed-v415 body{overflow-x:visi
 #dcAdminPanelV411 .admin-row-v424{flex-wrap:wrap;gap:10px}#dcAdminPanelV411 .admin-row-v424 small{overflow-wrap:anywhere}
 @media(max-width:700px){#dcAdminPanelV411 .admin-role-actions-v424{width:100%;justify-content:flex-start}#dcAdminPanelV411 .admin-add-v424 button{flex:1 1 100%}}
 </style>
+<style>
+.wl-cowork-v425{margin:16px 0 0;border:1px solid #73552f;border-radius:9px;padding:12px;min-width:0;color:#e8d4b5}.wl-cowork-v425 legend{padding:0 7px;color:#e7be7e;font-weight:600}.wl-mode-v425{display:flex;gap:10px;flex-wrap:wrap}.wl-mode-v425 label,.wl-cowork-list-v425 label{display:flex;align-items:center;gap:8px;background:#2b1e13;border:1px solid #76562f;border-radius:7px;padding:9px 12px;cursor:pointer;min-width:0}.wl-cowork-v425 input[type=checkbox],.wl-cowork-v425 input[type=radio]{width:17px;height:17px;min-width:17px;accent-color:#c99a5b;margin:0}.wl-mode-v425 label:has(:checked),.wl-cowork-list-v425 label:has(:checked){border-color:#d6a65f;background:#4b3420}.wl-cowork-top-v425{display:grid;gap:8px;margin:14px 0 8px}.wl-cowork-list-v425{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px;max-height:230px;overflow:auto;margin:8px 0}.wl-cowork-list-v425 label{overflow-wrap:anywhere}.wl-cowork-v425 small{display:block;color:#bca381;line-height:1.55;font-size:12px}.wl-cowork-selected-v425{display:flex;flex-wrap:wrap;gap:5px}.wl-cowork-selected-v425 button{padding:5px 8px;font-size:12px;background:#47301c;border:1px solid #9b7545;border-radius:6px;color:#f3d49e}.wl-cowork-v425 [hidden]{display:none!important}.work-cowork-v425{margin-top:5px;color:#e7c88d;font-size:12px;overflow-wrap:anywhere}
+</style>
 </head>
 <body class="dc-locked-v411">
 <section id="dcGateV411" class="dc-gate-v411" role="main" aria-labelledby="dcGateTitleV411">
@@ -1771,7 +1774,11 @@ html.zoomed-v415{overflow-x:auto!important}html.zoomed-v415 body{overflow-x:visi
   <div class="worklog-form-card">
     <div class="section-title">✦ บันทึกการทำงาน ✦</div>
     <form id="workLogForm" onsubmit="submitWorkLog(event)">
-      <section class="wl-section"><h3><span>01</span> ผู้บันทึก</h3><div class="member-search-field"><span>ผู้ลงบันทึก</span><div class="member-search-wrap"><input id="wlRecorder" type="text" autocomplete="off" placeholder="พิมพ์เพื่อค้นหาชื่อสมาชิก" required aria-autocomplete="list" aria-controls="wlRecorderSuggestions"><div id="wlRecorderSuggestions" class="member-suggestions" hidden></div></div></div></section>
+      <section class="wl-section"><h3><span>01</span> ผู้บันทึก</h3><div class="member-search-field"><span>ผู้ลงบันทึก</span><div class="member-search-wrap"><input id="wlRecorder" type="text" autocomplete="off" placeholder="พิมพ์เพื่อค้นหาชื่อสมาชิก" required aria-autocomplete="list" aria-controls="wlRecorderSuggestions"><div id="wlRecorderSuggestions" class="member-suggestions" hidden></div></div></div>
+        <fieldset class="wl-cowork-v425"><legend>รูปแบบการทำงาน</legend>
+          <div class="wl-mode-v425"><label><input type="radio" name="wlModeV425" value="solo" checked> ทำงานเดี่ยว</label><label><input type="radio" name="wlModeV425" value="shared"> ทำงานร่วมกัน</label></div>
+          <div id="wlCoworkPanelV425" hidden><div class="wl-cowork-top-v425"><strong id="wlCoworkCountV425">ผู้ร่วมงาน 0/9 คน</strong><input id="wlCoworkSearchV425" type="search" placeholder="ค้นหาชื่อผู้ร่วมงาน" aria-label="ค้นหาชื่อผู้ร่วมงาน" autocomplete="off"></div><div id="wlCoworkSelectedV425" class="wl-cowork-selected-v425" aria-live="polite"></div><div id="wlCoworkListV425" class="wl-cowork-list-v425"></div><small>ผู้ลงบันทึกและผู้ร่วมงานทุกคนจะได้รับความก้าวหน้าตามกิจกรรมเดียวกัน โดยระบบจะตรวจคูลดาวน์และสิทธิ์ของแต่ละคน</small></div>
+        </fieldset></section>
       <section class="wl-section"><h3><span>02</span> วันที่และเวลา</h3><div class="form-grid wl-date-grid"><label><span>วันที่ (มักเกิ้ล)</span><div class="muggle-date-wrap"><input id="wlDateDisplay" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="วว/ดด/ปปปป" aria-label="วันที่ (มักเกิ้ล) วัน/เดือน/ปี" oninput="normalizeMuggleDateDisplay(this)" onblur="commitMuggleDateDisplay()" required><button type="button" class="muggle-date-picker" aria-label="เลือกวันที่" title="เลือกวันที่" onclick="openMuggleDatePicker()">▣</button><input id="wlDate" type="hidden"></div><input id="wlDatePicker" type="date" tabindex="-1" aria-hidden="true" class="muggle-date-native-picker"></label>
         <label><span>เวลา (มักเกิ้ล)</span><input id="wlTime" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="00:00" pattern="(?:[01]\d|2[0-3]):[0-5]\d" oninput="normalizeMuggleTimeInputV47(this)" required></label></div></section>
       <section class="wl-section"><h3><span>03</span> การทำงาน</h3>
@@ -2960,7 +2967,7 @@ function groupWorkHistoryV48(rows,mode='active'){
   const state=String(getFirstValue(row,['Status'])||'active').toLowerCase();
   const reliableName=!!recorder&&!/^(?:-|—|ไม่ระบุ|unknown|n\/a|null|undefined)$/i.test(recorder);
   // Unknown activity fields are deliberately row-specific. Legacy IC and stored wizard days stay distinct.
-  const key=reliableName&&activity.calendar&&activity.minute
+  const key=String(row[WORK_PEOPLE_V425]||'').trim()&&getFirstValue(row,['Client Request ID'])?JSON.stringify(['shared',mode,state,getFirstValue(row,['Client Request ID'])]):reliableName&&activity.calendar&&activity.minute
    ?JSON.stringify([mode,state,activity.timeKind,recorder,activity.calendar,activity.minute,activity.isMuggle?'':activity.wizardDay])
    :JSON.stringify(getFirstValue(row,['Work ID'])?['row',mode,historyKey(getFirstValue(row,['Work ID']))]:['row',mode,index,'']);
   if(!grouped.has(key))grouped.set(key,{key,mode,state,recorder:recorder||'-',activity,rows:[],photoUrls:[]});
@@ -3042,7 +3049,7 @@ function renderWorkRecordStateV49(group){
 function renderWorkHistoryGroupV48(group,allowDelete=true){
  const row=group.rows[0],summary=summarizeWorkGroupV49(group),cancelled=group.state==='cancelled'||group.mode==='deleted';
  const status=group.mode==='deleted'?'ลบแล้ว':(group.state==='cancelled'?'ยกเลิกแล้ว':'');
- return `<article class="work-history-card work-history-group-v48 work-record-v49 ${cancelled?'is-cancelled':''}" data-work-ids="${esc(JSON.stringify(summary.workIds))}"><header class="work-history-group-header-v48"><div class="work-history-recorder-v48"><strong>${esc(group.recorder)}</strong>${summary.categories.length?`<span class="work-record-categories-v49">${summary.categories.map(esc).join(' • ')}</span>`:''}</div><div class="work-history-when-v48"><span class="work-date">${esc(workHistoryDateLabel(row))}</span><span class="work-history-day-v48">${esc(group.activity.wizardDay)}</span>${status?`<span class="work-status-cancelled">${status}</span>`:''}</div></header>${renderWorkRecordTypesV49(summary)}${renderWorkRecordItemsV49(summary)}${renderWorkRecordPhotosV49(group.photoUrls)}${renderWorkRecordStateV49(group)}${renderWorkRecordActionV49(group,allowDelete,summary)}</article>`;
+ return `<article class="work-history-card work-history-group-v48 work-record-v49 ${cancelled?'is-cancelled':''}" data-work-ids="${esc(JSON.stringify(summary.workIds))}"><header class="work-history-group-header-v48"><div class="work-history-recorder-v48"><strong>${esc(group.recorder)}</strong>${workCoworkNamesFromRowV425(row).length?`<span class="work-cowork-v425">ร่วมงาน: ${workCoworkNamesFromRowV425(row).map(esc).join(' · ')}</span>`:''}${summary.categories.length?`<span class="work-record-categories-v49">${summary.categories.map(esc).join(' • ')}</span>`:''}</div><div class="work-history-when-v48"><span class="work-date">${esc(workHistoryDateLabel(row))}</span><span class="work-history-day-v48">${esc(group.activity.wizardDay)}</span>${status?`<span class="work-status-cancelled">${status}</span>`:''}</div></header>${renderWorkRecordTypesV49(summary)}${renderWorkRecordItemsV49(summary)}${renderWorkRecordPhotosV49(group.photoUrls)}${renderWorkRecordStateV49(group)}${renderWorkRecordActionV49(group,allowDelete,summary)}</article>`;
 }
 function renderWorkHistory(rows, allowDelete=true){
  if(rows===worklogs&&!rows.length&&!beastViewV413.workReady)return `<div class="work-history-empty" role="status"><div class="history-icon">✦</div><h3>${historyReadErrors.has('WORK LOG')?'ยังอ่านประวัติไม่สำเร็จ':'กำลังโหลดประวัติการทำงาน…'}</h3></div>`;
@@ -3091,7 +3098,7 @@ function workGroupRequestIdsV49(row){
  try{const values=JSON.parse(getFirstValue(row,['Group Work IDs']));if(!Array.isArray(values)||!values.length)return [];const ids=values.map(historyKey).filter(Boolean).sort();return new Set(ids).size===values.length?ids:[];}catch(e){return [];}
 }
 function workGroupSnapshotRowsV49(row){
- try{const snapshot=JSON.parse(getFirstValue(row,['Group Snapshot']));if(!Array.isArray(snapshot)||snapshot.length!==2||!Array.isArray(snapshot[1]))return [];return snapshot[1].map(tuple=>{if(!Array.isArray(tuple)||tuple.length!==WORK_GROUP_FIELDS_V49.length)throw new Error('Invalid snapshot');return Object.fromEntries(WORK_GROUP_FIELDS_V49.map((field,index)=>[field,String(tuple[index]??'')]));});}catch(e){return [];}
+ try{const snapshot=JSON.parse(getFirstValue(row,['Group Snapshot']));if(!Array.isArray(snapshot)||snapshot.length!==2||!Array.isArray(snapshot[1]))return [];return snapshot[1].map(tuple=>{if(!Array.isArray(tuple)||![WORK_GROUP_FIELDS_V49.length,WORK_GROUP_FIELDS_V49.length+1].includes(tuple.length))throw new Error('Invalid snapshot');return Object.fromEntries((tuple.length===WORK_GROUP_FIELDS_V49.length+1?[...WORK_GROUP_FIELDS_V49,WORK_PEOPLE_V425]:WORK_GROUP_FIELDS_V49).map((field,index)=>[field,String(tuple[index]??'')]));});}catch(e){return [];}
 }
 function initGroupHistoryV49(){
  try{
@@ -3141,7 +3148,7 @@ async function workGroupExpectedV49(group){
  const rows=workGroupRowsV49(group).slice().sort((a,b)=>historyRowKey(a)<historyRowKey(b)?-1:historyRowKey(a)>historyRowKey(b)?1:0),workIds=rows.map(row=>historyRowKey(row));
  if(!workIds.length||workIds.length>200||workIds.some(id=>!id)||new Set(workIds).size!==workIds.length)throw new Error('ไม่สามารถตรวจสอบรายการในบันทึกนี้ได้');
  const groups=groupWorkHistoryV48(rows);if(groups.length!==1||groups[0].key!==group.key)throw new Error('ข้อมูลบันทึกเปลี่ยนแล้ว กรุณารีเฟรชประวัติ');
- const snapshot=JSON.stringify([group.key,rows.map(row=>WORK_GROUP_FIELDS_V49.map(field=>canonicalWorkGroupValueV49(row,field)))]);
+ const snapshot=JSON.stringify([group.key,rows.map(workTupleV425)]);
  if(snapshot.length>45000)throw new Error('บันทึกนี้มีข้อมูลเกินขนาดที่รองรับ');
  return {groupKey:group.key,workIds,groupFingerprint:await workGroupDigestV49(snapshot),snapshot,rows};
 }
@@ -3217,14 +3224,14 @@ async function performGroupHistoryActionV49(payload,expected,successMessage){
 }
 // V4.9.3: select whole displayed records, not individual work rows.
 const adminSelectedWorkV493=new Map();
-function workSelectionSignatureV493(group){return JSON.stringify(workGroupRowsV49(group).slice().sort((a,b)=>historyRowKey(a).localeCompare(historyRowKey(b))).map(row=>WORK_GROUP_FIELDS_V49.map(field=>canonicalWorkGroupValueV49(row,field))));}
+function workSelectionSignatureV493(group){return JSON.stringify(workGroupRowsV49(group).slice().sort((a,b)=>historyRowKey(a).localeCompare(historyRowKey(b))).map(workTupleV425));}
 function selectableWorkGroupsV493(groups=groupWorkHistoryV48(worklogs)){return groups.filter(g=>g.state!=='cancelled'&&g.mode!=='deleted'&&workGroupRowsV49(g).every(r=>historyRowKey(r))&&workGroupRowsV49(g).length);}
 function pruneWorkSelectionsV493(groups){const valid=new Map(selectableWorkGroupsV493(groups).map(g=>[g.key,workSelectionSignatureV493(g)]));for(const [key,signature] of adminSelectedWorkV493)if(valid.get(key)!==signature)adminSelectedWorkV493.delete(key);}
 function renderWorkBulkToolbarV493(groups){const available=selectableWorkGroupsV493(groups),n=adminSelectedWorkV493.size,blocked=historyOperationBusy||!!workGroupPendingOperationV49;return `<div class="work-bulk-toolbar-v493"><label class="work-select-v493"><input type="checkbox" class="work-select-all-v493" ${available.length&&n===available.length?'checked':''} ${blocked||!available.length?'disabled':''} onchange="selectAllWorkV493(this.checked)"><span>เลือกทั้งหมด</span></label><span class="work-bulk-count-v493">เลือก ${n} บันทึก</span><button type="button" class="admin-action-btn work-bulk-clear-v493" onclick="selectAllWorkV493(false)" ${blocked||!n?'disabled':''}>ยกเลิกการเลือก</button><button type="button" class="admin-cancel-btn work-bulk-delete-v493" onclick="deleteSelectedWorkV493()" ${blocked||!n?'disabled':''}>ลบที่เลือกถาวร</button></div>`;}
 function refreshWorkBulkControlsV493(){const available=selectableWorkGroupsV493(),n=adminSelectedWorkV493.size,blocked=!isGoogleAdmin||historyOperationBusy||!!workGroupPendingOperationV49;document.querySelectorAll('[data-work-select-v493]').forEach(i=>{i.checked=adminSelectedWorkV493.has(i.dataset.workSelectV493);i.disabled=blocked;});document.querySelectorAll('.work-select-all-v493').forEach(i=>{i.checked=!!available.length&&n===available.length;i.indeterminate=n>0&&n<available.length;i.disabled=blocked||!available.length;});document.querySelectorAll('.work-bulk-count-v493').forEach(x=>x.textContent='เลือก '+n+' บันทึก');document.querySelectorAll('.work-bulk-delete-v493,.work-bulk-clear-v493').forEach(x=>x.disabled=blocked||!n);}
 function toggleWorkSelectionV493(input){if(!isGoogleAdmin||historyOperationBusy||workGroupPendingOperationV49){refreshWorkBulkControlsV493();return;}const group=selectableWorkGroupsV493().find(g=>g.key===input.dataset.workSelectV493);if(group&&input.checked)adminSelectedWorkV493.set(group.key,workSelectionSignatureV493(group));else adminSelectedWorkV493.delete(input.dataset.workSelectV493);refreshWorkBulkControlsV493();}
 function selectAllWorkV493(checked){if(!isGoogleAdmin||historyOperationBusy||workGroupPendingOperationV49)return;adminSelectedWorkV493.clear();if(checked)selectableWorkGroupsV493().forEach(g=>adminSelectedWorkV493.set(g.key,workSelectionSignatureV493(g)));refreshWorkBulkControlsV493();}
-async function expectedBulkWorkV493(groups){const parts=await Promise.all(groups.map(workGroupExpectedV49)),rows=parts.flatMap(x=>x.rows).sort((a,b)=>historyRowKey(a)<historyRowKey(b)?-1:historyRowKey(a)>historyRowKey(b)?1:0),workIds=rows.map(historyRowKeySafeV493);if(!workIds.length||workIds.length>200||new Set(workIds).size!==workIds.length)throw new Error('เลือกได้สูงสุด 200 งานต่อครั้ง กรุณาลดจำนวนบันทึกที่เลือก');const groupKey='bulk:'+await workGroupDigestV49(JSON.stringify(parts.map(x=>x.groupKey).sort())),snapshot=JSON.stringify([groupKey,rows.map(row=>WORK_GROUP_FIELDS_V49.map(field=>canonicalWorkGroupValueV49(row,field)))]);if(snapshot.length>45000)throw new Error('ข้อมูลที่เลือกมากเกินไป กรุณาลดจำนวนบันทึกที่เลือก');return {groupKey,workIds,groupFingerprint:await workGroupDigestV49(snapshot),snapshot,rows};}
+async function expectedBulkWorkV493(groups){const parts=await Promise.all(groups.map(workGroupExpectedV49)),rows=parts.flatMap(x=>x.rows).sort((a,b)=>historyRowKey(a)<historyRowKey(b)?-1:historyRowKey(a)>historyRowKey(b)?1:0),workIds=rows.map(historyRowKeySafeV493);if(!workIds.length||workIds.length>200||new Set(workIds).size!==workIds.length)throw new Error('เลือกได้สูงสุด 200 งานต่อครั้ง กรุณาลดจำนวนบันทึกที่เลือก');const groupKey='bulk:'+await workGroupDigestV49(JSON.stringify(parts.map(x=>x.groupKey).sort())),snapshot=JSON.stringify([groupKey,rows.map(workTupleV425)]);if(snapshot.length>45000)throw new Error('ข้อมูลที่เลือกมากเกินไป กรุณาลดจำนวนบันทึกที่เลือก');return {groupKey,workIds,groupFingerprint:await workGroupDigestV49(snapshot),snapshot,rows};}
 function historyRowKeySafeV493(row){return historyRowKey(row);}
 async function deleteSelectedWorkV493(){if(!isGoogleAdmin||historyOperationBusy||workGroupPendingOperationV49)return;const groups=selectableWorkGroupsV493(),before=adminSelectedWorkV493.size;pruneWorkSelectionsV493(groups);if(before!==adminSelectedWorkV493.size){refreshWorkBulkControlsV493();alert('รายการที่เลือกเปลี่ยนไป กรุณาตรวจสอบและเลือกใหม่');return;}const selected=groups.filter(g=>adminSelectedWorkV493.has(g.key));if(!selected.length)return;if(!confirm(`ลบ ${selected.length} บันทึกถาวร พร้อมงานทั้งหมดภายในบันทึกที่เลือก? ไม่สามารถกู้คืนจากหน้า Admin ได้`))return;try{const expected=await expectedBulkWorkV493(selected);await performGroupHistoryActionV49({action:'cancelWorkGroups',groupKey:expected.groupKey,workIds:expected.workIds,expectedFingerprint:expected.groupFingerprint,reason:'ลบโดย Admin'},expected,'ลบบันทึกสำเร็จ '+selected.length+' รายการ');}catch(e){alert(e.message);}}
 async function cancelWorkGroupV49(groupKey){
@@ -3662,7 +3669,7 @@ function addWorkItem(el){
 }
 function removeWorkItem(btn){if(btn.closest('.wl-crop-item-v491'))return;const list=btn.closest('.wl-item-list');if(list.children.length<=1){list.querySelector('select').value='';list.querySelector('input').value='';}else btn.closest('.wl-item-row').remove();markWorkLogFormDirty();}
 function rebuildWorkLogLookups(){
- initRecorderSearch();wlTasks().forEach(el=>{const rule=wlCategoryRule(el);el.querySelectorAll('select.wl-item-name').forEach(sel=>{const val=sel.value,html=wlItemOptions(rule?.receivedType,val);if(sel.innerHTML!==html){sel.innerHTML=html;sel.value=val;}});renderSelectedTargetPreview(el);});
+ initRecorderSearch();wlCoworkRenderV425();wlTasks().forEach(el=>{const rule=wlCategoryRule(el);el.querySelectorAll('select.wl-item-name').forEach(sel=>{const val=sel.value,html=wlItemOptions(rule?.receivedType,val);if(sel.innerHTML!==html){sel.innerHTML=html;sel.value=val;}});renderSelectedTargetPreview(el);});
  if(wlPickerTask)renderTargetPicker();
 }
 function renderSelectedTargetPreview(el,clearTypesIfEmpty=false){
@@ -3818,10 +3825,30 @@ function formatICTime(value){
  const t=normalizeICTimeValue(value);
  return /^\d{2}:\d{2}$/.test(t)?t+' น.':(String(value||'-').trim()||'-');
 }
+// V4.20.5 — group selection is draft-only; the server validates every name.
+const WORK_PEOPLE_V425='ผู้ร่วมทำงาน';
+let wlCoworkNamesV425=new Set();
+function workCoworkNamesFromRowV425(row){try{const a=JSON.parse(String(row[WORK_PEOPLE_V425]||'[]'));return Array.isArray(a)?a.filter(n=>typeof n==='string'&&n):[];}catch(e){return [];}}
+function wlSharedModeV425(){return document.querySelector('input[name="wlModeV425"]:checked')?.value==='shared';}
+function wlCoworkRenderV425(){
+ const panel=document.getElementById('wlCoworkPanelV425');if(!panel)return;panel.hidden=!wlSharedModeV425();if(panel.hidden)return;
+ const lead=document.getElementById('wlRecorder').value.trim();wlCoworkNamesV425.delete(lead);
+ const source=members.map(getMemberColumnC).filter(Boolean),counts=new Map();source.forEach(n=>counts.set(n,(counts.get(n)||0)+1));
+ const names=[...counts].filter(([n,c])=>c===1&&n!==lead&&n.length<=100).map(([n])=>n).sort((a,b)=>a.localeCompare(b,'th'));
+ const q=document.getElementById('wlCoworkSearchV425').value.trim().toLowerCase(),list=document.getElementById('wlCoworkListV425');
+ const visible=names.filter(n=>n.toLowerCase().includes(q));
+ list.innerHTML=visible.map(n=>`<label><input type="checkbox" data-cowork-v425="${esc(n)}" ${wlCoworkNamesV425.has(n)?'checked':''} ${!wlCoworkNamesV425.has(n)&&wlCoworkNamesV425.size>=9?'disabled':''}><span>${esc(n)}</span></label>`).join('')||'<small>ไม่พบชื่อสมาชิก</small>';
+ document.getElementById('wlCoworkCountV425').textContent=`ผู้ร่วมงาน ${wlCoworkNamesV425.size}/9 คน`;
+ document.getElementById('wlCoworkSelectedV425').innerHTML=[...wlCoworkNamesV425].map(n=>`<button type="button" data-cowork-remove-v425="${esc(n)}" aria-label="นำ ${esc(n)} ออก">${esc(n)} ×</button>`).join('');
+}
+function wlCoworkInitV425(){const panel=document.getElementById('wlCoworkPanelV425');if(!panel)return;if(!panel.dataset.bound){panel.dataset.bound='1';document.querySelectorAll('input[name="wlModeV425"]').forEach(el=>el.addEventListener('change',()=>{if(!wlSharedModeV425())wlCoworkNamesV425.clear();wlCoworkRenderV425();}));document.getElementById('wlRecorder').addEventListener('change',wlCoworkRenderV425);document.getElementById('wlCoworkSearchV425').addEventListener('input',wlCoworkRenderV425);document.getElementById('wlCoworkListV425').addEventListener('change',e=>{const n=e.target.dataset.coworkV425;if(!n)return;if(e.target.checked&&wlCoworkNamesV425.size<9)wlCoworkNamesV425.add(n);else wlCoworkNamesV425.delete(n);wlCoworkRenderV425();markWorkLogFormDirty();});document.getElementById('wlCoworkSelectedV425').addEventListener('click',e=>{const n=e.target.closest('[data-cowork-remove-v425]')?.dataset.coworkRemoveV425;if(n){wlCoworkNamesV425.delete(n);wlCoworkRenderV425();markWorkLogFormDirty();}});}wlCoworkRenderV425();}
+function wlCoworkCollectV425(lead){if(!wlSharedModeV425())return [];const names=[...wlCoworkNamesV425].sort(),all=members.map(getMemberColumnC);if(!names.length||names.length>9||names.some(n=>n===lead||all.filter(x=>x===n).length!==1))throw new Error('กรุณาเลือกผู้ร่วมงาน 1–9 คนจากรายชื่อสมาชิก');return names;}
+function workTupleV425(row){return (String(row[WORK_PEOPLE_V425]||'').trim()?[...WORK_GROUP_FIELDS_V49,WORK_PEOPLE_V425]:WORK_GROUP_FIELDS_V49).map(field=>canonicalWorkGroupValueV49(row,field));}
+
 function initWorkLogForm(){
  initTargetPickerEvents();
  const d=document.getElementById('wlDate'),dd=document.getElementById('wlDateDisplay');if(!d.value)d.value=localDateISO();dd.value=formatMuggleDateDisplay(d.value);
- initRecorderSearch();if(!wlTasks().length)addWorkTask();
+ initRecorderSearch();wlCoworkInitV425();if(!wlTasks().length)addWorkTask();
 }
 function clearWorkPhoto(){
  workPhotoPreparedV423=null;const input=document.getElementById('wlPhoto');const preview=document.getElementById('workPhotoPreview');if(input)input.value='';if(preview){preview.hidden=true;preview.innerHTML='';}
@@ -3864,7 +3891,7 @@ function workLogRowsMatchV47(rows,payload){
  const found=rows.filter(row=>getFirstValue(row,['Client Request ID'])===payload.clientRequestId);
  const unique=new Map(found.map(row=>[getFirstValue(row,['Work ID']),row]));if(unique.has('')||unique.size!==payload.tasks.length)return false;
  const actual=[...unique.values()];
- if(actual.some(row=>getFirstValue(row,['Work Log Version'])!=='4'||parseMuggleDateDisplay(formatWorkDate(getFirstValue(row,['วันที่ (มักเกิ้ล)'])))!==payload.muggleDate||normalizeMuggleTimeValueV47(getFirstValue(row,['เวลา (มักเกิ้ล)']))!==payload.muggleTime||getFirstValue(row,['ผู้ลงบันทึก'])!==payload.recorder))return false;
+ if(actual.some(row=>getFirstValue(row,['Work Log Version'])!=='4'||parseMuggleDateDisplay(formatWorkDate(getFirstValue(row,['วันที่ (มักเกิ้ล)'])))!==payload.muggleDate||normalizeMuggleTimeValueV47(getFirstValue(row,['เวลา (มักเกิ้ล)']))!==payload.muggleTime||getFirstValue(row,['ผู้ลงบันทึก'])!==payload.recorder||JSON.stringify(workCoworkNamesFromRowV425(row))!==JSON.stringify(payload.participants||[])))return false;
  const keys=actual.map(row=>{const names=splitPipeValues(getFirstValue(row,['ของที่ได้รับ'])).filter(Boolean),qtys=splitPipeValues(getFirstValue(row,['จำนวนของที่ได้รับ']));return workLogTaskKeyV47({category:getFirstValue(row,['Category']),workType:getFirstValue(row,['ประเภทการทำงาน']),targetIds:splitPipeValues(getFirstValue(row,['Target ID'])).filter(Boolean),items:names.map((name,i)=>({name,qty:Number(qtys[i])}))});}).sort();
  const expected=payload.tasks.map(workLogTaskKeyV47).sort();return keys.every((key,i)=>key===expected[i]);
 }
@@ -3903,15 +3930,15 @@ async function submitWorkLog(ev){
    commitMuggleDateDisplay();const muggleDate=document.getElementById('wlDate').value,muggleTime=normalizeMuggleTimeValueV47(document.getElementById('wlTime').value),recorder=document.getElementById('wlRecorder').value.trim();
    if(!dcUserV411||(!isSuperAdminV424()&&recorder!==dcUserV411.name)||(!members.some(r=>getMemberColumnC(r)===recorder)&&recorder!==dcUserV411.name))throw new Error('กรุณาเลือกผู้ลงบันทึกจากรายชื่อสมาชิก');
    if(!muggleDate||!muggleTime)throw new Error('กรุณากรอกวันที่และเวลาให้ถูกต้อง');
-   const tasks=collectWorkTasksV47();
+   const tasks=collectWorkTasksV47(),participants=wlCoworkCollectV425(recorder);
    const files=[...document.getElementById('wlPhoto').files];if(!files.length||files.length>5)throw new Error('กรุณาแนบรูป 1–5 รูป');if(files.some(f=>f.size>8*1024*1024))throw new Error('รูปต้นฉบับต้องไม่เกิน 8 MB ต่อรูป');
-   const signature=JSON.stringify({workLogVersion:'4.8',recorder,muggleDate,muggleTime,tasks,files:files.map(f=>[f.name,f.size,f.lastModified])});
+   const signature=JSON.stringify({workLogVersion:'4.8',recorder,participants,muggleDate,muggleTime,tasks,files:files.map(f=>[f.name,f.size,f.lastModified])});
    if(wlPendingSignature&&wlPendingSignature!==signature)throw new Error('มีบันทึกเดิมที่ยังรอตรวจสอบ กรุณาคืนข้อมูลเดิมและลองส่งซ้ำ หรือตรวจประวัติก่อนรีเฟรชหน้า');
    if(!wlBatchRequestId)wlBatchRequestId=window.crypto?.randomUUID?.()||('REQ-'+Date.now()+'-'+Math.random().toString(36).slice(2));
    if(!wlPendingSignature)wlBatchSubmittedAt=clickedAt;
    workLogSaveInFlight=true;btn.disabled=true;showUploadProcessing('กำลังเตรียมรูปการทำงาน…');status.textContent='กำลังเตรียมข้อมูล…';status.className='form-status';
    const photos=[];const cached=workPhotoPreparedV423;if(cached&&cached.files.length===files.length&&cached.files.every((f,i)=>f===files[i]||(f.name===files[i].name&&f.size===files[i].size&&f.lastModified===files[i].lastModified))){await cached.promise;if(!cached.error&&cached.photos.length===files.length)photos.push(...cached.photos.map(({name,mimeType,data})=>({name,mimeType,data})));}if(!photos.length)for(const file of files){const photo=await prepareWorkPhoto(file);photos.push({name:photo.name,mimeType:photo.mimeType,data:photo.data});updateUploadProcessing(`กำลังเตรียมรูป ${photos.length}/${files.length}`);}
-   payload={action:'saveWorkBatch',workLogVersion:'4.8',clientRequestId:wlBatchRequestId,submittedAt:wlBatchSubmittedAt,recorder,muggleDate,muggleTime,tasks,photos};wlPendingSignature=signature;
+   payload={action:participants.length?'saveWorkGroupV425':'saveWorkBatch',workLogVersion:'4.8',clientRequestId:wlBatchRequestId,submittedAt:wlBatchSubmittedAt,recorder,participants,muggleDate,muggleTime,tasks,photos};wlPendingSignature=signature;
    updateUploadProcessing('กำลังบันทึกการทำงาน…');
    let confirmed=false;
    try{
@@ -3924,8 +3951,8 @@ async function submitWorkLog(ev){
    if(!confirmed){updateUploadProcessing('กำลังตรวจสอบบันทึกในฐานข้อมูล…');confirmed=await waitForSubmittedWorkLogVisible(wlBatchRequestId,tasks.length,payload);}
    if(confirmed)wakeDiscordQueueV423();
    if(!confirmed){fail('ยังยืนยันการบันทึกไม่ได้ • ข้อมูลยังอยู่ครบ กดบันทึกซ้ำได้โดยไม่สร้างรายการซ้ำ (ห้ามแก้ข้อมูลระหว่างรอตรวจสอบ)');return;}
-   form.reset();clearWorkPhoto();document.getElementById('wlTasks').innerHTML='';clearPending();initWorkLogForm();rebuildWorkLogLookups();workLogFormDirty=false;
-   status.textContent=`บันทึกสำเร็จ ${tasks.length} การทำงาน`;status.className='form-status success';syncData();
+   form.reset();wlCoworkNamesV425.clear();clearWorkPhoto();document.getElementById('wlTasks').innerHTML='';clearPending();initWorkLogForm();rebuildWorkLogLookups();workLogFormDirty=false;
+   status.textContent=`บันทึกสำเร็จ ${tasks.length} การทำงาน${participants.length?' · ผู้ทำงาน '+(participants.length+1)+' คน':''}`;status.className='form-status success';syncData();
  }catch(e){fail(e.message||'บันทึกไม่สำเร็จ');}finally{workLogSaveInFlight=false;btn.disabled=false;hideUploadProcessing();if(perfAgainV414)perfRequestSyncV414();}
 }
 
@@ -4316,7 +4343,7 @@ function initInventoryV45(){
 
 
 /* V4.14: one page-aware polling loop, conditional snapshots, jitter and backoff. */
-const PERF_VERSION_V414='4.19'; // compatible data protocol; UI V4.20.3
+const PERF_VERSION_V414='4.25'; // compatible data protocol; UI V4.20.3
 let rankedMemberCountV416=null;
 function applyRankedMemberCountV416(r){
  const count=r?.rankedMemberCount;
@@ -4329,10 +4356,10 @@ function renderRankedMemberCountV416(){
 }
 let perfSeenAtV414=Object.create(null),perfKnownV414=Object.create(null),perfTimerV414=0,perfAgainV414=false,perfFailuresV414=0,perfIoEpochV414=0,perfForegroundV414=0,perfInventoryCountV414=null,perfLastSyncV414=0,perfHistoryLimitV414=30,perfLastPageV414='',perfAdminLoadedV414=false,perfForceFreshV414=false;
 let perfActiveReadV423=null,perfAbortAtV423=0,fastQueueSupportedV423=false,fastQueueTimerV423=0,fastQueueRunningV423=false,fastQueueAgainV423=false;
-const perfWriteActionsV414=new Set(['saveWorkBatch','saveInventoryBatch','saveFermentation','saveFermentationBatch','saveAchievementRules','saveBondRules','inventoryReverseBatch','medicineSave','medicineReverse','saveStockReportSettings','stockCatalogCreate','stockReport','saveZoneSettings','watchCheckIn','watchCheckOut','watchSubmitReport','watchDeleteHistory','discordAddAdmin','discordRemoveAdmin','discordIssueInvite']);
+const perfWriteActionsV414=new Set(['saveWorkBatch','saveWorkGroupV425','saveInventoryBatch','saveFermentation','saveFermentationBatch','saveAchievementRules','saveBondRules','inventoryReverseBatch','medicineSave','medicineReverse','saveStockReportSettings','stockCatalogCreate','stockReport','saveZoneSettings','watchCheckIn','watchCheckOut','watchSubmitReport','watchDeleteHistory','discordAddAdmin','discordRemoveAdmin','discordIssueInvite']);
 function fastQueueAfterCommitV423(action,r){
  if(!fastQueueSupportedV423||!dcSessionV411||dcReloadingV411||r?.ok!==true)return;
- const confirmed=(action==='saveWorkBatch'&&r.workLogVersion==='4.8'&&r.count>0&&!!r.clientRequestId)||(['saveInventoryBatch','medicineSave','inventoryReceipt','medicineReceipt'].includes(action)&&r.committed===true&&!!r.batch)|| (action==='watchSubmitReport'&&r.requested?.reported===true)||(action==='stockReport'&&r.queued===true);
+ const confirmed=(['saveWorkBatch','saveWorkGroupV425'].includes(action)&&r.workLogVersion==='4.8'&&r.count>0&&!!r.clientRequestId)||(['saveInventoryBatch','medicineSave','inventoryReceipt','medicineReceipt'].includes(action)&&r.committed===true&&!!r.batch)|| (action==='watchSubmitReport'&&r.requested?.reported===true)||(action==='stockReport'&&r.queued===true);
  if(confirmed)wakeDiscordQueueV423();
 }
 function wakeDiscordQueueV423(){
@@ -4413,7 +4440,7 @@ async function syncData(){
  const page=perfPageV414(),plan=perfPlanV414(page),fresh=perfForceFreshV414,epoch=perfIoEpochV414,hEpoch=historyReadEpoch,zEpoch=zoneReadEpochV46,iEpoch=inventoryEpochV45,iSeq=inventoryLoadSequenceV45;let ok=false,changed=false,adminLoad='',busyRetry=false;perfForceFreshV414=false;const controller=new AbortController();perfActiveReadV423={controller,key:perfPlanKeyV423(page,plan)};const readStarted=performance.now();
  try{
   const r=await dcApiV411('performanceSync',{...plan,fresh,known:perfKnownV414},true,controller.signal);fastQueueSupportedV423=r.fastQueueVersion==='4.20.3';console.debug('MBA_SYNC_V423',JSON.stringify({page,detail:plan.detail,roundTripMs:Math.round(performance.now()-readStarted),serverReadMs:r.serverReadMs??null,cacheHits:r.cacheHits??null,cacheMisses:r.cacheMisses??null}));
-  if(r.performanceVersion!==PERF_VERSION_V414)throw new Error('กรุณา Deploy Apps Script V4.20.4 ให้ตรงกับเว็บไซต์');
+  if(r.performanceVersion!==PERF_VERSION_V414)throw new Error('กรุณา Deploy Apps Script V4.20.5 ให้ตรงกับเว็บไซต์');
   if(epoch!==perfIoEpochV414||document.hidden||dcReloadingV411){perfAgainV414=true;return false;}
   busyRetry=[...Object.values(r.sheets||{}),r.detail].some(x=>x&&!x.ok&&['SYNC_BUSY','INVENTORY_BUSY'].includes(x.code));
   const roleChanged=dcUserV411?.adminRole!==r.user.adminRole;
@@ -4946,7 +4973,7 @@ function dcResetGateV411(){dcRegistrationV411=null;dcElV411('dcRegisterFormV411'
 function dcClearStoredV411(){try{localStorage.removeItem(DC_SESSION_KEY_V411);sessionStorage.removeItem(DC_OAUTH_KEY_V411);}catch(e){}dcSessionV411='';}
 function dcForceLoginV411(message){if(dcReloadingV411)return;dcReloadingV411=true;dcClearStoredV411();dcShowGateV411(message,true);try{sessionStorage.setItem(DC_NOTICE_KEY_V411,message);}catch(e){}if(dcStartedV411)location.reload();else{dcReloadingV411=false;dcResetGateV411();}}
 function dcUserProfileV411(user){
- if(!user||typeof user.name!=='string'||!user.name||typeof user.discordId!=='string'||!/^\d{15,20}$/.test(user.discordId)||!['MEMBER','ADMIN','SUPER_ADMIN'].includes(user.adminRole)||user.isAdmin!==(user.adminRole!=='MEMBER'))throw new Error('กรุณา Deploy Apps Script V4.20.4 ให้ตรงกับเว็บไซต์');
+ if(!user||typeof user.name!=='string'||!user.name||typeof user.discordId!=='string'||!/^\d{15,20}$/.test(user.discordId)||!['MEMBER','ADMIN','SUPER_ADMIN'].includes(user.adminRole)||user.isAdmin!==(user.adminRole!=='MEMBER'))throw new Error('กรุณา Deploy Apps Script V4.20.5 ให้ตรงกับเว็บไซต์');
  const roleChanged=dcUserV411?.adminRole!==user.adminRole,identityChanged=!dcUserV411||dcUserV411.name!==user.name||dcUserV411.team!==user.team;dcUserV411=user;isGoogleAdmin=user.isAdmin;stockReportAccessRenderV419();if(dcStartedV411&&(identityChanged||roleChanged))initRecorderSearch();if(roleChanged&&dcStartedV411)perfRoleChangedV414();
  const profile=dcElV411('dcProfileV411');profile.hidden=false;dcElV411('dcProfileNameV411').textContent=user.name;dcElV411('dcProfileRoleV411').textContent=adminRoleLabelV424(user.adminRole);
  const adminNav=document.querySelector('.nav-group-v494:last-child');if(adminNav)adminNav.hidden=!user.isAdmin;
@@ -5002,7 +5029,7 @@ async function dcInitialV411(){
    const data=await dcApiV411('discordFinish',{code,state,verifier:pending.verifier},false);if(data.registrationRequired)dcRegistrationFormV411(data,pending.verifier);else dcApplyLoginV411(data);return;
   }
   const notice=sessionStorage.getItem(DC_NOTICE_KEY_V411);sessionStorage.removeItem(DC_NOTICE_KEY_V411);const token=localStorage.getItem(DC_SESSION_KEY_V411);
-  if(dcValidTokenV411(token)){dcSessionV411=token;const hint=history.state?.appPage;const bootPage=typeof hint==='string'&&Object.prototype.hasOwnProperty.call(ZONE_PAGE_MAP_V46,hint)&&document.getElementById(hint)?.classList.contains('page')?hint:'home';const bootPlan=perfPlanV414(bootPage);if(bootPage==='achievement'&&history.state?.appMajor==='bond')bootPlan.detail='bond';bootPlan.offset=0;const r=await dcApiV411('performanceSync',{...bootPlan,known:{}});if(r.performanceVersion!==PERF_VERSION_V414)throw new Error('กรุณา Deploy Apps Script V4.20.4 ก่อนเปิดใช้งาน');fastQueueSupportedV423=r.fastQueueVersion==='4.20.3';dcUserProfileV411(r.user);applyRankedMemberCountV416(r);zoneApplySettingsV46(r.zones);let ready=true;for(const name of bootPlan.sheets){if(!perfApplySheetV414(name,r.sheets?.[name]))ready=false;}if(ready){perfLastSyncV414=Date.now();perfLastPageV414=bootPage;perfStatusV414(perfPlanV414(bootPage).detail?'กำลังโหลดข้อมูลของหน้านี้…':'เชื่อมต่อฐานข้อมูลแล้ว • '+new Date().toLocaleTimeString('th-TH'));}dcOpenAppV411();const actual=perfPlanV414();if(ready&&perfPageV414()===bootPage&&actual.detail===bootPlan.detail&&actual.offset===bootPlan.offset&&actual.sheets.every(n=>perfKnownV414[n])&&(!actual.detail||perfApplyDetailV414(actual.detail,r.detail))){render();perfLastSyncV414=Date.now();perfLastPageV414=bootPage;perfAgainV414=false;perfStatusV414('เชื่อมต่อฐานข้อมูลแล้ว • '+new Date().toLocaleTimeString('th-TH'));perfScheduleV414(perfDelayV414(bootPage));}}else dcStatusV411(notice||'เข้าสู่ระบบด้วยบัญชี Discord ของคุณ',!!notice);
+  if(dcValidTokenV411(token)){dcSessionV411=token;const hint=history.state?.appPage;const bootPage=typeof hint==='string'&&Object.prototype.hasOwnProperty.call(ZONE_PAGE_MAP_V46,hint)&&document.getElementById(hint)?.classList.contains('page')?hint:'home';const bootPlan=perfPlanV414(bootPage);if(bootPage==='achievement'&&history.state?.appMajor==='bond')bootPlan.detail='bond';bootPlan.offset=0;const r=await dcApiV411('performanceSync',{...bootPlan,known:{}});if(r.performanceVersion!==PERF_VERSION_V414)throw new Error('กรุณา Deploy Apps Script V4.20.5 ก่อนเปิดใช้งาน');fastQueueSupportedV423=r.fastQueueVersion==='4.20.3';dcUserProfileV411(r.user);applyRankedMemberCountV416(r);zoneApplySettingsV46(r.zones);let ready=true;for(const name of bootPlan.sheets){if(!perfApplySheetV414(name,r.sheets?.[name]))ready=false;}if(ready){perfLastSyncV414=Date.now();perfLastPageV414=bootPage;perfStatusV414(perfPlanV414(bootPage).detail?'กำลังโหลดข้อมูลของหน้านี้…':'เชื่อมต่อฐานข้อมูลแล้ว • '+new Date().toLocaleTimeString('th-TH'));}dcOpenAppV411();const actual=perfPlanV414();if(ready&&perfPageV414()===bootPage&&actual.detail===bootPlan.detail&&actual.offset===bootPlan.offset&&actual.sheets.every(n=>perfKnownV414[n])&&(!actual.detail||perfApplyDetailV414(actual.detail,r.detail))){render();perfLastSyncV414=Date.now();perfLastPageV414=bootPage;perfAgainV414=false;perfStatusV414('เชื่อมต่อฐานข้อมูลแล้ว • '+new Date().toLocaleTimeString('th-TH'));perfScheduleV414(perfDelayV414(bootPage));}}else dcStatusV411(notice||'เข้าสู่ระบบด้วยบัญชี Discord ของคุณ',!!notice);
  }catch(e){dcStatusV411(String(e.message||e),true);if(dcSessionV411){dcElV411('dcRetryV411').hidden=false;dcElV411('dcLoginButtonV411').hidden=true;}}finally{dcSetBusyV411(false);}}
 async function dcLogoutV411(){if(dcBusyV411||!dcSessionV411)return;if(!confirm('ต้องการออกจากระบบ Discord ของเว็บไซต์ใช่หรือไม่?'))return;dcSetBusyV411(true);try{await dcApiV411('discordLogout');dcClearStoredV411();location.reload();}catch(e){alert('ยังยืนยันการออกจากระบบไม่ได้ กรุณาลองใหม่: '+e.message);}finally{dcSetBusyV411(false);}}
 function dcAdminStatusV411(message,error=false){const el=dcElV411('dcAdminStatusV411');el.textContent=message;el.classList.toggle('dc-error-v411',error);}
