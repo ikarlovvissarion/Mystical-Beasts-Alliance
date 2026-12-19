@@ -2,8 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mystical Beasts Alliance | V4.20.30.23</title>
-<meta name="mba-release" content="4.20.30.23">
+<title>Mystical Beasts Alliance | V4.20.30.24</title>
+<meta name="mba-release" content="4.20.30.24">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+Thai:wght@500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style id="navigation-history-zoom-styles">
@@ -1539,6 +1539,14 @@ html.zoomed-v415{overflow-x:auto!important}html.zoomed-v415 body{overflow-x:visi
 .stock-catalog-button-v422{white-space:normal!important;min-height:40px}
 .stock-catalog-note-v422{font-size:12px;line-height:1.6;color:#d8bb90}
 #catalogDialogV422{width:min(540px,calc(100vw - 26px));max-height:88dvh;box-sizing:border-box;padding:0;border:1px solid #a47b42;border-radius:14px;background:#21170f;color:#f4e4c8;margin:auto;overflow:auto;box-shadow:0 22px 80px #000b;font-family:inherit}
+#catalogDialogV422 [hidden]{display:none!important}
+#catalogDialogV422 .modes24{display:flex;gap:8px;padding:15px 20px 0}
+#catalogDialogV422 .modes24 button,#removeBtn24{flex:1;padding:10px;border:1px solid #916e41;border-radius:9px;color:#efd5a7;background:#352215;font:inherit;cursor:pointer}
+#catalogDialogV422 .modes24 [aria-pressed=true]{background:#704a26;border-color:#e8bd74;color:#ffe8bb}
+#catalogDialogV422 #removeBtn24{background:#84382d;color:#ffeddb;border-color:#d98c68}
+#catalogDialogV422 button:disabled{opacity:.55;cursor:default}
+#removePanel24 select{box-sizing:border-box;min-width:0;width:100%;background:#21160e;border:1px solid #86653c;color:#ffe6be;font:inherit;padding:12px;border-radius:8px}
+#removeInfo24{overflow-wrap:anywhere;color:#ffdb95}
 #catalogDialogV422::backdrop{background:#090604c9;backdrop-filter:blur(3px)}
 #catalogDialogV422[open]{display:block}#catalogDialogV422 form{margin:0}.catalog-head-v422{padding:20px 22px 16px;border-bottom:1px solid #775b36;background:linear-gradient(145deg,#49311b,#2c1d12);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.catalog-head-v422 h3{font-size:22px;margin:4px 0 0;color:#f2d7a5}.catalog-head-v422 small{color:#d4af78;letter-spacing:1.5px}.catalog-fields-v422{display:grid;gap:16px;padding:20px 22px;border:0;margin:0;min-width:0}.catalog-fields-v422 label{display:grid;gap:7px;color:#e9d0aa;font-size:13px}.catalog-fields-v422 input{min-width:0;width:100%;box-sizing:border-box;border:1px solid #86653c;border-radius:8px;background:#160f0a;color:#f5e3c5;padding:12px;font:inherit}.catalog-fields-v422 input:focus{outline:2px solid #bd9355;outline-offset:1px}.catalog-fields-v422 input::placeholder{color:#a99274}.catalog-start-v422{border:1px solid #7a5b35;border-radius:8px;padding:12px;background:#322214;display:flex;align-items:center;justify-content:space-between;gap:12px}.catalog-start-v422 strong{font-size:26px;color:#efcc8b}.catalog-foot-v422{padding:0 22px 20px;display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}.catalog-foot-v422 button{min-height:42px}.catalog-msg-v422{margin:0 22px 15px;min-height:1.4em;overflow-wrap:anywhere;color:#dac69f;font-size:13px}.catalog-msg-v422[data-error=true]{color:#f1a699}.catalog-msg-v422[data-error=false]{color:#bcd5ac}.catalog-fields-v422 fieldset{min-width:0}
 @media(max-width:700px){#beasts .forest-scene-v421{min-height:254px}#beasts .forest-scene-v421::before{background-position:64% center}#beasts .forest-scene-v421::after{background:linear-gradient(90deg,#24170ff5,#24170fc5 48%,#24170f38 100%),linear-gradient(0deg,#24170fb0,transparent 50%)}.catalog-head-v422{padding:15px}.catalog-fields-v422{padding:16px 15px;gap:13px}.catalog-foot-v422{padding:0 15px 15px}.catalog-msg-v422{margin:0 15px 12px}}
@@ -2208,7 +2216,7 @@ body:has(#professorOfficeV42312.active) #travelDockV42312{position:absolute}
  <button id="dcLoginButtonV411" type="button" class="dc-login-v411" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.7 5.3a18.5 18.5 0 0 0-4.6-1.4l-.6 1.2a17 17 0 0 0-5 0L9 3.9a18.5 18.5 0 0 0-4.7 1.4C1.3 9.7.5 14 .9 18.2a19 19 0 0 0 5.7 2.8l1.2-2a12 12 0 0 1-1.8-.9l.4-.3a13.8 13.8 0 0 0 11.2 0l.4.3a12 12 0 0 1-1.8.9l1.2 2a19 19 0 0 0 5.7-2.8c.5-4.9-.8-9.1-3.4-12.9ZM8.4 15.5c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm7.2 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></svg> เข้าสู่ระบบด้วย Discord</button>
  <button id="dcRetryV411" class="dc-secondary-v411" type="button" hidden>ตรวจสอบการเข้าสู่ระบบอีกครั้ง</button>
  <form id="dcRegisterFormV411" hidden><div class="dc-register-heading-v411"><h2>สมัครสมาชิกเว็บไซต์</h2><small id="dcDiscordIdentityV411"></small></div><label for="dcRegisterNameV411">ชื่อสมาชิกจากฐานข้อมูล</label><input class="prefix-select-search-v42308" type="search" autocomplete="off" aria-label="ค้นหาชื่อสมาชิก" placeholder="ค้นหาชื่อสมาชิก (อักษรแรก)" data-prefix-select-v42308="dcRegisterNameV411" oninput="filterSelectV42308(this)"><select id="dcRegisterNameV411" required></select><label for="dcInviteV411">รหัสสมัครครั้งเดียวจาก Admin</label><input id="dcInviteV411" required type="password" autocomplete="off" spellcheck="false" maxlength="64" placeholder="รหัสสำหรับสมาชิกที่เลือก"><label class="dc-confirm-v411"><input type="checkbox" id="dcConfirmV411" required> ยืนยันว่าชื่อที่เลือกเป็นตัวฉันจริง และเข้าใจว่าจะเปลี่ยน Discord ID เองไม่ได้</label><button id="dcRegisterButtonV411" class="dc-login-v411" type="submit">ยืนยันและผูกบัญชี</button><button id="dcRegisterCancelV411" class="dc-secondary-v411" type="button">กลับไปเข้าสู่ระบบ</button></form>
- <p id="dcLoginStatusV411" role="status" aria-live="polite">กำลังตรวจสอบการเข้าสู่ระบบ…</p><p class="release-gate-v42301">WEB V4.20.30.23 · <span id="releaseGateServerV42301">รอเชื่อมต่อฐานข้อมูล</span></p><p class="dc-privacy-v411">ใช้ Discord ID เพื่อยืนยันสิทธิ์สมาชิกและผู้ดูแล ไม่ขออีเมลหรือรหัสผ่าน Discord</p></div>
+ <p id="dcLoginStatusV411" role="status" aria-live="polite">กำลังตรวจสอบการเข้าสู่ระบบ…</p><p class="release-gate-v42301">WEB V4.20.30.24 · <span id="releaseGateServerV42301">รอเชื่อมต่อฐานข้อมูล</span></p><p class="dc-privacy-v411">ใช้ Discord ID เพื่อยืนยันสิทธิ์สมาชิกและผู้ดูแล ไม่ขออีเมลหรือรหัสผ่าน Discord</p></div>
 </section>
 
 <div id="livingBorderV495" aria-hidden="true"><div class="forbidden-forest-side-v496 left"></div><div class="forbidden-forest-side-v496 right"></div><div class="forbidden-forest-bottom-v496"></div><div class="forest-vine-v495 left"><svg viewBox="0 0 160 900" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -2323,7 +2331,7 @@ body:has(#professorOfficeV42312.active) #travelDockV42312{position:absolute}
 <button class="village-sign-v4230" type="button" onclick="document.getElementById('villageTitleV4229').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})"><span class="village-sign-letter-v4230">หมู่บ้านนักสัตว์วิเศษ</span><span class="village-sign-arrow-v4230" aria-hidden="true">↓</span></button>
 <div id="homeNewsV4230" class="home-news-v4230" hidden><span class="news-mark-v4230">✦ ข่าวสารชมรม</span><div class="news-window-v4230" id="newsWindowV4230"><div class="news-track-v4230" id="newsTrackV4230"><span id="homeNewsTextV4230"></span><span id="homeNewsRepeatV4230" aria-hidden="true"></span></div></div><button type="button" id="newsPauseV4230" aria-label="หยุดข้อความเลื่อน" aria-pressed="false">Ⅱ</button></div>
 </div>
-<div id="releaseCheckV42301" hidden class="release-check-v42301" role="status" data-state="pending"><strong>WEB V4.20.30.23</strong><span id="releaseServerV42301" class="release-server-v42301">กำลังตรวจสอบ Apps Script</span></div>
+<div id="releaseCheckV42301" hidden class="release-check-v42301" role="status" data-state="pending"><strong>WEB V4.20.30.24</strong><span id="releaseServerV42301" class="release-server-v42301">กำลังตรวจสอบ Apps Script</span></div>
 </div>
 <div class="summary-grid summary-grid-3">
 <button class="summary-card" onclick="showPage('beasts')"><span class="magic-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 16c-3-5-7-3-9 1-2 4-1 8 3 9 2 1 4-1 6-1s4 2 6 1c4-1 5-5 3-9-2-4-6-6-9-1Z"/><ellipse cx="5.5" cy="11" rx="3" ry="4.5" transform="rotate(-25 5.5 11)"/><ellipse cx="12.5" cy="6.5" rx="3" ry="4.5" transform="rotate(-10 12.5 6.5)"/><ellipse cx="19.5" cy="6.5" rx="3" ry="4.5" transform="rotate(10 19.5 6.5)"/><ellipse cx="26.5" cy="11" rx="3" ry="4.5" transform="rotate(25 26.5 11)"/></svg></span><b id="creatureCount">0</b><small>BEASTS</small></button>
@@ -2669,7 +2677,7 @@ body:has(#professorOfficeV42312.active) #travelDockV42312{position:absolute}
     </div>
     <button id="inv45Refresh" class="inv45-secondary" type="button" aria-label="รีเฟรชคลังชมรม">↻ รีเฟรช</button>
   </div>
-  <div class="stock-report-bar-v419" id="stockReportBarInventoryV419" hidden><div><b>รายงานยอดคลังรวม</b><small>ยอดคงเหลือจริงทั้งหมด ณ เวลาที่รายงาน</small></div><button class="inv45-secondary stock-report-btn-v419" type="button" id="stockReportSendInventoryV419">ส่งรายงานไป Discord</button><button type="button" class="inv45-secondary stock-catalog-button-v422" id="catalogAddInventoryV422" data-catalog-add-v422="inventory">+ เพิ่มรายการใหม่</button><button class="inv45-secondary" type="button" id="stockReportCheckInventoryV419" hidden>ตรวจสอบสถานะ</button><span class="stock-report-status-v419" id="stockReportStatusInventoryV419" role="status"></span></div>
+  <div class="stock-report-bar-v419" id="stockReportBarInventoryV419" hidden><div><b>รายงานยอดคลังรวม</b><small>ยอดคงเหลือจริงทั้งหมด ณ เวลาที่รายงาน</small></div><button class="inv45-secondary stock-report-btn-v419" type="button" id="stockReportSendInventoryV419">ส่งรายงานไป Discord</button><button type="button" class="inv45-secondary stock-catalog-button-v422" id="catalogAddInventoryV422" data-catalog-add-v422="inventory">เพิ่ม / ลบรายการ</button><button class="inv45-secondary" type="button" id="stockReportCheckInventoryV419" hidden>ตรวจสอบสถานะ</button><span class="stock-report-status-v419" id="stockReportStatusInventoryV419" role="status"></span></div>
   <div id="inv45DataStatus" class="inv45-data-status" role="status" aria-live="polite">กำลังโหลดข้อมูลคลัง…</div>
   <div id="inv45Pending" class="inv45-pending" role="status" aria-live="polite" hidden>
     <strong id="inv45PendingTitle">กำลังตรวจสอบรายการที่ส่ง</strong>
@@ -2740,7 +2748,7 @@ body:has(#professorOfficeV42312.active) #travelDockV42312{position:absolute}
 <section id="medicine" class="page" aria-labelledby="medicineTitleV419">
  <div class="page-heading"><div><p class="eyebrow">MEDICINE INVENTORY</p><h2 id="medicineTitleV419">คลังยา</h2></div><span class="count-badge" id="medicineCountV419">0</span></div>
  <div class="inv45-toolbar"><div class="inv45-tabs" role="tablist" aria-label="เมนูคลังยา"><button class="inv45-tab" type="button" role="tab" data-med-tab-v419="stock" id="medicineTabStockV421" aria-controls="medicineStockV419" tabindex="0" aria-selected="true">ยาคงเหลือ</button><button class="inv45-tab" type="button" role="tab" data-med-tab-v419="withdraw" id="medicineTabWithdrawV421" aria-controls="medicineFormPanelV419" tabindex="-1" aria-selected="false">นำออก</button><button class="inv45-tab" type="button" role="tab" data-med-tab-v419="import" id="medicineTabImportV421" aria-controls="medicineFormPanelV419" tabindex="-1" aria-selected="false">นำเข้า</button></div><button type="button" class="inv45-secondary" id="medicineRefreshV419">↻ รีเฟรช</button></div>
- <div class="stock-report-bar-v419" id="stockReportBarMedicineV419" hidden><div><b>รายงานยอดคลังยารวม</b><small>ยอดคงเหลือจริงทั้งหมด ณ เวลาที่รายงาน</small></div><button class="inv45-secondary stock-report-btn-v419" type="button" id="stockReportSendMedicineV419">ส่งรายงานไป Discord</button><button type="button" class="inv45-secondary stock-catalog-button-v422" id="catalogAddMedicineV422" data-catalog-add-v422="medicine">+ เพิ่มรายการใหม่</button><button class="inv45-secondary" type="button" id="stockReportCheckMedicineV419" hidden>ตรวจสอบสถานะ</button><span class="stock-report-status-v419" id="stockReportStatusMedicineV419" role="status"></span></div>
+ <div class="stock-report-bar-v419" id="stockReportBarMedicineV419" hidden><div><b>รายงานยอดคลังยารวม</b><small>ยอดคงเหลือจริงทั้งหมด ณ เวลาที่รายงาน</small></div><button class="inv45-secondary stock-report-btn-v419" type="button" id="stockReportSendMedicineV419">ส่งรายงานไป Discord</button><button type="button" class="inv45-secondary stock-catalog-button-v422" id="catalogAddMedicineV422" data-catalog-add-v422="medicine">เพิ่ม / ลบรายการ</button><button class="inv45-secondary" type="button" id="stockReportCheckMedicineV419" hidden>ตรวจสอบสถานะ</button><span class="stock-report-status-v419" id="stockReportStatusMedicineV419" role="status"></span></div>
  <p id="medicineDataStatusV419" class="inv45-data-status" role="status">กำลังอ่านข้อมูลคลังยา…</p>
  <div id="medicinePendingV419" class="inv45-pending" hidden><b>มีธุรกรรมคลังยารอตรวจสอบ</b><p id="medicinePendingTextV419"></p><button type="button" class="inv45-secondary" id="medicineCheckV419">ตรวจสอบผลรายการเดิม</button></div>
  <p id="medicinePermissionV4215" class="stock-access-note-v4215">ดูยอดและประวัติได้ · การนำเข้า–นำออกต้องได้รับสิทธิ์คลังยาจาก Admin</p><div id="medicineStockV419" role="tabpanel" class="medicine-stock-v419"><input type="search" id="medicineStockSearchV419" placeholder="ค้นหาชื่อยา หรือหมวดหมู่" aria-label="ค้นหายา"><div id="medicineStockListV419" class="table-wrap"></div></div>
@@ -5301,7 +5309,7 @@ function renderRankedMemberCountV416(){
 let perfSeenAtV414=Object.create(null),perfKnownV414=Object.create(null),perfTimerV414=0,perfAgainV414=false,perfFailuresV414=0,perfIoEpochV414=0,perfForegroundV414=0,perfInventoryCountV414=null,perfLastSyncV414=0,perfHistoryLimitV414=30,perfLastPageV414='',perfAdminLoadedV414=false,perfForceFreshV414=false;
 let perfFastServerV42308=null,perfBeastCountV42308=null,perfEggPreviewV42308=null,perfMutationEpochV42308=0,perfJournalAttemptedV42308=false,perfEggVerifyOwnerV42308='',perfEggVerifyAtV42308=0;
 let perfActiveReadV423=null,perfAbortAtV423=0,fastQueueSupportedV423=false,fastQueueTimerV423=0,fastQueueRunningV423=false,fastQueueAgainV423=false;
-const perfWriteActionsV414=new Set(['manualQuotaResetV4220','saveWorkBatch','saveWorkGroupV425','saveInventoryBatch','saveFermentation','saveFermentationBatch','saveAchievementRules','saveBondRules','inventoryReverseBatch','medicineSave','medicineReverse','saveStockReportSettings','stockCatalogCreate','stockReport','saveZoneSettings','watchCheckIn','watchCheckOut','watchSubmitReport','watchDeleteHistory','discordAddAdmin','discordRemoveAdmin','discordIssueInvite','healerSaveV4215','healerSettingsSaveV4215']);
+const perfWriteActionsV414=new Set(['manualQuotaResetV4220','saveWorkBatch','saveWorkGroupV425','saveInventoryBatch','saveFermentation','saveFermentationBatch','saveAchievementRules','saveBondRules','inventoryReverseBatch','medicineSave','medicineReverse','saveStockReportSettings','stockCatalogCreate','stockCatalogDelete','stockReport','saveZoneSettings','watchCheckIn','watchCheckOut','watchSubmitReport','watchDeleteHistory','discordAddAdmin','discordRemoveAdmin','discordIssueInvite','healerSaveV4215','healerSettingsSaveV4215']);
 function fastQueueAfterCommitV423(action,r){
  if(!fastQueueSupportedV423||!dcSessionV411||dcReloadingV411||r?.ok!==true)return;
  const confirmed=(['saveWorkBatch','saveWorkGroupV425'].includes(action)&&r.workLogVersion==='4.8'&&r.count>0&&!!r.clientRequestId)||(['saveInventoryBatch','medicineSave','inventoryReceipt','medicineReceipt'].includes(action)&&r.committed===true&&!!r.batch)|| (action==='watchSubmitReport'&&r.requested?.reported===true)||(action==='stockReport'&&r.queued===true)||(['healerSaveV4215','healerReceiptV4215'].includes(action)&&r.committed===true&&!!r.requestId&&r.count>0&&(r.notification===undefined||r.notification.queued>0));
@@ -5403,7 +5411,7 @@ async function syncData(){
   if(samePage&&plan.detail==='journal')perfJournalAttemptedV42308=true;const nextPlan=perfPlanV414();if(nextPlan.sheets.some(n=>!plan.sheets.includes(n))||nextPlan.detail!==plan.detail)perfAgainV414=true;
   // No full-page DOM rebuild for unchanged snapshots or pages hidden by navigation.
   if(changed||roleChanged||perfLastPageV414!==currentPageId)render();if(currentPageId==='notebook'){cottageUpdateAccessV4217();cottageRenderHistoryV4217();}perfLastPageV414=page;
-  perfLastSyncV414=Date.now();ok=all;const si=document.getElementById('syncInfo');if(si)si.title='V4.20.30.23 | Server '+(r.serverReadMs??'—')+' ms | Round trip '+Math.round(performance.now()-readStarted)+' ms | Cache '+(r.cacheHits??0)+' hits / '+(r.cacheMisses??0)+' misses';
+  perfLastSyncV414=Date.now();ok=all;const si=document.getElementById('syncInfo');if(si)si.title='V4.20.30.24 | Server '+(r.serverReadMs??'—')+' ms | Round trip '+Math.round(performance.now()-readStarted)+' ms | Cache '+(r.cacheHits??0)+' hits / '+(r.cacheMisses??0)+' misses';
   perfStatusV414((perfAgainV414?'กำลังอัปเดตข้อมูลของหน้านี้…':all?'เชื่อมต่อฐานข้อมูลแล้ว':'บางข้อมูลยังอัปเดตไม่ได้ · ใช้ข้อมูลล่าสุดที่ยืนยันได้')+' • '+new Date().toLocaleTimeString('th-TH'));
   adminLoad=page==='admin'&&adminAllowedV424(adminCategoryV419)&&['watch','journey','bond','accounts'].includes(adminCategoryV419)&&perfAdminLoadedV414!==adminCategoryV419?adminCategoryV419:'';
   return all;
@@ -6028,10 +6036,11 @@ function presenceInitV427(){
 function releaseReceiveV42301(data){
  const root=document.getElementById('releaseCheckV42301'),label=document.getElementById('releaseServerV42301'),gate=document.getElementById('releaseGateServerV42301');if(!root||!label)return;
  let state='old',message='Apps Script ยังเป็นรุ่นก่อน V4.20.30 · กรุณา Deploy New version';
- if(data?.appRelease==='4.20.30.19'){state='ok';message='GS V4.20.30.19 · เชื่อมต่อแล้ว';}
- else if(data?.appRelease==='4.20.30.18'){state='old';message='GS V4.20.30.18 · กรุณา Deploy V4.20.30.19';}
- else if(data?.appRelease==='4.20.30.15'){state='old';message='GS V4.20.30.15 · กรุณา Deploy V4.20.30.19';}
- else if(data?.appRelease==='4.20.30.14'){state='old';message='GS V4.20.30.14 · กรุณา Deploy V4.20.30.19';}
+ if(data?.appRelease==='4.20.30.24'){state='ok';message='GS V4.20.30.24 · เชื่อมต่อแล้ว';}
+ else if(data?.appRelease==='4.20.30.19'){state='old';message='GS V4.20.30.19 · กรุณา Deploy V4.20.30.24';}
+ else if(data?.appRelease==='4.20.30.18'){state='old';message='GS V4.20.30.18 · กรุณา Deploy V4.20.30.24';}
+ else if(data?.appRelease==='4.20.30.15'){state='old';message='GS V4.20.30.15 · กรุณา Deploy V4.20.30.24';}
+ else if(data?.appRelease==='4.20.30.14'){state='old';message='GS V4.20.30.14 · กรุณา Deploy V4.20.30.24';}
  else if(data?.appRelease==='4.20.30.13'){state='old';message='GS V4.20.30.13 · อัปเดตเพื่อแก้คิวตรวจสัตว์';}
  else if(data?.appRelease==='4.20.30.12'){state='old';message='GS V4.20.30.12 · อัปเดตเพื่อตารางสอนและชั้นหนังสือ';}
  else if(data?.appRelease==='4.20.30.11'){state='old';message='GS V4.20.30.11 · อัปเดตเพื่อเปิดห้องศาสตราจารย์';}
@@ -6387,6 +6396,13 @@ function applyStockPickerV420(){const s=stockPickerStateV420,d=document.getEleme
 <dialog id="catalogDialogV422" aria-labelledby="catalogTitleV422">
 <form id="catalogFormV422">
  <div class="catalog-head-v422"><div><small id="catalogKickerV422">STOCK CATALOG</small><h3 id="catalogTitleV422">เพิ่มรายการใหม่</h3></div><button type="button" class="inv45-secondary" id="catalogCloseV422" aria-label="ปิด">×</button></div>
+ <div class="modes24"><button type="button" id="catalogAdd24">เพิ่มรายการ</button><button type="button" id="catalogRemove24">ลบรายการ</button></div>
+ <fieldset class="catalog-fields-v422" id="removePanel24" hidden>
+  <label>ค้นหาชื่อ<input id="removeSearch24" type="search" placeholder="พิมพ์อักษรแรกของชื่อ" autocomplete="off"></label>
+  <label>รายการที่ต้องการลบ<select id="removePick24"></select></label>
+  <strong id="removeInfo24" aria-live="polite"></strong>
+  <small>ลบทั้งรายการพร้อมยอดคงเหลือ ประวัตินำเข้าและนำออกยังอยู่</small>
+ </fieldset>
  <fieldset class="catalog-fields-v422" id="catalogFieldsV422">
   <label>ชื่อรายการ<input id="catalogNameV422" type="text" maxlength="160" placeholder="เช่น อาหารสัตว์วิเศษ" required autocomplete="off"></label>
   <label>หมวดหมู่ <small class="stock-catalog-note-v422">เลือกหมวดเดิม หรือพิมพ์หมวดใหม่</small><input id="catalogCategoryV422" list="catalogCategoriesV422" maxlength="100" required placeholder="เช่น อาหาร" autocomplete="off"></label><datalist id="catalogCategoriesV422"></datalist>
@@ -6394,19 +6410,63 @@ function applyStockPickerV420(){const s=stockPickerStateV420,d=document.getEleme
   <div class="catalog-start-v422"><div><b>ยอดเริ่มต้น</b><div class="stock-catalog-note-v422">เพิ่มจำนวนผ่านเมนูนำเข้าหลังสร้างรายการ</div></div><strong>0</strong></div>
  </fieldset>
  <p id="catalogStatusV422" class="catalog-msg-v422" role="status" aria-live="polite"></p>
- <div class="catalog-foot-v422"><button type="button" class="inv45-secondary" id="catalogCancelV422">ยกเลิก</button><button type="submit" class="inv45-submit" id="catalogSaveV422">บันทึกรายการ</button></div>
+ <div class="catalog-foot-v422"><button type="button" class="inv45-secondary" id="catalogCancelV422">ยกเลิก</button><button type="button" id="removeBtn24" hidden>ลบทั้งรายการ</button><button type="submit" class="inv45-submit" id="catalogSaveV422">บันทึกรายการ</button></div>
 </form></dialog>
 <script>
 (()=>{
  const el=id=>document.getElementById(id),d=el('catalogDialogV422'),f=el('catalogFormV422');let scope=null,busy=false,request=null,finished=false;
  const allowed=()=>!!scope&&dcUserV411?.reportAccess?.[scope]===true&&zoneCanEnterV46(scope);
  const message=(text,error=false)=>{const e=el('catalogStatusV422');e.textContent=text;e.dataset.error=String(error);};
- const setBusy=on=>{busy=on;el('catalogFieldsV422').disabled=on||finished;el('catalogSaveV422').disabled=on||finished;el('catalogCloseV422').disabled=on;el('catalogCancelV422').disabled=on;};
+ const setBusy=on=>{busy=on;addMode.disabled=removeMode.disabled=removePanel.disabled=on||finished;el('catalogFieldsV422').disabled=on||finished||deleting;describe();el('catalogSaveV422').disabled=on||finished;el('catalogCloseV422').disabled=on;el('catalogCancelV422').disabled=on;};
+ const addMode=el('catalogAdd24'),removeMode=el('catalogRemove24'),removePanel=el('removePanel24'),search=el('removeSearch24'),pick=el('removePick24'),removeBtn=el('removeBtn24');
+ let deleting=false,choices=[];
+ function selected(){return choices.find(i=>i.id===pick.value);}
+ function describe(){
+  const item=selected();
+  el('removeInfo24').textContent=item?item.name+' · '+item.category+' · คงเหลือ '+item.quantity+' '+item.unit:'เลือกหนึ่งรายการเพื่อตรวจสอบยอดก่อนลบ';
+  removeBtn.disabled=busy||finished||!item;
+ }
+ function options(){
+  const q=search.value.trim(),rows=choices.filter(i=>prefixSearchV42308(q,i.name));
+  pick.replaceChildren(new Option(rows.length?'เลือกรายการ ('+rows.length+')':'ไม่พบรายการ',''),...rows.map(i=>new Option(i.name+' · '+i.category+' · '+i.quantity+' '+i.unit,i.id)));
+  describe();
+ }
+ function mode(del){
+  if(busy||finished)return;
+  deleting=del;message('');
+  el('catalogFieldsV422').hidden=del;el('catalogFieldsV422').disabled=del;
+  el('catalogSaveV422').hidden=del;removePanel.hidden=!del;removeBtn.hidden=!del;
+  addMode.setAttribute('aria-pressed',String(!del));removeMode.setAttribute('aria-pressed',String(del));
+  el('catalogTitleV422').textContent=(del?'ลบรายการออกจาก':'เพิ่มรายการใน')+(scope==='medicine'?'คลังยา':'คลังชมรม');
+  if(del){choices=stockPickerItemsV420(scope).map(i=>({...i})).sort((a,b)=>a.name.localeCompare(b.name,'th'));search.value='';options();search.focus();}
+  else el('catalogNameV422').focus();
+ }
+ addMode.onclick=()=>mode(false);removeMode.onclick=()=>mode(true);
+ search.oninput=options;pick.onchange=describe;
+ removeBtn.onclick=async()=>{
+  const item=selected();if(!deleting||busy||finished||!allowed()||!item)return;
+  const where=scope==='medicine'?'คลังยา':'คลังชมรม';
+  if(!confirm('ยืนยันลบ “'+item.name+'” ออกจาก'+where+' ทั้งรายการ?\nหมวด '+item.category+' · คงเหลือ '+item.quantity+' '+item.unit+'\nรายการและยอดนี้จะหายจากคลัง ประวัติเดิมยังอยู่ แต่จะย้อนยอดที่อ้างถึงรายการนี้ไม่ได้'))return;
+  setBusy(true);message('กำลังลบรายการ…');
+  try{
+   const {id,name,category,quantity,unit}=item;
+   const r=await extRawV419('stockCatalogDelete',{scope,id,name,category,quantity,unit,confirmDelete:true});
+   if(!r.ok){finished=true;message(r.error||'ลบไม่สำเร็จ กรุณารีเฟรชคลัง',true);return;}
+   if(r.deletedId!==id||r.scope!==scope||!Array.isArray(r.items)||r.items.some(i=>i.id===id))throw Error();
+   finished=true;
+   if(allowed()){
+    if(scope==='inventory'){inventoryEpochV45++;inventorySetCatalogV45(r.items);renderInventoryViewV45();}
+    else if(medicineDataV419){medicineDataV419.items=r.items;medicineRenderV419();}
+   }
+   removePanel.hidden=true;removeBtn.hidden=true;message('ลบ '+name+' ออกจาก'+where+' แล้ว');
+  }catch(e){finished=true;message('ยังยืนยันผลไม่ได้ กรุณารีเฟรชคลังเพื่อตรวจสอบรายการ',true);}
+  finally{setBusy(false);el('catalogCancelV422').textContent='ปิด';perfForceFreshV414=true;delete perfKnownV414['@'+scope];perfRequestSyncV414();}
+ };
  function fillList(id,items){el(id).replaceChildren(...[...new Set(items.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'th')).map(v=>{const o=document.createElement('option');o.value=v;return o;}));}
- function open(which){if(busy||dcUserV411?.reportAccess?.[which]!==true||!zoneCanEnterV46(which))return;scope=which;request=null;finished=false;f.reset();message('');const med=scope==='medicine',items=stockPickerItemsV420(scope);fillList('catalogCategoriesV422',items.map(i=>i.category));fillList('catalogUnitsV422',items.map(i=>i.unit));el('catalogKickerV422').textContent=med?'MEDICINE CATALOG':'CLUB INVENTORY CATALOG';el('catalogTitleV422').textContent=med?'เพิ่มรายการยาใหม่':'เพิ่มรายการสิ่งของใหม่';el('catalogNameV422').placeholder=med?'เช่น ยาฟื้นฟู':'เช่น อาหารสัตว์วิเศษ';el('catalogCancelV422').textContent='ยกเลิก';setBusy(false);d.showModal();el('catalogNameV422').focus();}
+ function open(which){if(busy||dcUserV411?.reportAccess?.[which]!==true||!zoneCanEnterV46(which))return;scope=which;request=null;finished=false;f.reset();message('');const med=scope==='medicine',items=stockPickerItemsV420(scope);fillList('catalogCategoriesV422',items.map(i=>i.category));fillList('catalogUnitsV422',items.map(i=>i.unit));el('catalogKickerV422').textContent=med?'MEDICINE CATALOG':'CLUB INVENTORY CATALOG';el('catalogTitleV422').textContent=med?'เพิ่มรายการยาใหม่':'เพิ่มรายการสิ่งของใหม่';el('catalogNameV422').placeholder=med?'เช่น ยาฟื้นฟู':'เช่น อาหารสัตว์วิเศษ';el('catalogCancelV422').textContent='ยกเลิก';deleting=false;setBusy(false);d.showModal();mode(false);}
  document.querySelectorAll('[data-catalog-add-v422]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.catalogAddV422)));
  for(const id of ['catalogCancelV422','catalogCloseV422'])el(id).addEventListener('click',()=>{if(!busy)d.close();});d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
- f.addEventListener('submit',async e=>{e.preventDefault();if(busy||finished||!allowed())return;const name=el('catalogNameV422').value.trim(),category=el('catalogCategoryV422').value.trim(),unit=el('catalogUnitV422').value.trim();if(!name||!category||!unit){message('กรุณาระบุชื่อ หมวดหมู่ และหน่วยให้ครบ',true);return;}const key=JSON.stringify([scope,name,category,unit]);try{if(!request||request.key!==key)request={key,id:inventoryRequestIdV45()};}catch(err){message(String(err.message||err),true);return;}setBusy(true);message('กำลังบันทึกลงฐานข้อมูล…');
+ f.addEventListener('submit',async e=>{e.preventDefault();if(deleting||busy||finished||!allowed())return;const name=el('catalogNameV422').value.trim(),category=el('catalogCategoryV422').value.trim(),unit=el('catalogUnitV422').value.trim();if(!name||!category||!unit){message('กรุณาระบุชื่อ หมวดหมู่ และหน่วยให้ครบ',true);return;}const key=JSON.stringify([scope,name,category,unit]);try{if(!request||request.key!==key)request={key,id:inventoryRequestIdV45()};}catch(err){message(String(err.message||err),true);return;}setBusy(true);message('กำลังบันทึกลงฐานข้อมูล…');
   try{const r=await extRawV419('stockCatalogCreate',{scope,name,category,unit,clientRequestId:request.id});if(!r.ok){if(r.uncertain||r.code==='CATALOG_PENDING'){finished=true;message(r.error||'ยังยืนยันผลไม่ได้ กรุณาตรวจสอบคลังก่อนเพิ่มซ้ำ',true);}else{message(r.error||'เพิ่มรายการไม่สำเร็จ',true);}return;}if(!r.item||typeof r.item.id!=='string'||typeof r.item.name!=='string')throw new Error('ยังยืนยันผลการสร้างไม่ได้');finished=true;message('บันทึก '+r.item.name+' สำเร็จ · เลือกนำเข้าเพื่อเพิ่มยอด');el('catalogCancelV422').textContent='ปิด';}
   catch(err){finished=true;message('ยังยืนยันผลไม่ได้ กรุณาปิดหน้าต่างและตรวจสอบรายการในคลังก่อนเพิ่มซ้ำ',true);}
   finally{setBusy(false);perfForceFreshV414=true;delete perfKnownV414['@'+scope];perfRequestSyncV414();}
@@ -6540,7 +6600,7 @@ function eggProductClassV4228(meta){return meta.saleEnabled?'':'locked';}
 function eggLabelV4224(e){return e.name||eggMetaV4228(e.kind).name||'ไข่วิเศษ';}
 function eggStatusLabelV4224(e){const days=eggNeedDaysV4228(e);return e.status==='bag'?'อยู่ในกระเป๋า':e.status==='incubating'?`กำลังฟัก ${e.checkCount}/${days} วัน`:e.status==='hatched'?'ฟักสำเร็จ · ได้รับเหรียญตรา':'พร้อมฟัก';}
 function eggImgV4224(id,nesting=false){const meta=eggMetaV4228(id);return meta?.id?`<img class="egg-art-v4224 egg-tier-${esc(meta.tier.toLowerCase())}${nesting?' nesting':''}" src="${esc(eggSvgV4224(meta))}" alt="${esc(meta.name)}" decoding="async">`:'';}
-function eggApplyV4224(s){if(!s||!Array.isArray(s.eggs)||!Array.isArray(s.unlocked)||!Array.isArray(s.thresholds)||!Number.isFinite(s.serverNow)||!Number.isFinite(s.nextReset)||!Number.isInteger(s.round)||!Number.isInteger(s.available))throw new Error('ยังอ่านข้อมูลไข่ไม่ได้ กรุณา Deploy Apps Script เวอร์ชันล่าสุด');if(s.version!=='4.20.30'||s.rightsVersion!==3||!Array.isArray(s.rights)||s.rights.length!==4||!Array.isArray(s.catalog)||s.catalog.length!==24||!s.catalog.every(x=>(x.soldCount===null||Number.isSafeInteger(x.soldCount)&&x.soldCount>=0)&&(x.saleLimit===null||Number.isSafeInteger(x.saleLimit)&&x.saleLimit>=0)))throw new Error('กรุณา Deploy Apps Script V4.20.30 เพื่ออ่านยอดจำหน่ายไข่');eggDataV4224=s;eggAnchorV4224=performance.now();eggBoundaryV4224=0;if(eggPendingV4224&&s.eggs.some(e=>e.id===eggPendingV4224.requestId))eggPendingV4224=null;}
+function eggApplyV4224(s){if(!s||!Array.isArray(s.eggs)||!Array.isArray(s.unlocked)||!Array.isArray(s.thresholds)||!Number.isFinite(s.serverNow)||!Number.isFinite(s.nextReset)||!Number.isInteger(s.round)||!Number.isInteger(s.available))throw new Error('ยังอ่านข้อมูลไข่ไม่ได้ กรุณา Deploy Apps Script เวอร์ชันล่าสุด');if(s.version!=='4.20.30'||s.rightsVersion!==4||!Array.isArray(s.rights)||s.rights.length!==4||!Array.isArray(s.catalog)||s.catalog.length!==24||!s.catalog.every(x=>(x.soldCount===null||Number.isSafeInteger(x.soldCount)&&x.soldCount>=0)&&(x.saleLimit===null||Number.isSafeInteger(x.saleLimit)&&x.saleLimit>=0)))throw new Error('กรุณา Deploy Apps Script V4.20.30.24 เพื่อใช้สิทธิ์ไข่ใหม่');eggDataV4224=s;eggAnchorV4224=performance.now();eggBoundaryV4224=0;if(eggPendingV4224&&s.eggs.some(e=>e.id===eggPendingV4224.requestId))eggPendingV4224=null;}
 function eggSideRenderV4224(root,data,readOnly=false){if(!root)return;const host=root.querySelector('[data-egg-side-summary-v4224]'),occ=root.querySelector('[data-egg-occupant-v4224]');if(!host)return;const active=data?.eggs?.find(e=>e.status==='incubating');if(occ)occ.innerHTML=active?eggImgV4224(active.kind,true)+`<span class="egg-tree-name-v4224">${esc(eggLabelV4224(active))}</span>`:'';if(!data){host.innerHTML=`<p>${readOnly?'ยังไม่มีข้อมูลไข่วิเศษที่อ่านได้':eggErrorV4224?esc(eggMessageV4224):'กำลังอ่านสิทธิ์และกระเป๋าไข่…'}</p>`;return;}host.innerHTML=`<p><b>${esc(data.available)} สิทธิ์</b> ครอบครองไข่คงเหลือ · มีไข่ ${esc(data.eggs.length)} / 4 ใบ</p><p>รัง: ${active?esc(eggLabelV4224(active))+' · '+active.checkCount+'/'+eggNeedDaysV4228(active)+' วัน':'รังว่าง'}</p><div class="egg-inline-bag-v4224">${data.eggs.length?data.eggs.map(e=>`<div>${esc(eggLabelV4224(e))} · ${esc(eggStatusLabelV4224(e))}</div>`).join(''):'<div>ยังไม่มีไข่วิเศษในกระเป๋า</div>'}</div>${data.warning?`<p>${esc(data.warning)}</p>`:''}${readOnly?'<p>มุมมองอ่านอย่างเดียว</p>':''}`;}
 function eggRenderV4224(){eggResetOwnerV4224();const d=eggOwnV4224()?eggDataV4224:null;eggSideRenderV4224(document.getElementById('home'),eggHomeDisplayV42308());const dlg=eggDlgV4224();if(!dlg?.open)return;const status=document.getElementById('eggStatusV4224');status.classList.toggle('error',eggErrorV4224);status.textContent=eggMessageV4224||(eggBusyV4224?'กำลังอ่านหรือบันทึกข้อมูล…':d?.warning||'');dlg.querySelectorAll('[data-egg-tab-v4224]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.eggTabV4224===eggTabV4224)));const title=document.getElementById('eggTitleV4224');title.textContent={shop:'ร้านค้าไข่วิเศษ',bag:'กระเป๋าเก็บไข่วิเศษ',nest:'รังฟักไข่'}[eggTabV4224];const body=eggBodyV4224();const blocked=eggBusyV4224||!eggOwnV4224(),avail=d?.available||0;const rights=eggRightsMarkupV42318(d);dlg.classList.add('egg-shop-v4230');dlg.dataset.eggViewV42304=eggTabV4224;if(eggTabV4224==='shop'){body.innerHTML=`<div class="egg-shop-banner-v4230"><span>✦ THE MAGICAL EGG EMPORIUM ✦</span><strong>สิทธิ์ที่มี ${d?esc(avail):'—'} ใบ</strong>${rights}<div class="egg-free-v42304"><span class="egg-free-mark-v42304" aria-hidden="true">✦</span><div><strong>ใช้สิทธิ์ที่มีเลือกไข่ 1 ใบ <em>ฟรี!</em></strong><span>ไม่หักคะแนนความก้าวหน้า</span><span class="collect19">เพื่อสะสมเหรียญตราความสำเร็จ</span></div></div></div>`+['Common','Uncommon','Rare','Epic'].map(tier=>`<section class="egg-group-v4224 egg-tier-group-v4230 tier-${tier.toLowerCase()}"><header><h4>✦ ${tier}</h4><small>${({Common:'ไข่ทั่วไป',Uncommon:'ไข่ไม่ธรรมดา',Rare:'ไข่หายาก',Epic:'ไข่มหากาพย์'})[tier]}</small></header><div class="egg-grid-v4224">${eggCatalogByTierV4228(tier).map(k=>{const meta=eggMetaV4228(k.id),buying=eggPendingV4224&&eggPendingV4224.kind!==meta.id,known=Number.isSafeInteger(meta.soldCount),soldOut=known&&meta.saleLimit!=null&&meta.soldCount>=meta.saleLimit;const hasRight=eggCanUseRightV42318(d,meta.tier),disabled=blocked||!d||!known||!hasRight||!meta.saleEnabled||soldOut||buying;return `<article class="egg-product-v4224 ${!meta.saleEnabled||soldOut?'locked':''}"><div class="egg-display-v4230">${eggImgV4224(meta.id)}<span class="egg-plinth-v4230" aria-hidden="true"></span></div><div class="egg-product-title-v4224">${esc(meta.name)}</div><small class="egg-catalog-meta-v4228">ฟัก ${esc(meta.hatchDays)} วัน</small><div class="egg-sales-v4230"><span>ขายแล้ว</span><b>${known?meta.soldCount.toLocaleString('th-TH'):'—'}${meta.saleLimit==null?'':' / '+meta.saleLimit.toLocaleString('th-TH')}</b><small>${!known?'รอข้อมูลยอดขาย':meta.saleLimit==null?'ไม่จำกัดจำนวน':soldOut?'จำหน่ายครบแล้ว':'เหลือ '+Math.max(0,meta.saleLimit-meta.soldCount).toLocaleString('th-TH')+' ใบ'}</small>${known&&meta.saleLimit!=null?`<div class="egg-stock-meter-v4230"><i style="width:${meta.saleLimit===0?100:Math.min(100,meta.soldCount/meta.saleLimit*100)}%"></i></div>`:''}</div><p class="egg-note-v4224">${esc(meta.careRule)}</p><button type="button" class="egg-btn-v4224" data-egg-buy-v4224="${meta.id}" ${disabled?'disabled':''}>${!d||!known?'รอข้อมูล':soldOut&&(meta.saleEnabled||meta.soldCount>0)?'ขายหมดแล้ว':!meta.saleEnabled?'ยังไม่เปิดขาย':hasRight?'แลกสิทธิ์ '+esc(meta.tier):'ไม่มีสิทธิ์ระดับนี้'}</button></article>`;}).join('')}</div></section>`).join(''); }else if(eggTabV4224==='bag'){
  const owned=d?.eggs||[];
@@ -6610,9 +6670,9 @@ function activeDayRenderV42318(){
  status.textContent=rows.length+' / '+a.members.length+' คน · รวมสมาชิกที่มี 0 วัน';
  grid.innerHTML=rows.length?rows.map(m=>'<article class="active-card-v42318"><b class="active-name-v42318">'+esc(m.name)+'</b><small>'+esc(m.team||'ไม่ระบุทีม')+'</small><strong>'+esc(m.counts[index]??0)+'</strong><span>วันที่ Active</span></article>').join(''):'<p>ไม่พบชื่อสมาชิก</p>';
 }
-const EGG_RIGHTS_VIEW_V42318=[{meters:300,tier:'Common'},{meters:1000,tier:'Uncommon'},{meters:2000,tier:'Rare'},{meters:4000,tier:'Epic'}];
-function eggCanUseRightV42318(data,tier){return data?.rightsVersion===3&&Array.isArray(data.rights)&&data.rights.some(r=>r.tier===tier&&r.unlocked===true&&r.used===false);}
-function eggRightsMarkupV42318(d){return '<div class="egg-rights-v4224">'+(d?.rights||EGG_RIGHTS_VIEW_V42318).map(r=>`<div class="egg-milestone-v4224 ${r.unlocked&&!r.used?'earned':''} ${r.used?'spent':''}"><b>${journeyScoreTextV4222(r.meters)} ม.</b><span>${esc(r.tier)}</span><small>${r.used?'ใช้สิทธิ์แล้ว':r.unlocked?'✓ ใช้สิทธิ์ได้':'ยังไม่ปลดล็อก'}</small></div>`).join('')+'</div>';}
+const EGG_RIGHTS_VIEW_V42318=[{meters:300,tier:'Common'},{meters:3000,tier:'Uncommon'},{meters:6000,tier:'Rare'},{meters:10000,tier:'Epic'}];
+function eggCanUseRightV42318(data,tier){return data?.rightsVersion===4&&Array.isArray(data.rights)&&data.rights.some(r=>r.tier===tier&&r.unlocked===true&&r.used===false);}
+function eggRightsMarkupV42318(d){return '<div class="egg-rights-v4224">'+(d?.rights||EGG_RIGHTS_VIEW_V42318).map(r=>`<div class="egg-milestone-v4224 ${r.unlocked&&!r.used?'earned':''} ${r.used?'spent':''}"><b>${r.meters>=1000?(r.meters/1000)+' กม.':r.meters+' ม.'}</b><span>${esc(r.tier)}</span><small>${r.used?'ใช้สิทธิ์แล้ว':r.unlocked?'✓ ใช้สิทธิ์ได้':'ยังไม่ปลดล็อก'}</small></div>`).join('')+'</div>';}
 // Crest coordinates use pixels in the corresponding embedded WebP.
 const crests20={
  member:[290,256,449,'#ffbd55',[[65,25],[510,25],[510,485],[65,485]],'badges22'],
@@ -6652,7 +6712,7 @@ function honorsV19(profile){
 function journalMedalsV42318(d,profile,get){
  const roles=get('journalRoleMedalsV42318'),grid=get('journalEggMedalsV42318'),count=get('journalMedalCountV42318');if(!roles||!grid||!count)return;
  roles.innerHTML=d?.profile?honorsV19(profile).html:'<p>กำลังอ่านข้อมูลสมาชิก…</p>';
- const state=d?.eggState,valid=state?.rightsVersion===3&&Array.isArray(state.eggs),catalog=state?.catalog||[],earned=valid?state.eggs.filter(e=>e.status==='hatched'&&Number.isFinite(e.hatchedAt)).slice().sort((a,b)=>a.hatchedAt-b.hatchedAt):[];
+ const state=d?.eggState,valid=state?.rightsVersion===4&&Array.isArray(state.eggs),catalog=state?.catalog||[],earned=valid?state.eggs.filter(e=>e.status==='hatched'&&Number.isFinite(e.hatchedAt)).slice().sort((a,b)=>a.hatchedAt-b.hatchedAt):[];
  count.textContent=(valid?earned.length:'—')+' / 8';
  grid.innerHTML=Array.from({length:8},(_,i)=>{const e=earned[i];if(!e)return `<article class="medal-slot-v42318 empty"><span class="medal-coin-v42318" aria-hidden="true">◇</span><b>${valid?'ยังไม่ปลดล็อก':'รอข้อมูล'}</b></article>`;const meta=eggLookupV4224(e.kind)||{id:e.kind},info=catalog.find(k=>k.id===e.kind),visual={...meta,tier:e.tier,name:info?.name||meta.name||'ไข่วิเศษ'};return `<article class="medal-slot-v42318" data-tier="${esc(e.tier.toLowerCase())}"><span class="medal-coin-v42318"><img loading="lazy" alt="" src="${esc(eggSvgV4224(visual))}"></span><b>${esc(e.name||visual.name)}</b><small>${esc(visual.name)} · ${esc(e.tier)}</small></article>`;}).join('');
 }
