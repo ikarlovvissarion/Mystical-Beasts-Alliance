@@ -2,8 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mystical Beasts Alliance | V4.20.30.26</title>
-<meta name="mba-release" content="4.20.30.26">
+<title>Mystical Beasts Alliance | V4.20.30.27</title>
+<meta name="mba-release" content="4.20.30.27">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+Thai:wght@500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style id="navigation-history-zoom-styles">
@@ -2262,6 +2262,41 @@ body:has(#professorOfficeV42312.active) #travelDockV42312{position:absolute}
  .mmLead{font-size:12px}
  .mmEdit :is(input,textarea){font-size:16px}
 }
+</style><style>
+#homeMemorial27[hidden]{display:none!important}
+#homeMemorial27{isolation:isolate;position:relative;display:flex;align-items:center;gap:18px;justify-content:space-between;margin:0 0 22px;padding:12px 28px 12px 20px;border-radius:16px;border:1px solid #c7a16a;background:radial-gradient(ellipse at 12% 15%,#9b623f63,transparent 61%),repeating-linear-gradient(104deg,#ffdd9d04 0 1px,transparent 1px 5px),linear-gradient(130deg,#583622,#2e1d17 80%);box-shadow:0 8px 24px #11080473,inset 0 1px 3px #dfb77855;font:400 14px/1.6 Prompt,sans-serif;color:#f6e3c6}
+#homeMemorial27:before{content:'';inset:5px;position:absolute;z-index:-1;border:1px solid #e2bd7954;border-radius:11px;background:radial-gradient(circle at 10px 10px,#e3bb7b 1.5px,transparent 2px),radial-gradient(circle at calc(100% - 10px) 10px,#e3bb7b 1.5px,transparent 2px),radial-gradient(circle at 10px calc(100% - 10px),#e3bb7b 1.5px,transparent 2px),radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),#e3bb7b 1.5px,transparent 2px)}
+#homeMemorial27 .mmTribute27{display:flex;align-items:center;gap:16px;min-width:0}
+#homeMemorial27 .mmFrame{width:clamp(105px,12vw,154px)}
+#homeMemorial27 .mmStory27{min-width:0;overflow-wrap:anywhere;padding:12px 0}
+#homeMemorial27 .mmTitle{font:600 clamp(15px,1.6vw,20px)/1.4 Georgia,serif;letter-spacing:.15em;color:#f0ce8f;margin:0 0 4px}
+#homeMemorial27 strong{font:500 clamp(20px,2vw,28px)/1.35 Prompt,sans-serif;color:#fff5e3}
+#homeMemorial27 .mmMeta27{font-size:12px;color:#dbb98d}
+#homeMemorial27 p{margin:7px 0 0;white-space:pre-line;color:#f2dac0;font:inherit}
+.mmActions27,.mmPages27{display:flex;gap:10px;align-items:center;justify-content:center;flex:none}
+.mmActions27{flex-direction:column}
+.mmPages27{font-size:12px;color:#f2d4a8;font-variant-numeric:tabular-nums}
+#homeMemorial27 button{cursor:pointer;font:500 13px Prompt,sans-serif;padding:10px 15px;border-radius:30px;border:1px solid #aa8656;background:linear-gradient(#573c28,#382319);color:#f9deaf;box-shadow:inset 0 1px #fce2b02b,0 2px 6px #170b073f}
+#homeMemorial27 .mmPages27 button{display:grid;place-items:center;width:38px;height:38px;padding:0;font:25px/1 Georgia,serif}
+#homeMemorial27 button:is(:hover,:focus-visible),#beasts .mmBack:is(:hover,:focus-visible){outline:2px solid #e6c285;outline-offset:2px}
+#homeMemorial27 .mmBonds27 span{font-size:17px;vertical-align:middle}
+#beasts #memBanner26{text-align:right}
+#beasts #memBanner26 .mmBack{background:#38261b}
+#bondCardsV4122 .bondMemory27,.journal-bond-v415 .bondMemory27{display:block;max-width:max-content;margin:5px 0 3px;padding:2px 9px;font:500 11px/1.65 Prompt,sans-serif;border-radius:20px;border:1px solid #b89465;background:#493022;color:#ffdda4;white-space:normal}
+@media(max-width:850px){
+ #homeMemorial27{flex-direction:column;gap:4px;padding:14px 18px 19px}
+ #homeMemorial27 .mmTribute27{width:100%}
+ #homeMemorial27 .mmActions27{flex-direction:row;flex-wrap:wrap;gap:12px}
+}
+@media(max-width:520px){
+ #homeMemorial27 .mmTribute27{flex-direction:column;text-align:center;gap:0}
+ #homeMemorial27 .mmFrame{width:128px}
+ #homeMemorial27 .mmStory27{padding:0 0 10px;max-width:100%}
+ #homeMemorial27 .mmTitle{font-size:16px}
+ #homeMemorial27 .mmActions27{gap:10px}
+ #homeMemorial27 button.mmBonds27{font-size:12px;padding:9px 11px}
+}
+
 </style></head>
 <body class="dc-locked-v411">
 <section id="dcGateV411" class="dc-gate-v411" role="main" aria-labelledby="dcGateTitleV411">
@@ -2269,7 +2304,7 @@ body:has(#professorOfficeV42312.active) #travelDockV42312{position:absolute}
  <button id="dcLoginButtonV411" type="button" class="dc-login-v411" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.7 5.3a18.5 18.5 0 0 0-4.6-1.4l-.6 1.2a17 17 0 0 0-5 0L9 3.9a18.5 18.5 0 0 0-4.7 1.4C1.3 9.7.5 14 .9 18.2a19 19 0 0 0 5.7 2.8l1.2-2a12 12 0 0 1-1.8-.9l.4-.3a13.8 13.8 0 0 0 11.2 0l.4.3a12 12 0 0 1-1.8.9l1.2 2a19 19 0 0 0 5.7-2.8c.5-4.9-.8-9.1-3.4-12.9ZM8.4 15.5c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm7.2 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></svg> เข้าสู่ระบบด้วย Discord</button>
  <button id="dcRetryV411" class="dc-secondary-v411" type="button" hidden>ตรวจสอบการเข้าสู่ระบบอีกครั้ง</button>
  <form id="dcRegisterFormV411" hidden><div class="dc-register-heading-v411"><h2>สมัครสมาชิกเว็บไซต์</h2><small id="dcDiscordIdentityV411"></small></div><label for="dcRegisterNameV411">ชื่อสมาชิกจากฐานข้อมูล</label><input class="prefix-select-search-v42308" type="search" autocomplete="off" aria-label="ค้นหาชื่อสมาชิก" placeholder="ค้นหาชื่อสมาชิก (อักษรแรก)" data-prefix-select-v42308="dcRegisterNameV411" oninput="filterSelectV42308(this)"><select id="dcRegisterNameV411" required></select><label for="dcInviteV411">รหัสสมัครครั้งเดียวจาก Admin</label><input id="dcInviteV411" required type="password" autocomplete="off" spellcheck="false" maxlength="64" placeholder="รหัสสำหรับสมาชิกที่เลือก"><label class="dc-confirm-v411"><input type="checkbox" id="dcConfirmV411" required> ยืนยันว่าชื่อที่เลือกเป็นตัวฉันจริง และเข้าใจว่าจะเปลี่ยน Discord ID เองไม่ได้</label><button id="dcRegisterButtonV411" class="dc-login-v411" type="submit">ยืนยันและผูกบัญชี</button><button id="dcRegisterCancelV411" class="dc-secondary-v411" type="button">กลับไปเข้าสู่ระบบ</button></form>
- <p id="dcLoginStatusV411" role="status" aria-live="polite">กำลังตรวจสอบการเข้าสู่ระบบ…</p><p class="release-gate-v42301">WEB V4.20.30.26 · <span id="releaseGateServerV42301">รอเชื่อมต่อฐานข้อมูล</span></p><p class="dc-privacy-v411">ใช้ Discord ID เพื่อยืนยันสิทธิ์สมาชิกและผู้ดูแล ไม่ขออีเมลหรือรหัสผ่าน Discord</p></div>
+ <p id="dcLoginStatusV411" role="status" aria-live="polite">กำลังตรวจสอบการเข้าสู่ระบบ…</p><p class="release-gate-v42301">WEB V4.20.30.27 · <span id="releaseGateServerV42301">รอเชื่อมต่อฐานข้อมูล</span></p><p class="dc-privacy-v411">ใช้ Discord ID เพื่อยืนยันสิทธิ์สมาชิกและผู้ดูแล ไม่ขออีเมลหรือรหัสผ่าน Discord</p></div>
 </section>
 
 <div id="livingBorderV495" aria-hidden="true"><div class="forbidden-forest-side-v496 left"></div><div class="forbidden-forest-side-v496 right"></div><div class="forbidden-forest-bottom-v496"></div><div class="forest-vine-v495 left"><svg viewBox="0 0 160 900" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -2384,8 +2419,9 @@ body:has(#professorOfficeV42312.active) #travelDockV42312{position:absolute}
 <button class="village-sign-v4230" type="button" onclick="document.getElementById('villageTitleV4229').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})"><span class="village-sign-letter-v4230">หมู่บ้านนักสัตว์วิเศษ</span><span class="village-sign-arrow-v4230" aria-hidden="true">↓</span></button>
 <div id="homeNewsV4230" class="home-news-v4230" hidden><span class="news-mark-v4230">✦ ข่าวสารชมรม</span><div class="news-window-v4230" id="newsWindowV4230"><div class="news-track-v4230" id="newsTrackV4230"><span id="homeNewsTextV4230"></span><span id="homeNewsRepeatV4230" aria-hidden="true"></span></div></div><button type="button" id="newsPauseV4230" aria-label="หยุดข้อความเลื่อน" aria-pressed="false">Ⅱ</button></div>
 </div>
-<div id="releaseCheckV42301" hidden class="release-check-v42301" role="status" data-state="pending"><strong>WEB V4.20.30.26</strong><span id="releaseServerV42301" class="release-server-v42301">กำลังตรวจสอบ Apps Script</span></div>
+<div id="releaseCheckV42301" hidden class="release-check-v42301" role="status" data-state="pending"><strong>WEB V4.20.30.27</strong><span id="releaseServerV42301" class="release-server-v42301">กำลังตรวจสอบ Apps Script</span></div>
 </div>
+<section id="homeMemorial27" aria-label="ป้ายไว้อาลัยสัตว์วิเศษ" hidden></section>
 <div class="summary-grid summary-grid-3">
 <button class="summary-card" onclick="showPage('beasts')"><span class="magic-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 16c-3-5-7-3-9 1-2 4-1 8 3 9 2 1 4-1 6-1s4 2 6 1c4-1 5-5 3-9-2-4-6-6-9-1Z"/><ellipse cx="5.5" cy="11" rx="3" ry="4.5" transform="rotate(-25 5.5 11)"/><ellipse cx="12.5" cy="6.5" rx="3" ry="4.5" transform="rotate(-10 12.5 6.5)"/><ellipse cx="19.5" cy="6.5" rx="3" ry="4.5" transform="rotate(10 19.5 6.5)"/><ellipse cx="26.5" cy="11" rx="3" ry="4.5" transform="rotate(25 26.5 11)"/></svg></span><b id="creatureCount">0</b><small>BEASTS</small></button>
 <article class="summary-card member-summary-v415"><span class="magic-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="4"/><path d="M3 27v-3a9 9 0 0 1 18 0v3M22 6a4 4 0 0 1 0 8m1 4a7 7 0 0 1 6 7v2"/></svg></span><b id="memberCountV415">—</b><small>MEMBER</small></article>
@@ -2604,7 +2640,7 @@ body:has(#professorOfficeV42312.active) #travelDockV42312{position:absolute}
   </div></div>
  <section id="achBondPanelV4122" class="ach-board-v410 bond-board-v4122" hidden aria-labelledby="bondTitleV4122">
   <div class="ach-board-heading-v410"><div><h3 id="bondTitleV4122">ความสัมพันธ์กับสัตว์วิเศษ</h3><p class="bond-member-v4122" id="bondMemberV4122"></p></div><button type="button" class="zone-v46-button" id="bondRefreshV4122">↻ รีเฟรช</button></div>
-  <div class="bond-filter-v4122"><label><span class="bond-label-v4122">ค้นหาสัตว์วิเศษ</span><input type="search" id="bondSearchV4122" placeholder="ชื่อสัตว์ / สายพันธุ์ / ID" autocomplete="off"></label><label><span class="bond-label-v4122">แสดง</span><select id="bondFilterV4122"><option value="all">สัตว์ทั้งหมด</option><option value="cared">สัตว์ที่เคยดูแล</option></select></label></div>
+  <div class="bond-filter-v4122"><label><span class="bond-label-v4122">ค้นหาสัตว์วิเศษ</span><input type="search" id="bondSearchV4122" placeholder="ชื่อสัตว์ / สายพันธุ์ / ID" autocomplete="off"></label><label><span class="bond-label-v4122">แสดง</span><select id="bondFilterV4122"><option value="all">สัตว์ทั้งหมด</option><option value="cared">สัตว์ที่เคยดูแล</option><option value="memories">ความทรงจำของฉัน</option></select></label></div>
   <p class="ach-status-v410" id="bondStatusV4122" role="status" aria-live="polite"></p>
   <p class="ach-status-v410 bond-heart-legend-v4211">หัวใจสะสมจากการดูแลสัตว์ · 1% เดิม = 1 หัวใจ</p>
   <div class="bond-grid-v4122" id="bondCardsV4122"></div><p class="ach-status-v410" id="bondNoteV4122" hidden></p>
@@ -4335,6 +4371,51 @@ const BEAST_CARE_V413=['ให้อาหารสัตว์วิเศษ',
 const BEAST_CARE_LABELS_V413=['ให้อาหาร','แปรงขน','เก็บผลผลิต','กิจกรรมอื่น ๆ'];
 const BEAST_COLORS_V413=['#dbac63','#92a98b','#bf90ad','#82afb5'];
 
+
+// Home tribute is independent of the active pen roster.
+let homeTributes27=[],homeIndex27=0,homeSig27='';
+function ownMemorial27(){return !!dcSessionV411&&dcUserV411?.memorialOwner===true;}
+function receiveTributes27(items){
+ if(!Array.isArray(items))return;
+ const key=JSON.stringify(items);
+ if(key===homeSig27)return;
+ const old=homeTributes27[homeIndex27],sameFirst=homeTributes27[0]?.ID===items[0]?.ID;
+ homeIndex27=sameFirst&&old?Math.max(0,items.findIndex(x=>x.ID===old.ID)):0;
+ homeSig27=key;homeTributes27=items;
+ paintTribute27();
+}
+function paintTribute27(step=0){
+ const root=beastElV413('homeMemorial27'),count=homeTributes27.length;
+ root.hidden=!count;
+ if(!count){root.replaceChildren();return;}
+ homeIndex27=(homeIndex27+step+count)%count;
+ const c=homeTributes27[homeIndex27],focus=step?document.activeElement?.id:'';
+ const date=memDate26(c);
+ root.innerHTML=`<div class="mmTribute27" aria-live="polite" aria-atomic="true">
+ ${memPortrait26(c,c)}
+ <div class="mmStory27"><h2 class="mmTitle">REST IN PEACH</h2>
+ <strong>${esc(c.Name)}</strong>
+ <div class="mmMeta27">${esc([c.Species,date?'จากไปเมื่อ '+date:''].filter(Boolean).join(' · '))}</div>
+ <p>${esc(c.note||'ขอบคุณสำหรับทุกช่วงเวลาที่เราได้อยู่ด้วยกัน')}</p></div></div>
+ <div class="mmActions27">
+ ${count>1?`<div class="mmPages27"><button id="memPrev27" type="button" aria-label="ป้ายก่อนหน้า" onclick="paintTribute27(-1)">‹</button><span>${homeIndex27+1} / ${count}</span><button id="memNext27" type="button" aria-label="ป้ายถัดไป" onclick="paintTribute27(1)">›</button></div>`:''}
+ <button class="mmBonds27" type="button" onclick="openMemBonds27()"><span aria-hidden="true">♡</span> ความทรงจำของฉัน</button></div>`;
+ if(focus==='memPrev27'||focus==='memNext27')beastElV413(focus)?.focus({preventScroll:true});
+}
+function openMemBonds27(){
+ beastElV413('bondFilterV4122').value='memories';
+ beastElV413('bondSearchV4122').value='';
+ quickAchievementV415('bond');
+}
+function bondMemoryTag27(b){
+ return b.deceased?'<span class="bondMemory27">♡ ในความทรงจำ</span>':'';
+}
+function journalBonds27(cared,all){
+ const past=cared.filter(b=>b.deceased),live=cared.filter(b=>!b.deceased);
+ return past.concat(all?live:live.slice(0,12));
+}
+
+
 // The registry remains complete. Only active animals feed operational pickers.
 let registry26=[],memories26=[],memoryMode26=false,memBusy26=false,memKey26='';
 function memory26(c){
@@ -4348,6 +4429,10 @@ function setRegistry26(rows){
  memories26=rows.filter(c=>memory26(c)).sort((a,b)=>String(memory26(b).created).localeCompare(String(memory26(a).created)));
  perfBeastCountV42308=beasts.length;
  if(!memories26.length)memoryMode26=false;
+ if(zoneCanEnterV46('home'))receiveTributes27(memories26.map(c=>{
+  const m=memory26(c);
+  return {ID:c.ID,Name:c.Name,Species:c.Species,Image:m.photo||c.Image||'',date:m.date||'',note:m.note||'',created:m.created||''};
+ }));
 }
 function memPortrait26(c,m){
  const photo=dcSafePhotoLinkV411(m.photo)?m.photo:beastValueV413(c,['Image']);
@@ -4372,9 +4457,8 @@ function renderMemory26(){
  if(sig===memKey26)return;
  memKey26=sig;
  if(!total){host.replaceChildren();board.replaceChildren();return;}
- const c=memories26[0],m=memory26(c);
  host.innerHTML=open?`<button class="mmBack" type="button" onclick="showMemory26(false)">‹ &nbsp; กลับไปยังคอกสัตว์</button>`:
- `<button class="mmNotice" type="button" onclick="showMemory26(true)" aria-controls="memBoard26">${memPortrait26(c,m)}<span class="mmLead"><span class="mmTitle">REST IN PEACH</span><strong>${esc(c.Name)}</strong><span>${esc([c.Species,memDate26(m)].filter(Boolean).join(' · '))}</span></span><span class="mmLink">ป้ายรำลึก · ${total} ตัว &nbsp; ›</span></button>`;
+ `<button class="mmBack" type="button" onclick="showMemory26(true)" aria-controls="memBoard26">แฟ้มในความทรงจำ · ${total} ตัว &nbsp; ›</button>`;
  if(!open){board.replaceChildren();return;}
  board.innerHTML=`<header><div class="mmStars" aria-hidden="true">✧　✦　✧</div><h2 class="mmTitle">REST IN PEACH</h2><p>แด่เพื่อนตัวน้อยที่อยู่ในความทรงจำเสมอ</p></header><div class="mmGrid">${memories26.map((a,i)=>{
  const v=memory26(a);
@@ -4382,12 +4466,12 @@ function renderMemory26(){
  }).join('')}</div>`;
 }
 function memPanel26(c,unique){
- const m=memory26(c),admin=isGoogleAdmin&&unique&&!!beastTextV413(c.Name)&&!beastViewV413.failed;
+ const m=memory26(c),admin=ownMemorial27()&&unique&&!!beastTextV413(c.Name)&&!beastViewV413.failed;
  const intro=m?`<div class="mmDedication"><b class="mmTitle">REST IN PEACH</b>${m.date?' · '+esc(memDate26(m)):''}<div>${esc(m.note||'อยู่ในความทรงจำเสมอ')}</div></div>`:'';
  if(!admin)return intro;
  return intro+`<details class="mmEdit" id="memEdit26"><summary>${m?'จัดการป้ายรำลึก / ย้ายกลับเข้าคอก':'แจ้งการเสียชีวิตและสร้างป้ายรำลึก'}</summary>
  <form onsubmit="saveMem26(event,'publish')">
- <p>ป้าย REST IN PEACH จะแสดงในหน้าคอกสัตว์ สมาชิกยังเปิดแฟ้มประวัติได้ ข้อมูลด้านล่างเว้นว่างได้ทุกช่อง</p>
+ <p>ป้าย REST IN PEACH จะแสดงบนหน้า Home สมาชิกยังเปิดแฟ้มประวัติได้ ข้อมูลด้านล่างเว้นว่างได้ทุกช่อง</p>
  <label>วันที่เสียชีวิต<input name="date" type="date" max="${new Date(Date.now()+25200000).toISOString().slice(0,10)}" value="${esc(m?.date||'')}"></label>
  <label>รูปบนป้าย · ใช้รูปประจำตัวเดิมเมื่อเว้นว่าง<input type="url" name="photo" maxlength="2048" placeholder="https://…" value="${esc(m?.photo||'')}" oninput="previewMem26(this)"></label>
  <label>ข้อความรำลึก<textarea name="note" maxlength="160" rows="2" placeholder="ขอบคุณสำหรับทุกช่วงเวลาที่เราได้อยู่ด้วยกัน">${esc(m?.note||'')}</textarea></label>
@@ -4402,7 +4486,7 @@ function previewMem26(input){
 async function saveMem26(event,mode){
  event.preventDefault();
  const state=beastDossierV413,form=event.currentTarget.closest('form'),session=dcSessionV411;
- if(memBusy26||!state||!isGoogleAdmin||currentPageId!=='beasts'||beastViewV413.failed)return;
+ if(memBusy26||!state||!ownMemorial27()||currentPageId!=='beasts'||beastViewV413.failed)return;
  const err=form.querySelector('.mmError'),matches=registry26.filter(c=>beastTextV413(c.ID)===state.id);
  if(matches.length!==1||!state.id){err.textContent='กรุณาโหลดข้อมูลใหม่';return;}
  const c=matches[0],m=memory26(c),restoring=mode==='restore',photo=form.elements.photo.value.trim();
@@ -4475,7 +4559,7 @@ function beastNumV413(n){return n.toLocaleString('th-TH');}
 function beastDossierProfileV413(c){const fields=[['ประเภท',beastCategoryV413(c).label],['สายพันธุ์',c.Species],['สายพันธุ์ย่อย',c.Breed],['เพศ',c.Sex],['อายุ (ปี)',c.Age],['สี',c.Color],['วันเกิด',c['Date of Birth']],['ถิ่นกำเนิด / ที่อยู่อาศัยเดิม',c['Origin/Native Habitat']],['เจ้าของ',c.Owner],['ระดับการจำแนก',c.Classification],[memory26(c)?'คอกเดิม':'คอกปัจจุบัน',beastEnclosureV413(c)]];return `<div class="beast-profile-v413"><div class="beast-portrait-v413">${beastImageV413(memory26(c)?.photo?{...c,Image:memory26(c).photo}:c,false)}</div><div class="beast-profile-copy-v413"><div class="beast-kicker-v413">BEAST RECORD <span> / </span> ${esc(c.ID||'—')}</div><h2 id="beastDossierTitleV413">${esc(c.Name||'ไม่ระบุชื่อ')}</h2><p class="beast-profile-species-v413">${esc([c.Species,c.Breed].filter(Boolean).join(' · ')||'ไม่ระบุสายพันธุ์')}</p><div class="beast-profile-tags-v413"><span>${esc(beastEnclosureV413(c)||'ยังไม่ระบุคอก')}</span><span>${esc(c.Classification||'ไม่ระบุการจำแนก')}</span></div></div></div><div class="beast-profile-facts-v413">${fields.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(beastTextV413(v)||'—')}</b></div>`).join('')}</div>${beastTextV413(c['Other Characteristics'])&&!/^[-—]$/.test(beastTextV413(c['Other Characteristics']))?`<div class="beast-note-v413"><span>ลักษณะอื่น ๆ</span><p>${esc(c['Other Characteristics'])}</p></div>`:''}`;}
 function beastChartHtmlV413(daysData){const max=Math.max(1,...daysData.map(x=>x.total)),step=Math.max(1,Math.ceil(max/4)),ceiling=step*4,total=daysData.reduce((n,d)=>n+d.total,0);const n=daysData.length;return `<div class="beast-chart-summary-v413"><b>${beastNumV413(total)} ครั้ง</b><span>${beastDateV413(daysData[0].date)} – ${beastDateV413(daysData[n-1].date)}</span></div><div class="beast-chart-layout-v413"><div class="beast-axis-v413" aria-hidden="true">${[4,3,2,1,0].map(i=>`<span>${step*i}</span>`).join('')}</div><div class="beast-plot-v413"><div class="beast-gridlines-v413" aria-hidden="true"></div><div class="beast-bars-v413" style="grid-template-columns:repeat(${n},minmax(0,1fr))" role="img" aria-label="จำนวนกิจกรรมดูแลต่อวัน ${n} วัน รวม ${total} ครั้ง">${daysData.map(d=>`<div class="beast-day-v413" title="${esc(beastDateV413(d.date)+' · '+BEAST_CARE_LABELS_V413.map((t,i)=>t+' '+d.counts[i]).join(' / '))}"><div class="beast-stack-v413" style="height:${d.total/ceiling*100}%">${d.counts.map((v,i)=>v?`<span style="flex:${v};background:${BEAST_COLORS_V413[i]}"></span>`:'').join('')}</div></div>`).join('')}</div></div></div><div class="beast-x-axis-v413"><span>${beastDateV413(daysData[0].date).slice(0,5)}</span><span>${beastDateV413(daysData[Math.floor(n/2)].date).slice(0,5)}</span><span>${beastDateV413(daysData[n-1].date).slice(0,5)}</span></div><div class="beast-legend-v413">${BEAST_CARE_LABELS_V413.map((l,i)=>`<span><i style="background:${BEAST_COLORS_V413[i]}"></i>${l}</span>`).join('')}</div>${!total?'<p class="beast-subtle-v413">ไม่มีบันทึกการดูแลในช่วงวันที่เลือก</p>':''}<details class="beast-chart-table-v413"><summary>ดูตัวเลขแยกตามวัน</summary><div><table><thead><tr><th>วันที่</th>${BEAST_CARE_LABELS_V413.map(t=>`<th>${t}</th>`).join('')}<th>รวม</th></tr></thead><tbody>${daysData.slice().reverse().map(d=>`<tr><td>${beastDateV413(d.date)}</td>${d.counts.map(x=>`<td>${x}</td>`).join('')}<td>${d.total}</td></tr>`).join('')}</tbody></table></div></details>`;}
 function beastRefreshDossierV413(){const state=beastDossierV413;if(!state||!modal.classList.contains('open')||!modal.classList.contains('beast-dossier-v413'))return;if(!dcUserV411||!zoneCanEnterV46('beasts')||currentPageId!=='beasts'){closeModal();return;}
- const matches=state.id?registry26.filter(c=>beastTextV413(c.ID)===state.id):[];const c=matches.length===1?matches[0]:state.original;const profileKey=JSON.stringify([c,isGoogleAdmin,matches.length,beastViewV413.failed]);if(state.profileKey!==profileKey){
+ const matches=state.id?registry26.filter(c=>beastTextV413(c.ID)===state.id):[];const c=matches.length===1?matches[0]:state.original;const profileKey=JSON.stringify([c,ownMemorial27(),matches.length,beastViewV413.failed]);if(state.profileKey!==profileKey){
   const changed=state.profileKey&&beastElV413('memEdit26')?.open;
   state.profileKey=profileKey;state.original=c;
   beastElV413('beastProfileV413').innerHTML=beastDossierProfileV413(c)+memPanel26(c,matches.length===1)+(changed?'<p role="alert">ข้อมูลเปลี่ยนไป กรุณาตรวจสอบก่อนบันทึกอีกครั้ง</p>':'');
@@ -5573,7 +5657,7 @@ async function syncData(){
   if(samePage&&plan.detail==='journal')perfJournalAttemptedV42308=true;const nextPlan=perfPlanV414();if(nextPlan.sheets.some(n=>!plan.sheets.includes(n))||nextPlan.detail!==plan.detail)perfAgainV414=true;
   // No full-page DOM rebuild for unchanged snapshots or pages hidden by navigation.
   if(changed||roleChanged||perfLastPageV414!==currentPageId)render();if(currentPageId==='notebook'){cottageUpdateAccessV4217();cottageRenderHistoryV4217();}perfLastPageV414=page;
-  perfLastSyncV414=Date.now();ok=all;const si=document.getElementById('syncInfo');if(si)si.title='V4.20.30.26 | Server '+(r.serverReadMs??'—')+' ms | Round trip '+Math.round(performance.now()-readStarted)+' ms | Cache '+(r.cacheHits??0)+' hits / '+(r.cacheMisses??0)+' misses';
+  perfLastSyncV414=Date.now();ok=all;const si=document.getElementById('syncInfo');if(si)si.title='V4.20.30.27 | Server '+(r.serverReadMs??'—')+' ms | Round trip '+Math.round(performance.now()-readStarted)+' ms | Cache '+(r.cacheHits??0)+' hits / '+(r.cacheMisses??0)+' misses';
   perfStatusV414((perfAgainV414?'กำลังอัปเดตข้อมูลของหน้านี้…':all?'เชื่อมต่อฐานข้อมูลแล้ว':'บางข้อมูลยังอัปเดตไม่ได้ · ใช้ข้อมูลล่าสุดที่ยืนยันได้')+' • '+new Date().toLocaleTimeString('th-TH'));
   adminLoad=page==='admin'&&adminAllowedV424(adminCategoryV419)&&['watch','journey','bond','accounts'].includes(adminCategoryV419)&&perfAdminLoadedV414!==adminCategoryV419?adminCategoryV419:'';
   return all;
@@ -5754,9 +5838,9 @@ function achMajorSelectV4122(mode,request=true){achMajorV4122=mode;const bond=mo
 function bondRenderV4122(){
  const el=bondElV4122('bondCardsV4122'),data=bondDataV4122;if(!data){el.innerHTML='<div class="ach-empty-v410 bond-empty-v4122">กำลังอ่านข้อมูลการดูแลสัตว์วิเศษ</div>';return;}
  bondElV4122('bondMemberV4122').textContent=data.user.name+(data.user.team?' · '+data.user.team:'');
- const q=bondElV4122('bondSearchV4122').value.trim().toLowerCase(),cared=bondElV4122('bondFilterV4122').value==='cared',rows=data.beasts.filter(b=>(!cared||b.total>0)&&(!q||prefixSearchV42308(q,b.name,b.species,b.id)));
+ const q=bondElV4122('bondSearchV4122').value.trim().toLowerCase(),filter=bondElV4122('bondFilterV4122').value,rows=data.beasts.filter(b=>(filter==='memories'?b.deceased&&(b.total>0||b.bondBasisPoints>0):filter!=='cared'||b.total>0)&&(!q||prefixSearchV42308(q,b.name,b.species,b.id)));
  const paw='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="4" cy="9" rx="2" ry="3"/><ellipse cx="9" cy="5" rx="2" ry="3"/><ellipse cx="15" cy="5" rx="2" ry="3"/><ellipse cx="20" cy="9" rx="2" ry="3"/><path d="M12 12c-4-4-8 .5-8 4s3 5 6 3c2-1 2-1 4 0 3 2 6 1 6-3s-4-8-8-4Z"/></svg>';
- el.innerHTML=rows.length?rows.map(b=>`<article class="bond-card-v4122"><div class="bond-card-top-v4122"><div class="bond-pic-v4122">${paw}${dcSafePhotoLinkV411(b.image)?`<img loading="lazy" src="${esc(b.image)}" alt="" onerror="this.remove()">`:''}</div><div class="bond-name-v4122"><b>${esc(b.name)}</b><small>${esc(b.species||'สัตว์วิเศษ')} · ${esc(b.id)}</small></div></div><div class="bond-affinity-v4122 bond-affinity-v417"><span>ความสัมพันธ์สะสม</span>${bondHeartMeterV4211(b.bondBasisPoints)}</div><div class="bond-counts-v4122">${data.types.map((t,i)=>`<div><small>${esc(['ให้อาหาร','แปรงขน','เก็บผลผลิต'][i]||t)}</small><b>${esc(achNumberV410(b.counts[t]))}</b><small>ครั้ง</small></div>`).join('')}</div><div class="bond-last-v4122"><span>${b.total?'ดูแลล่าสุด: '+esc(b.lastCare===null?'ไม่ระบุเวลา':watchFmtV412(b.lastCare)):'ยังไม่มีประวัติการดูแล'}</span><span>รวม ${esc(achNumberV410(b.total))} ครั้ง</span></div></article>`).join(''):'<div class="ach-empty-v410 bond-empty-v4122">ไม่พบสัตว์วิเศษในหมวดนี้</div>';
+ el.innerHTML=rows.length?rows.map(b=>`<article class="bond-card-v4122"><div class="bond-card-top-v4122"><div class="bond-pic-v4122">${paw}${dcSafePhotoLinkV411(b.image)?`<img loading="lazy" src="${esc(b.image)}" alt="" onerror="this.remove()">`:''}</div><div class="bond-name-v4122">${bondMemoryTag27(b)}<b>${esc(b.name)}</b><small>${esc(b.species||'สัตว์วิเศษ')} · ${esc(b.id)}</small></div></div><div class="bond-affinity-v4122 bond-affinity-v417"><span>ความสัมพันธ์สะสม</span>${bondHeartMeterV4211(b.bondBasisPoints)}</div><div class="bond-counts-v4122">${data.types.map((t,i)=>`<div><small>${esc(['ให้อาหาร','แปรงขน','เก็บผลผลิต'][i]||t)}</small><b>${esc(achNumberV410(b.counts[t]))}</b><small>ครั้ง</small></div>`).join('')}</div><div class="bond-last-v4122"><span>${b.total?'ดูแลล่าสุด: '+esc(b.lastCare===null?'ไม่ระบุเวลา':watchFmtV412(b.lastCare)):'ยังไม่มีประวัติการดูแล'}</span><span>รวม ${esc(achNumberV410(b.total))} ครั้ง</span></div></article>`).join(''):'<div class="ach-empty-v410 bond-empty-v4122">'+(filter==='memories'&&!q?'ยังไม่มีสัตว์ที่คุณเคยดูแลในป้ายไว้อาลัย':'ไม่พบสัตว์วิเศษในหมวดนี้')+'</div>';
  const note=bondElV4122('bondNoteV4122');note.hidden=!data.unmatched;note.textContent=data.unmatched?`ไม่รวม ${data.unmatched} รายการเป้าหมายที่ไม่มี ID หรือไม่อยู่ใน BEASTS`:'';
 }
 async function bondRefreshV4122(){if(bondBusyV4122||currentPageId!=='achievement'||achMajorV4122!=='bond'||!zoneCanEnterV46('achievement'))return;bondBusyV4122=true;bondElV4122('bondRefreshV4122').disabled=true;if(!bondDataV4122)achStatusV410('bondStatusV4122','กำลังอ่านข้อมูล…');try{const data=await dcApiV411('bondData');if(data.bondVersion!=='4.12.2'||!data.user||!Array.isArray(data.types)||data.types.length!==4||!Array.isArray(data.beasts)||!data.beasts.every(b=>Number.isSafeInteger(b.total)&&b.total>=0&&b.counts&&data.types.every(t=>Number.isSafeInteger(b.counts[t])&&b.counts[t]>=0)))throw new Error('กรุณา Deploy Apps Script V4.12.2 ให้ตรงกับเว็บไซต์');if(currentPageId!=='achievement'||!zoneCanEnterV46('achievement'))return;bondDataV4122=data;bondRenderV4122();achStatusV410('bondStatusV4122','อัปเดต '+new Date(data.updatedAt).toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok'}));}catch(e){achStatusV410('bondStatusV4122',(bondDataV4122?'แสดงข้อมูลล่าสุด · ':'')+String(e.message||e),true);if(!bondDataV4122)bondElV4122('bondCardsV4122').innerHTML='<div class="ach-empty-v410 bond-empty-v4122">ยังอ่านข้อมูลไม่ได้ กรุณากดรีเฟรช</div>';}finally{bondBusyV4122=false;bondElV4122('bondRefreshV4122').disabled=false;}}
@@ -6141,11 +6225,11 @@ function dcStatusV411(message,error=false){const el=dcElV411('dcLoginStatusV411'
 function dcSetBusyV411(value){dcBusyV411=value;dcElV411('dcLoginButtonV411').disabled=value;dcElV411('dcRegisterButtonV411').disabled=value;dcElV411('dcRetryV411').disabled=value;}
 function dcShowGateV411(message='',error=false){document.body.classList.add('dc-locked-v411');dcElV411('dcGateV411').hidden=false;dcStatusV411(message,error);}
 function dcResetGateV411(){dcRegistrationV411=null;dcElV411('dcRegisterFormV411').hidden=true;dcElV411('dcLoginButtonV411').hidden=false;dcElV411('dcRetryV411').hidden=true;dcElV411('dcRegisterNameV411').replaceChildren();dcElV411('dcInviteV411').value='';dcElV411('dcConfirmV411').checked=false;}
-function dcClearStoredV411(){try{localStorage.removeItem(DC_SESSION_KEY_V411);sessionStorage.removeItem(DC_OAUTH_KEY_V411);}catch(e){}dcSessionV411='';document.getElementById('activeDayDialogV42318')?.close();achDataV410=null;professorOfficeClearV42312();professorOfficeButtonV42312();presenceClearV427();eggResetOwnerV4224();newsClearV4230();watchLiveRenderV4230(null);}
+function dcClearStoredV411(){try{localStorage.removeItem(DC_SESSION_KEY_V411);sessionStorage.removeItem(DC_OAUTH_KEY_V411);}catch(e){}dcSessionV411='';document.getElementById('activeDayDialogV42318')?.close();achDataV410=null;professorOfficeClearV42312();professorOfficeButtonV42312();presenceClearV427();eggResetOwnerV4224();newsClearV4230();receiveTributes27([]);watchLiveRenderV4230(null);}
 function dcForceLoginV411(message){if(dcReloadingV411)return;dcReloadingV411=true;dcClearStoredV411();dcShowGateV411(message,true);try{sessionStorage.setItem(DC_NOTICE_KEY_V411,message);}catch(e){}if(dcStartedV411)location.reload();else{dcReloadingV411=false;dcResetGateV411();}}
 function dcUserProfileV411(user){
  if(!user||typeof user.name!=='string'||!user.name||typeof user.discordId!=='string'||!/^\d{15,20}$/.test(user.discordId)||!['MEMBER','ADMIN','SUPER_ADMIN'].includes(user.adminRole)||user.isAdmin!==(user.adminRole!=='MEMBER'))throw new Error('กรุณา Deploy Apps Script V4.20.16 ให้ตรงกับเว็บไซต์');
- const officeChanged=(dcUserV411?.professorOfficeAccess===true)!==(user.professorOfficeAccess===true),roleChanged=dcUserV411?.adminRole!==user.adminRole,identityChanged=!dcUserV411||dcUserV411.name!==user.name||dcUserV411.team!==user.team;dcUserV411=user;isGoogleAdmin=user.isAdmin;clinicProfileV4215();if(officeChanged&&!professorOfficeAllowedV42312()){professorOfficeClearV42312();if(currentPageId==='professorOfficeV42312')showPage('professorOfficeV42312',{replaceHistory:true});}else if(officeChanged&&dcStartedV411&&currentPageId==='zoneUnavailableV46'&&zoneCurrentRequestV46==='professorOfficeV42312'){zoneEnforceAccessV46();}presenceProfileV428();stockReportAccessRenderV419();if(dcStartedV411&&(identityChanged||roleChanged))initRecorderSearch();if(roleChanged&&dcStartedV411)perfRoleChangedV414();
+ const ownerChanged=dcUserV411?.memorialOwner!==user.memorialOwner,officeChanged=(dcUserV411?.professorOfficeAccess===true)!==(user.professorOfficeAccess===true),roleChanged=dcUserV411?.adminRole!==user.adminRole,identityChanged=!dcUserV411||dcUserV411.name!==user.name||dcUserV411.team!==user.team;dcUserV411=user;isGoogleAdmin=user.isAdmin;if(ownerChanged&&beastDossierV413)beastRefreshDossierV413();clinicProfileV4215();if(officeChanged&&!professorOfficeAllowedV42312()){professorOfficeClearV42312();if(currentPageId==='professorOfficeV42312')showPage('professorOfficeV42312',{replaceHistory:true});}else if(officeChanged&&dcStartedV411&&currentPageId==='zoneUnavailableV46'&&zoneCurrentRequestV46==='professorOfficeV42312'){zoneEnforceAccessV46();}presenceProfileV428();stockReportAccessRenderV419();if(dcStartedV411&&(identityChanged||roleChanged))initRecorderSearch();if(roleChanged&&dcStartedV411)perfRoleChangedV414();
  const profile=dcElV411('dcProfileV411');profile.hidden=false;dcElV411('dcProfileNameV411').textContent=user.name;dcElV411('dcProfileRoleV411').textContent=adminRoleLabelV424(user.adminRole);
  const adminNav=document.querySelector('.nav-group-v494:last-child');if(adminNav)adminNav.hidden=!user.isAdmin;
  if(roleChanged){adminCategoryRenderV419();if(!isSuperAdminV424()){newsDraftV4230=null;newsDirtyV4230=false;ui4230('newsTextV4230').value='';ui4230('newsEnabledV4230').checked=false;newsControlsV4230();eggAdminDataV4228=null;eggAdminRevisionV4230=null;eggAdminDirtyV4228=false;ui4230('eggCatalogRowsV4228')?.replaceChildren();achRulesStateV410=null;achRuleDirtyV410=false;bondRulesStateV417=null;bondRuleDirtyV417=false;document.getElementById('achRulesFieldsV410').replaceChildren();document.getElementById('bondRulesFieldsV417').replaceChildren();dcElV411('dcNewAdminIdV411').value='';dcElV411('dcNewAdminRoleV424').value='ADMIN';dcElV411('dcAdminListV411').replaceChildren();}if(!user.isAdmin){statClearV426();reportAdminDataV419=null;reportAdminDirtyV419=false;extElV419('stockReportPeopleV419').replaceChildren();}dcElV411('dcIssuedCodeV411').value='';dcElV411('dcIssuedBoxV411').hidden=true;}
@@ -6198,12 +6282,13 @@ function presenceInitV427(){
 function releaseReceiveV42301(data){
  const root=document.getElementById('releaseCheckV42301'),label=document.getElementById('releaseServerV42301'),gate=document.getElementById('releaseGateServerV42301');if(!root||!label)return;
  let state='old',message='Apps Script ยังเป็นรุ่นก่อน V4.20.30 · กรุณา Deploy New version';
- if(data?.appRelease==='4.20.30.26'){state='ok';message='GS V4.20.30.26 · เชื่อมต่อแล้ว';}
- else if(data?.appRelease==='4.20.30.25'){state='old';message='GS V4.20.30.25 · กรุณา Deploy V4.20.30.26';}
- else if(data?.appRelease==='4.20.30.19'){state='old';message='GS V4.20.30.19 · กรุณา Deploy V4.20.30.26';}
- else if(data?.appRelease==='4.20.30.18'){state='old';message='GS V4.20.30.18 · กรุณา Deploy V4.20.30.26';}
- else if(data?.appRelease==='4.20.30.15'){state='old';message='GS V4.20.30.15 · กรุณา Deploy V4.20.30.26';}
- else if(data?.appRelease==='4.20.30.14'){state='old';message='GS V4.20.30.14 · กรุณา Deploy V4.20.30.26';}
+ if(data?.appRelease==='4.20.30.27'){state='ok';message='GS V4.20.30.27 · เชื่อมต่อแล้ว';}
+ else if(data?.appRelease==='4.20.30.26'){state='old';message='GS V4.20.30.26 · กรุณา Deploy V4.20.30.27';}
+ else if(data?.appRelease==='4.20.30.25'){state='old';message='GS V4.20.30.25 · กรุณา Deploy V4.20.30.27';}
+ else if(data?.appRelease==='4.20.30.19'){state='old';message='GS V4.20.30.19 · กรุณา Deploy V4.20.30.27';}
+ else if(data?.appRelease==='4.20.30.18'){state='old';message='GS V4.20.30.18 · กรุณา Deploy V4.20.30.27';}
+ else if(data?.appRelease==='4.20.30.15'){state='old';message='GS V4.20.30.15 · กรุณา Deploy V4.20.30.27';}
+ else if(data?.appRelease==='4.20.30.14'){state='old';message='GS V4.20.30.14 · กรุณา Deploy V4.20.30.27';}
  else if(data?.appRelease==='4.20.30.13'){state='old';message='GS V4.20.30.13 · อัปเดตเพื่อแก้คิวตรวจสัตว์';}
  else if(data?.appRelease==='4.20.30.12'){state='old';message='GS V4.20.30.12 · อัปเดตเพื่อตารางสอนและชั้นหนังสือ';}
  else if(data?.appRelease==='4.20.30.11'){state='old';message='GS V4.20.30.11 · อัปเดตเพื่อเปิดห้องศาสตราจารย์';}
@@ -6331,7 +6416,7 @@ function journalRenderContentV4221(d,profile,get,now,allBonds=false){ const empt
  const rank=d?.journey?.rank,progress=get('journalJourneyV415');progress.innerHTML=rank?`<span>ระยะทางสะสม</span><b>${esc(journeyDistanceV4210(rank.meters))}</b><small>อันดับรวม ${esc(rank.rank)}</small>`:`<span>ความก้าวหน้า</span><b>—</b><small>${d?.developmentOpen===false?'โซนความก้าวหน้าปิดอยู่':d?.rankEligible===false?'ไม่อยู่ในการจัดอันดับ':'ยังไม่มีข้อมูลที่ยืนยันได้'}</small>`;
  get('journalDevelopmentV415').hidden=d?.developmentOpen===false;
  const bond=d?.bond,stats=get('journalStatsV415'),bonds=get('journalBondsV415'),cd=get('journalCooldownsV415');
- if(bond&&Array.isArray(bond.beasts)&&Array.isArray(bond.types)){const cared=bond.beasts.filter(b=>b.total>0),sum=t=>cared.reduce((n,b)=>n+(Number(b.counts?.[t])||0),0);stats.innerHTML=[['สัตว์ที่เคยดูแล',cared.length,'ตัว'],...bond.types.map((t,i)=>[['ให้อาหาร','แปรงขน','เก็บผลผลิต'][i]||t,sum(t),'ครั้ง'])].map(([label,v,u])=>`<div><span>${esc(label)}</span><b>${esc(Number(v).toLocaleString('th-TH'))}</b><small>${u}</small></div>`).join('');bonds.innerHTML=cared.length?(allBonds?cared:cared.slice(0,12)).map(b=>`<article class="journal-bond-v415"><span class="journal-beast-image-v415">${dcSafePhotoLinkV411(b.image)?`<img loading="lazy" src="${esc(b.image)}" alt="" onerror="this.remove()">`:'✦'}</span><div><b>${esc(b.name)}</b><small>${esc(b.species||'สัตว์วิเศษ')} · ${esc(b.id)}</small><small>ดูแล ${esc(b.total)} ครั้ง · ${b.lastCare==null?'ไม่ระบุเวลา':esc(journalFmtV415(b.lastCare))}</small><small class="journal-bond-pct-v417">ความสัมพันธ์สะสม ${bondHeartMeterV4211(b.bondBasisPoints)}</small></div></article>`).join(''):empty('ยังไม่มีสัตว์ที่เคยดูแล');if(!allBonds&&cared.length>12)bonds.insertAdjacentHTML('beforeend',empty('แสดง 12 จาก '+cared.length+' ตัว · ดูทั้งหมดใน BEAST RELATIONSHIPS'));}else{stats.innerHTML=empty('ยังไม่ได้รับข้อมูลสถิติการดูแล');bonds.innerHTML=empty('ยังไม่ได้รับข้อมูลความสัมพันธ์');}
+ if(bond&&Array.isArray(bond.beasts)&&Array.isArray(bond.types)){const cared=bond.beasts.filter(b=>b.total>0),sum=t=>cared.reduce((n,b)=>n+(Number(b.counts?.[t])||0),0);stats.innerHTML=[['สัตว์ที่เคยดูแล',cared.length,'ตัว'],...bond.types.map((t,i)=>[['ให้อาหาร','แปรงขน','เก็บผลผลิต'][i]||t,sum(t),'ครั้ง'])].map(([label,v,u])=>`<div><span>${esc(label)}</span><b>${esc(Number(v).toLocaleString('th-TH'))}</b><small>${u}</small></div>`).join('');bonds.innerHTML=cared.length?journalBonds27(cared,allBonds).map(b=>`<article class="journal-bond-v415"><span class="journal-beast-image-v415">${dcSafePhotoLinkV411(b.image)?`<img loading="lazy" src="${esc(b.image)}" alt="" onerror="this.remove()">`:'✦'}</span><div>${bondMemoryTag27(b)}<b>${esc(b.name)}</b><small>${esc(b.species||'สัตว์วิเศษ')} · ${esc(b.id)}</small><small>ดูแล ${esc(b.total)} ครั้ง · ${b.lastCare==null?'ไม่ระบุเวลา':esc(journalFmtV415(b.lastCare))}</small><small class="journal-bond-pct-v417">ความสัมพันธ์สะสม ${bondHeartMeterV4211(b.bondBasisPoints)}</small></div></article>`).join(''):empty('ยังไม่มีสัตว์ที่เคยดูแล');if(!allBonds&&cared.filter(b=>!b.deceased).length>12)bonds.insertAdjacentHTML('beforeend',empty('แสดง '+journalBonds27(cared,false).length+' จาก '+cared.length+' ตัว · ดูทั้งหมดใน BEAST RELATIONSHIPS'));}else{stats.innerHTML=empty('ยังไม่ได้รับข้อมูลสถิติการดูแล');bonds.innerHTML=empty('ยังไม่ได้รับข้อมูลความสัมพันธ์');}
   if(Array.isArray(d?.journey?.cooldowns)){cd.innerHTML=d.journey.cooldowns.map((r,i)=>`<article class="journal-cooldown-v415 quota-entry-v4229"><div class="quota-main-v4229"><b>${esc(r.type)}</b><span class="quota-rate-v4229">${esc(journeyScoreTextV4222(r.meters))} เมตร / ครั้ง${r.minMinutes?' · ขั้นต่ำ '+esc(r.minMinutes)+' นาที':''}</span><small>ครั้งล่าสุดที่ได้รับระยะทาง: ${esc(journalFmtV415(r.lastAward))}</small></div><div class="quota-box-v4229" data-quota-box-v4229="${i}"><small>โควต้าคงเหลือ</small><strong data-journal-frequency-v415="${i}">—</strong><span data-quota-period-v4229="${i}"></span></div><div class="quota-status-v4229"><span class="journal-cooldown-status-v415" data-journal-cooldown-v415="${i}">—</span><small data-journal-next-v415="${i}"></small></div></article>`).join('');}else cd.innerHTML=empty(d?.rankEligible===false?'บัญชีนี้ไม่อยู่ในการจัดอันดับ จึงไม่มีคูลดาวน์ระยะทาง':'ยังไม่ได้รับข้อมูลคูลดาวน์');
 }
 function journalTickV415(){if(document.hidden)return;if(currentPageId==='admin'){adminMemberTickV4221();return;}if(currentPageId!=='notebook'||!journalDataV415?.journey?.cooldowns)return;journalTickContentV4221(document.getElementById('notebook'),journalDataV415,journalNowV415());}
@@ -6763,7 +6848,7 @@ function eggProductClassV4228(meta){return meta.saleEnabled?'':'locked';}
 function eggLabelV4224(e){return e.name||eggMetaV4228(e.kind).name||'ไข่วิเศษ';}
 function eggStatusLabelV4224(e){const days=eggNeedDaysV4228(e);return e.status==='bag'?'อยู่ในกระเป๋า':e.status==='incubating'?`กำลังฟัก ${e.checkCount}/${days} วัน`:e.status==='hatched'?'ฟักสำเร็จ · ได้รับเหรียญตรา':'พร้อมฟัก';}
 function eggImgV4224(id,nesting=false){const meta=eggMetaV4228(id);return meta?.id?`<img class="egg-art-v4224 egg-tier-${esc(meta.tier.toLowerCase())}${nesting?' nesting':''}" src="${esc(eggSvgV4224(meta))}" alt="${esc(meta.name)}" decoding="async">`:'';}
-function eggApplyV4224(s){if(!s||!Array.isArray(s.eggs)||!Array.isArray(s.unlocked)||!Array.isArray(s.thresholds)||!Number.isFinite(s.serverNow)||!Number.isFinite(s.nextReset)||!Number.isInteger(s.round)||!Number.isInteger(s.available))throw new Error('ยังอ่านข้อมูลไข่ไม่ได้ กรุณา Deploy Apps Script เวอร์ชันล่าสุด');if(s.version!=='4.20.30'||s.rightsVersion!==4||!Array.isArray(s.rights)||s.rights.length!==4||!Array.isArray(s.catalog)||s.catalog.length!==24||!s.catalog.every(x=>(x.soldCount===null||Number.isSafeInteger(x.soldCount)&&x.soldCount>=0)&&(x.saleLimit===null||Number.isSafeInteger(x.saleLimit)&&x.saleLimit>=0)))throw new Error('กรุณา Deploy Apps Script V4.20.30.26 เพื่อใช้สิทธิ์ไข่ใหม่');eggDataV4224=s;eggAnchorV4224=performance.now();eggBoundaryV4224=0;if(eggPendingV4224&&s.eggs.some(e=>e.id===eggPendingV4224.requestId))eggPendingV4224=null;}
+function eggApplyV4224(s){if(!s||!Array.isArray(s.eggs)||!Array.isArray(s.unlocked)||!Array.isArray(s.thresholds)||!Number.isFinite(s.serverNow)||!Number.isFinite(s.nextReset)||!Number.isInteger(s.round)||!Number.isInteger(s.available))throw new Error('ยังอ่านข้อมูลไข่ไม่ได้ กรุณา Deploy Apps Script เวอร์ชันล่าสุด');if(s.version!=='4.20.30'||s.rightsVersion!==4||!Array.isArray(s.rights)||s.rights.length!==4||!Array.isArray(s.catalog)||s.catalog.length!==24||!s.catalog.every(x=>(x.soldCount===null||Number.isSafeInteger(x.soldCount)&&x.soldCount>=0)&&(x.saleLimit===null||Number.isSafeInteger(x.saleLimit)&&x.saleLimit>=0)))throw new Error('กรุณา Deploy Apps Script V4.20.30.27 เพื่อใช้สิทธิ์ไข่ใหม่');eggDataV4224=s;eggAnchorV4224=performance.now();eggBoundaryV4224=0;if(eggPendingV4224&&s.eggs.some(e=>e.id===eggPendingV4224.requestId))eggPendingV4224=null;}
 function eggSideRenderV4224(root,data,readOnly=false){if(!root)return;const host=root.querySelector('[data-egg-side-summary-v4224]'),occ=root.querySelector('[data-egg-occupant-v4224]');if(!host)return;const active=data?.eggs?.find(e=>e.status==='incubating');if(occ)occ.innerHTML=active?eggImgV4224(active.kind,true)+`<span class="egg-tree-name-v4224">${esc(eggLabelV4224(active))}</span>`:'';if(!data){host.innerHTML=`<p>${readOnly?'ยังไม่มีข้อมูลไข่วิเศษที่อ่านได้':eggErrorV4224?esc(eggMessageV4224):'กำลังอ่านสิทธิ์และกระเป๋าไข่…'}</p>`;return;}host.innerHTML=`<p><b>${esc(data.available)} สิทธิ์</b> ครอบครองไข่คงเหลือ · มีไข่ ${esc(data.eggs.length)} / 4 ใบ</p><p>รัง: ${active?esc(eggLabelV4224(active))+' · '+active.checkCount+'/'+eggNeedDaysV4228(active)+' วัน':'รังว่าง'}</p><div class="egg-inline-bag-v4224">${data.eggs.length?data.eggs.map(e=>`<div>${esc(eggLabelV4224(e))} · ${esc(eggStatusLabelV4224(e))}</div>`).join(''):'<div>ยังไม่มีไข่วิเศษในกระเป๋า</div>'}</div>${data.warning?`<p>${esc(data.warning)}</p>`:''}${readOnly?'<p>มุมมองอ่านอย่างเดียว</p>':''}`;}
 function eggRenderV4224(){eggResetOwnerV4224();const d=eggOwnV4224()?eggDataV4224:null;eggSideRenderV4224(document.getElementById('home'),eggHomeDisplayV42308());const dlg=eggDlgV4224();if(!dlg?.open)return;const status=document.getElementById('eggStatusV4224');status.classList.toggle('error',eggErrorV4224);status.textContent=eggMessageV4224||(eggBusyV4224?'กำลังอ่านหรือบันทึกข้อมูล…':d?.warning||'');dlg.querySelectorAll('[data-egg-tab-v4224]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.eggTabV4224===eggTabV4224)));const title=document.getElementById('eggTitleV4224');title.textContent={shop:'ร้านค้าไข่วิเศษ',bag:'กระเป๋าเก็บไข่วิเศษ',nest:'รังฟักไข่'}[eggTabV4224];const body=eggBodyV4224();const blocked=eggBusyV4224||!eggOwnV4224(),avail=d?.available||0;const rights=eggRightsMarkupV42318(d);dlg.classList.add('egg-shop-v4230');dlg.dataset.eggViewV42304=eggTabV4224;if(eggTabV4224==='shop'){body.innerHTML=`<div class="egg-shop-banner-v4230"><span>✦ THE MAGICAL EGG EMPORIUM ✦</span><strong>สิทธิ์ที่มี ${d?esc(avail):'—'} ใบ</strong>${rights}<div class="egg-free-v42304"><span class="egg-free-mark-v42304" aria-hidden="true">✦</span><div><strong>ใช้สิทธิ์ที่มีเลือกไข่ 1 ใบ <em>ฟรี!</em></strong><span>ไม่หักคะแนนความก้าวหน้า</span><span class="collect19">เพื่อสะสมเหรียญตราความสำเร็จ</span></div></div></div>`+['Common','Uncommon','Rare','Epic'].map(tier=>`<section class="egg-group-v4224 egg-tier-group-v4230 tier-${tier.toLowerCase()}"><header><h4>✦ ${tier}</h4><small>${({Common:'ไข่ทั่วไป',Uncommon:'ไข่ไม่ธรรมดา',Rare:'ไข่หายาก',Epic:'ไข่มหากาพย์'})[tier]}</small></header><div class="egg-grid-v4224">${eggCatalogByTierV4228(tier).map(k=>{const meta=eggMetaV4228(k.id),buying=eggPendingV4224&&eggPendingV4224.kind!==meta.id,known=Number.isSafeInteger(meta.soldCount),soldOut=known&&meta.saleLimit!=null&&meta.soldCount>=meta.saleLimit;const hasRight=eggCanUseRightV42318(d,meta.tier),disabled=blocked||!d||!known||!hasRight||!meta.saleEnabled||soldOut||buying;return `<article class="egg-product-v4224 ${!meta.saleEnabled||soldOut?'locked':''}"><div class="egg-display-v4230">${eggImgV4224(meta.id)}<span class="egg-plinth-v4230" aria-hidden="true"></span></div><div class="egg-product-title-v4224">${esc(meta.name)}</div><small class="egg-catalog-meta-v4228">ฟัก ${esc(meta.hatchDays)} วัน</small><div class="egg-sales-v4230"><span>ขายแล้ว</span><b>${known?meta.soldCount.toLocaleString('th-TH'):'—'}${meta.saleLimit==null?'':' / '+meta.saleLimit.toLocaleString('th-TH')}</b><small>${!known?'รอข้อมูลยอดขาย':meta.saleLimit==null?'ไม่จำกัดจำนวน':soldOut?'จำหน่ายครบแล้ว':'เหลือ '+Math.max(0,meta.saleLimit-meta.soldCount).toLocaleString('th-TH')+' ใบ'}</small>${known&&meta.saleLimit!=null?`<div class="egg-stock-meter-v4230"><i style="width:${meta.saleLimit===0?100:Math.min(100,meta.soldCount/meta.saleLimit*100)}%"></i></div>`:''}</div><p class="egg-note-v4224">${esc(meta.careRule)}</p><button type="button" class="egg-btn-v4224" data-egg-buy-v4224="${meta.id}" ${disabled?'disabled':''}>${!d||!known?'รอข้อมูล':soldOut&&(meta.saleEnabled||meta.soldCount>0)?'ขายหมดแล้ว':!meta.saleEnabled?'ยังไม่เปิดขาย':hasRight?'แลกสิทธิ์ '+esc(meta.tier):'ไม่มีสิทธิ์ระดับนี้'}</button></article>`;}).join('')}</div></section>`).join(''); }else if(eggTabV4224==='bag'){
  const owned=d?.eggs||[];
@@ -6806,7 +6891,7 @@ function prefixSearchV42308(query,...fields){const q=normalizePrefixV42308(query
 async function perfFetchReadV42308(action,url,opts){const safe=perfReadActionsV42308.has(action),start=performance.now();for(let attempt=0;;attempt++){try{const r=await dcNativeFetchV411(url,opts);if(!safe||attempt||opts.signal?.aborted||performance.now()-start>8000)return r;if(r.ok){const data=await r.json();if(!['SYNC_BUSY','INVENTORY_BUSY'].includes(data?.code))return {ok:true,status:r.status,json:async()=>data};}else if(![408,429,502,503,504].includes(r.status))return r;}catch(e){if(!safe||attempt||opts.signal?.aborted||e.name==='AbortError'||performance.now()-start>8000)throw e;}await new Promise(resolve=>setTimeout(resolve,450+Math.random()*750));if(opts.signal?.aborted)throw new DOMException('Request aborted','AbortError');}}
 function eggHomeDisplayV42308(){const p=perfEggPreviewV42308&&perfEggPreviewV42308.owner===dcUserV411?.discordId?perfEggPreviewV42308.data:null;return p&&(!eggDataV4224||p.serverNow>eggDataV4224.serverNow)?p:eggDataV4224;}
 function perfEggVerifyDueV42308(){const d=eggHomeDisplayV42308(),owner=dcUserV411?.discordId||'';return perfFastServerV42308===true&&!!owner&&!!d&&Array.isArray(d.unlocked)&&d.unlocked.length<4&&Date.now()-(d.verifiedAt||0)>=75000&&(owner!==perfEggVerifyOwnerV42308||Date.now()-perfEggVerifyAtV42308>=75000)&&!eggBusyV4224&&!eggDlgV4224()?.open;}
-function perfReceiveHomeV42308(r,page){perfFastServerV42308=r.fastReadVersion==='4.20.30.8';let changed=false;if(page!=='home')return false;const c=r.homeCounts||{};if(Number.isSafeInteger(c.BEASTS)&&c.BEASTS>=0&&c.BEASTS!==perfBeastCountV42308){perfBeastCountV42308=c.BEASTS;changed=true;}if(Number.isSafeInteger(c.INVENTORY)&&c.INVENTORY>=0&&c.INVENTORY!==perfInventoryCountV414){perfInventoryCountV414=c.INVENTORY;changed=true;}const p=r.homeEggPreview;if(p&&Array.isArray(p.eggs)&&Number.isFinite(p.serverNow)&&r.user?.discordId===dcUserV411?.discordId&&!eggBusyV4224){perfEggPreviewV42308={owner:r.user.discordId,data:p};if(currentPageId==='home'&&!eggDlgV4224()?.open)eggSideRenderV4224(document.getElementById('home'),eggHomeDisplayV42308());}return changed;}
+function perfReceiveHomeV42308(r,page){perfFastServerV42308=r.fastReadVersion==='4.20.30.8';let changed=false;if(page!=='home')return false;if(r.user?.discordId===dcUserV411?.discordId)receiveTributes27(r.homeTributes);const c=r.homeCounts||{};if(Number.isSafeInteger(c.BEASTS)&&c.BEASTS>=0&&c.BEASTS!==perfBeastCountV42308){perfBeastCountV42308=c.BEASTS;changed=true;}if(Number.isSafeInteger(c.INVENTORY)&&c.INVENTORY>=0&&c.INVENTORY!==perfInventoryCountV414){perfInventoryCountV414=c.INVENTORY;changed=true;}const p=r.homeEggPreview;if(p&&Array.isArray(p.eggs)&&Number.isFinite(p.serverNow)&&r.user?.discordId===dcUserV411?.discordId&&!eggBusyV4224){perfEggPreviewV42308={owner:r.user.discordId,data:p};if(currentPageId==='home'&&!eggDlgV4224()?.open)eggSideRenderV4224(document.getElementById('home'),eggHomeDisplayV42308());}return changed;}
 
 function filterSelectV42308(input){const select=document.getElementById(input.dataset.prefixSelectV42308);if(!select)return;let list=input.nextElementSibling;if(!list?.classList.contains('prefix-option-list-v42308')){list=document.createElement('div');list.className='prefix-option-list-v42308';input.after(list);}const q=input.value.trim();list.replaceChildren();list.hidden=!q;if(!q)return;const found=[...select.options].filter(o=>o.value&&!o.disabled&&prefixSearchV42308(q,o.textContent));if(!found.length){const t=document.createElement('small');t.textContent='ไม่พบชื่อที่ตรงกัน';list.append(t);return;}for(const o of found){const b=document.createElement('button');b.type='button';b.textContent=o.textContent;b.disabled=select.disabled;b.onclick=()=>{if(select.disabled||![...select.options].some(x=>x.value===o.value&&!x.disabled))return;select.value=o.value;select.dispatchEvent(new Event('change',{bubbles:true}));input.value='';list.hidden=true;list.replaceChildren();};list.append(b);}}
 
